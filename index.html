@@ -1,0 +1,2765 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ultra & FBW Plan" />
+  <meta name="description" content="13-tygodniowy plan treningowo-żywieniowy Ultra & FBW (PT_MK_08-12-2026)" />
+  <title>Ultra &amp; FBW Plan — PT_MK_08-12-2026</title>
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0f17'/%3E%3Cpath d='M16 74 L42 28 L57 54 L68 36 L85 74 Z' fill='none' stroke='%2310b981' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='74' cy='22' r='7' fill='%23f43f5e'/%3E%3C/svg%3E" />
+
+  <!-- Embedded PWA Manifest (Standalone) -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Ultra%20%26%20FBW%20Plan%22%2C%22short_name%22%3A%22Ultra%20%26%20FBW%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0f17%22%2C%22theme_color%22%3A%22%230b0f17%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%25230b0f17%27%2F%253E%253Cpath%20d%3D%27M16%2074%20L42%2028%20L57%2054%20L68%2036%20L85%2074%20Z%27%20fill%3D%27none%27%20stroke%3D%27%252310b981%27%20stroke-width%3D%277%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-elev: #131a26;
+      --card: #161f2e;
+      --card-2: #1c273a;
+      --border: #25334a;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --sky: #38bdf8;
+      --sky-bg: rgba(56, 189, 248, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --rose: #f43f5e;
+      --rose-bg: rgba(244, 63, 94, 0.15);
+      --cyan: #06b6d4;
+      --cyan-bg: rgba(6, 182, 212, 0.14);
+      --teal: #14b8a6;
+      --teal-bg: rgba(20, 184, 166, 0.15);
+      --indigo: #818cf8;
+      --indigo-bg: rgba(129, 140, 248, 0.15);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --bg-elev: #e2e8f0;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.38; cursor: not-allowed; }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--emerald-bg);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--emerald);
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-pill {
+      padding: 7px 10px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 12px 14px calc(86px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeUp 0.16s ease-out;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+    .bottom-nav-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+    }
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .nav-btn .nav-ico { font-size: 17px; line-height: 1; }
+    .nav-btn.active {
+      color: var(--emerald);
+      background: var(--emerald-bg);
+    }
+
+    /* Cards & Layout Utilities */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card-sub {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px;
+    }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 6px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+    .label-xs {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .h2 { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+    .h3 { font-size: 14px; font-weight: 800; }
+    .muted { color: var(--text-muted); font-size: 12px; }
+    .small { font-size: 11px; }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-hc { background: var(--rose-bg); color: #fda4af; border-color: rgba(244,63,94,0.4); }
+    .badge-mc { background: var(--amber-bg); color: #fcd34d; border-color: rgba(245,158,11,0.4); }
+    .badge-lc { background: var(--emerald-bg); color: #6ee7b7; border-color: rgba(16,185,129,0.4); }
+    .badge-okno { background: rgba(148,163,184,0.16); color: var(--text); border-color: rgba(148,163,184,0.35); }
+    .badge-sky { background: var(--sky-bg); color: #7dd3fc; border-color: rgba(56,189,248,0.35); }
+    .badge-amber { background: var(--amber-bg); color: #fcd34d; border-color: rgba(245,158,11,0.4); }
+    .badge-cyan { background: var(--cyan-bg); color: #67e8f9; border-color: rgba(6,182,212,0.4); }
+    .badge-teal { background: var(--teal-bg); color: #5eead4; border-color: rgba(20,184,166,0.4); }
+    .badge-indigo { background: var(--indigo-bg); color: #c7d2fe; border-color: rgba(129,140,248,0.4); }
+
+    body.light .badge-hc { color: #be123c; }
+    body.light .badge-mc { color: #b45309; }
+    body.light .badge-lc { color: #047857; }
+    body.light .badge-sky { color: #0369a1; }
+    body.light .badge-amber { color: #b45309; }
+    body.light .badge-cyan { color: #0e7490; }
+    body.light .badge-teal { color: #0f766e; }
+    body.light .badge-indigo { color: #4338ca; }
+
+    /* Mode Switchers */
+    .mode-btn {
+      padding: 9px 8px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .mode-btn .m-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .mode-btn .m-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-dim);
+    }
+    .mode-btn.on-mountain { background: var(--amber-bg); border-color: var(--amber); }
+    .mode-btn.on-mountain .dot { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .mode-btn.on-vacation { background: var(--cyan-bg); border-color: var(--cyan); }
+    .mode-btn.on-vacation .dot { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+    .mode-btn.on-reflux { background: var(--teal-bg); border-color: var(--teal); }
+    .mode-btn.on-reflux .dot { background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+    }
+    .btn-primary { background: var(--emerald); color: #052e16; border-color: var(--emerald); }
+    .btn-sky { background: var(--sky-bg); color: var(--sky); border-color: rgba(56,189,248,0.4); }
+    .btn-indigo { background: var(--indigo-bg); color: var(--indigo); border-color: rgba(129,140,248,0.4); }
+    .btn-danger { background: var(--rose-bg); color: var(--rose); border-color: rgba(244,63,94,0.4); }
+    .btn-done { background: var(--emerald-bg); color: var(--emerald); border-color: var(--emerald); }
+    .btn-sm { width: auto; padding: 7px 11px; font-size: 11px; border-radius: 10px; }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-elev);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald), var(--sky));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Alert / Info boxes */
+    .callout {
+      padding: 10px 12px;
+      border-radius: 13px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      line-height: 1.45;
+    }
+    .callout-amber { background: var(--amber-bg); border-color: rgba(245,158,11,0.4); }
+    .callout-sky { background: var(--sky-bg); border-color: rgba(56,189,248,0.35); }
+    .callout-cyan { background: var(--cyan-bg); border-color: rgba(6,182,212,0.4); }
+    .callout-teal { background: var(--teal-bg); border-color: rgba(20,184,166,0.4); }
+    .callout-emerald { background: var(--emerald-bg); border-color: rgba(16,185,129,0.4); }
+
+    /* Inputs */
+    input[type="text"], input[type="number"], input[type="date"] {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+    input:focus { border-color: var(--emerald); }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--sky);
+      border: 3px solid var(--bg);
+      cursor: pointer;
+    }
+
+    /* Ingredients List */
+    .ing-list { list-style: none; }
+    .ing-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 12px;
+    }
+    .ing-item:last-child { border-bottom: none; }
+    .ing-amt {
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ing-carb {
+      padding: 2px 7px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* Calendar Grid */
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .cal-cell {
+      min-height: 86px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 5px 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-cell.done { background: var(--emerald-bg); border-color: rgba(16,185,129,0.5); }
+    .cal-cell.selected { border-color: var(--sky); box-shadow: 0 0 0 1px var(--sky); }
+    .cal-day-num { font-size: 11px; font-weight: 800; }
+    .cal-short {
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    .cal-var { font-size: 9px; color: var(--text-muted); }
+    .cal-chk {
+      width: 100%;
+      padding: 3px 0;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 900;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+    }
+    .cal-chk.checked {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #052e16;
+    }
+
+    /* Gym Set Circles */
+    .set-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .set-circle.on {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #052e16;
+    }
+
+    /* Segmented Tabs */
+    .seg-bar {
+      display: grid;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .seg-btn.active {
+      background: var(--emerald);
+      color: #052e16;
+    }
+
+    /* Horizontal scroll pills */
+    .h-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .h-scroll::-webkit-scrollbar { display: none; }
+    .pill-tab {
+      flex-shrink: 0;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .pill-tab.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #052e16;
+    }
+
+    /* Shopping Item */
+    .shop-item {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      font-size: 12px;
+    }
+    .shop-item.checked { opacity: 0.55; text-decoration: line-through; background: var(--emerald-bg); border-color: rgba(16,185,129,0.3); }
+    .shop-item.mountain { background: var(--amber-bg); border-color: rgba(245,158,11,0.4); }
+    .shop-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1.5px solid var(--text-dim);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .shop-item.checked .shop-box {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #052e16;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      min-width: 560px;
+    }
+    th, td {
+      padding: 7px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th {
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .toast {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 70;
+      background: var(--card-2);
+      border: 1px solid var(--emerald);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .timer-big {
+      font-size: 36px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .kpi-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+    .kpi-val { font-size: 15px; font-weight: 900; }
+    .kpi-lbl { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-icon">⛰</div>
+        <div>
+          <div class="brand-title">Ultra &amp; FBW Plan</div>
+          <div class="brand-sub">PT_MK_08-12-2026 • 91 dni</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-pill" onclick="openCooldownModal()" title="Cool-down pod lędźwie">🧘 Cool-down</button>
+        <button class="icon-pill" onclick="toggleTheme()" id="themeBtn" title="Zmień motyw">☀️</button>
+      </div>
+    </header>
+
+    <!-- Dynamic Tab Content -->
+    <main id="mainContent" class="main-content"></main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <div class="bottom-nav-inner" id="bottomNav"></div>
+    </nav>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Cool-down Modal -->
+  <div id="cooldownModal" class="modal-backdrop" onclick="if(event.target===this) closeCooldownModal()">
+    <div class="modal-box">
+      <div class="row" style="margin-bottom: 12px;">
+        <div>
+          <div class="label-xs" style="color: var(--indigo);">Obowiązkowy Cool-down</div>
+          <div class="h2">Rozciąganie pod Lędźwie (4 ćw.)</div>
+        </div>
+        <button class="icon-pill" onclick="closeCooldownModal()">✕</button>
+      </div>
+      <div id="cooldownModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirmModal" class="modal-backdrop" onclick="if(event.target===this) closeConfirmModal()">
+    <div class="modal-box" style="max-width: 360px; align-self: center;">
+      <div class="h2" id="confirmTitle" style="margin-bottom: 6px;">Potwierdzenie</div>
+      <p class="muted" id="confirmText" style="margin-bottom: 16px;"></p>
+      <div class="grid-2">
+        <button class="btn" onclick="closeConfirmModal()">Anuluj</button>
+        <button class="btn btn-danger" id="confirmOkBtn">Potwierdź</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden JSON Import Input -->
+  <input type="file" id="jsonImportInput" accept=".json,application/json" style="display:none" />
+
+  <script>
+    (function () {
+      "use strict";
+
+      /***********************************************************************
+       * 1. CONSTANTS & 91-DAY SCHEDULE (08.12.2026 - 08.03.2027)
+       ***********************************************************************/
+      const STORAGE_KEY = "ultra_fbw_plan_pt_mk_v2";
+      const PLAN_START = "2026-12-08";
+      const PLAN_END = "2027-03-08";
+
+      const SCHEDULE = [
+        // Faza 0 (08-14.12)
+        { date: "2026-12-08", week: "Faza 0", weekTitle: "Roztrenowanie po GUR 10 km", training: "Wolne / Mobilność 20 min po starcie", short: "Mob. 20'", type: "rest", carb: "LC", variant: 1, cycle: 1 },
+        { date: "2026-12-09", week: "Faza 0", weekTitle: "Roztrenowanie po GUR 10 km", training: "Basen regeneracyjny (30–40 min)", short: "Basen 35'", type: "swim", carb: "LC", variant: 1, cycle: 2 },
+        { date: "2026-12-10", week: "Faza 0", weekTitle: "Roztrenowanie po GUR 10 km", training: "Bieg regeneracyjny 30 min (bardzo wolno)", short: "Bieg reg. 30'", type: "run", carb: "LC", variant: 1, cycle: 3, carbNote: "Bufor przed oknem 11–13.12" },
+        { date: "2026-12-11", week: "Faza 0", weekTitle: "Roztrenowanie po GUR 10 km", training: "Siłownia FBW (Zestaw A – lekki rozruch 75%)", short: "FBW A 75%", type: "fbwA", carb: "OKNO", oknoBase: "HC", variant: 2, cycle: 1, special: "Okno 11–13.12" },
+        { date: "2026-12-12", week: "Faza 0", weekTitle: "Roztrenowanie po GUR 10 km", training: "Rower spokojny (45–60 min)", short: "Rower 50'", type: "bike", carb: "OKNO", oknoBase: "MC", variant: 2, cycle: 2, special: "Okno 11–13.12" },
+        { date: "2026-12-13", week: "Faza 0", weekTitle: "Roztrenowanie po GUR 10 km", training: "Wolne / Długi spacer", short: "Spacer", type: "rest", carb: "OKNO", oknoBase: "LC", variant: 2, cycle: 3, special: "Okno 11–13.12" },
+        { date: "2026-12-14", week: "Faza 0", weekTitle: "Roztrenowanie po GUR 10 km", training: "Siłownia FBW (Zestaw B)", short: "FBW B", type: "fbwB", carb: "LC", variant: 3, cycle: 1, carbNote: "Bufor po oknie 11–13.12" },
+
+        // Tydzień 1 (15-21.12)
+        { date: "2026-12-15", week: "Tydzień 1", weekTitle: "Wprowadzenie do bazy górskiej", training: "Lekki bieg terenowy / kros (30–40 min)", short: "Kros 35'", type: "run", carb: "MC", variant: 3, cycle: 2 },
+        { date: "2026-12-16", week: "Tydzień 1", weekTitle: "Wprowadzenie do bazy górskiej", training: "Basen (20:00) / Wolne od biegania", short: "Basen 20:00", type: "swim", carb: "LC", variant: 3, cycle: 3 },
+        { date: "2026-12-17", week: "Tydzień 1", weekTitle: "Wprowadzenie do bazy górskiej", training: "Bieg spokojny BC1 (45 min, las)", short: "BC1 45'", type: "run", carb: "MC", variant: 4, cycle: 1 },
+        { date: "2026-12-18", week: "Tydzień 1", weekTitle: "Wprowadzenie do bazy górskiej", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 4, cycle: 2 },
+        { date: "2026-12-19", week: "Tydzień 1", weekTitle: "Wprowadzenie do bazy górskiej", training: "Bieg tlenowy w terenie (45–60 min)", short: "Teren 55'", type: "run", carb: "HC", variant: 4, cycle: 3 },
+        { date: "2026-12-20", week: "Tydzień 1", weekTitle: "Wprowadzenie do bazy górskiej", training: "Rower spokojny / Regeneracja", short: "Rower / Reg.", type: "bike", carb: "LC", variant: 5, cycle: 1 },
+        { date: "2026-12-21", week: "Tydzień 1", weekTitle: "Wprowadzenie do bazy górskiej", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "FBW B", type: "fbwB", carb: "HC", variant: 5, cycle: 2 },
+
+        // Tydzień 2 (22-28.12)
+        { date: "2026-12-22", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne", training: "Siła: Bieg 40 min + 8x podbieg (100 m)", short: "8x podbieg", type: "run", carb: "MC", variant: 5, cycle: 3 },
+        { date: "2026-12-23", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne", training: "Siłownia FBW (Zestaw A – przes. z 25.12)", short: "FBW A (przes.)", type: "fbwA", carb: "LC", variant: 6, cycle: 1, carbNote: "Bufor przedświąteczny" },
+        { date: "2026-12-24", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne", training: "Wigilia: Bieg spokojny BC1 (45–50 min) rano", short: "BC1 45' (Wig.)", type: "run", carb: "OKNO", oknoBase: "MC", variant: 6, cycle: 2, special: "Wigilia" },
+        { date: "2026-12-25", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne", training: "Święta: Wolne / Długi spacer", short: "Święta", type: "rest", carb: "OKNO", oknoBase: "LC", variant: 6, cycle: 3, special: "Święta" },
+        { date: "2026-12-26", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne", training: "Święta: Long Run 12 km (teren / pagórki)", short: "Long 12 km", type: "longRun", distance: 12, carb: "OKNO", oknoBase: "HC", variant: 1, cycle: 1, special: "Święta" },
+        { date: "2026-12-27", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne", training: "Regeneracja / Spacer", short: "Reg. / Spacer", type: "rest", carb: "OKNO", oknoBase: "LC", variant: 1, cycle: 2, special: "Okno 24–27.12" },
+        { date: "2026-12-28", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "FBW B", type: "fbwB", carb: "LC", variant: 1, cycle: 3, carbNote: "Bufor poświąteczny" },
+
+        // Tydzień 3 (29.12-04.01)
+        { date: "2026-12-29", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowe", training: "Bieg ciągły ze zmiennym tempem (Kros) – 50 min", short: "Kros 50'", type: "run", carb: "LC", variant: 2, cycle: 1, carbNote: "Bufor przedsylwestrowy" },
+        { date: "2026-12-30", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowe", training: "Siłownia FBW (Zestaw A – przes. z 01.01)", short: "FBW A (przes.)", type: "fbwA", carb: "OKNO", oknoBase: "MC", variant: 2, cycle: 2, special: "Okno 30.12–03.01" },
+        { date: "2026-12-31", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowe", training: "Sylwester: Bieg spokojny BC1 (50 min) rano", short: "BC1 50' (Sylw.)", type: "run", carb: "OKNO", oknoBase: "MC", variant: 2, cycle: 3, special: "Sylwester" },
+        { date: "2027-01-01", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowe", training: "Nowy Rok: Wolne / Odespanie + spacer", short: "Nowy Rok", type: "rest", carb: "OKNO", oknoBase: "LC", variant: 3, cycle: 1, special: "Nowy Rok" },
+        { date: "2027-01-02", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowe", training: "Regeneracja / Lekki rozruch 20 min lub spacer", short: "Rozruch 20'", type: "rest", carb: "OKNO", oknoBase: "MC", variant: 3, cycle: 2, special: "Okno 30.12–03.01" },
+        { date: "2027-01-03", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowe", training: "Long Run: 14 km (teren – przes. z 02.01)", short: "Long 14 km", type: "longRun", distance: 14, carb: "OKNO", oknoBase: "HC", variant: 3, cycle: 3, special: "Okno 30.12–03.01" },
+        { date: "2027-01-04", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowe", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "FBW B", type: "fbwB", carb: "LC", variant: 4, cycle: 1, carbNote: "Bufor poświąteczny" },
+
+        // Tydzień 4 (05-11.01)
+        { date: "2027-01-05", week: "Tydzień 4", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Bieg tlenowy (50 min) + 5x luźne przebieżki", short: "50' + 5x przeb.", type: "run", carb: "MC", variant: 4, cycle: 2 },
+        { date: "2027-01-06", week: "Tydzień 4", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Basen / Mobilność 20 min", short: "Basen / Mob.", type: "swim", carb: "LC", variant: 4, cycle: 3 },
+        { date: "2027-01-07", week: "Tydzień 4", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Bieg spokojny BC1 (45 min)", short: "BC1 45'", type: "run", carb: "MC", variant: 5, cycle: 1 },
+        { date: "2027-01-08", week: "Tydzień 4", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 5, cycle: 2 },
+        { date: "2027-01-09", week: "Tydzień 4", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Rower Tlenowy: 2 godziny (odciążenie Achillesa)", short: "Rower 2 h", type: "bike", carb: "HC", variant: 5, cycle: 3 },
+        { date: "2027-01-10", week: "Tydzień 4", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Regeneracja / Spacer", short: "Reg. / Spacer", type: "rest", carb: "LC", variant: 6, cycle: 1 },
+        { date: "2027-01-11", week: "Tydzień 4", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Siłownia FBW (Zestaw B) + Pomiary M1", short: "FBW B + M1", type: "fbwB", carb: "HC", variant: 6, cycle: 2, special: "Pomiary M1" },
+
+        // Tydzień 5 (12-18.01)
+        { date: "2027-01-12", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start żeli", training: "Siła: Bieg 40 min + 10x podbieg (100 m)", short: "10x podbieg", type: "run", carb: "MC", variant: 6, cycle: 3 },
+        { date: "2027-01-13", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start żeli", training: "Basen (20:00) / Wolne od biegania", short: "Basen 20:00", type: "swim", carb: "LC", variant: 1, cycle: 1 },
+        { date: "2027-01-14", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start żeli", training: "Bieg spokojny BC1 (50 min)", short: "BC1 50'", type: "run", carb: "MC", variant: 1, cycle: 2 },
+        { date: "2027-01-15", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start żeli", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 1, cycle: 3 },
+        { date: "2027-01-16", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start żeli", training: "Long Run: 16 km (teren + 1–2 żele na trasie)", short: "Long 16 km", type: "longRun", distance: 16, gelReminder: true, carb: "HC", variant: 2, cycle: 1 },
+        { date: "2027-01-17", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start żeli", training: "Rower spokojny / Regeneracja", short: "Rower / Reg.", type: "bike", carb: "LC", variant: 2, cycle: 2 },
+        { date: "2027-01-18", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start żeli", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "FBW B", type: "fbwB", carb: "HC", variant: 2, cycle: 3 },
+
+        // Tydzień 6 (19-25.01)
+        { date: "2027-01-19", week: "Tydzień 6", weekTitle: "Czas na nogach", training: "Fartlek: 1 min szybko / 2 min wolno (45 min)", short: "Fartlek 45'", type: "run", carb: "MC", variant: 3, cycle: 1 },
+        { date: "2027-01-20", week: "Tydzień 6", weekTitle: "Czas na nogach", training: "Basen (20:00) / Wolne od biegania", short: "Basen 20:00", type: "swim", carb: "LC", variant: 3, cycle: 2 },
+        { date: "2027-01-21", week: "Tydzień 6", weekTitle: "Czas na nogach", training: "Bieg spokojny BC1 (50–55 min)", short: "BC1 55'", type: "run", carb: "MC", variant: 3, cycle: 3 },
+        { date: "2027-01-22", week: "Tydzień 6", weekTitle: "Czas na nogach", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 4, cycle: 1 },
+        { date: "2027-01-23", week: "Tydzień 6", weekTitle: "Czas na nogach", training: "Long Run: 18 km (teren + żele)", short: "Long 18 km", type: "longRun", distance: 18, gelReminder: true, carb: "HC", variant: 4, cycle: 2 },
+        { date: "2027-01-24", week: "Tydzień 6", weekTitle: "Czas na nogach", training: "Regeneracja / Spacer", short: "Reg. / Spacer", type: "rest", carb: "LC", variant: 4, cycle: 3 },
+        { date: "2027-01-25", week: "Tydzień 6", weekTitle: "Czas na nogach", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "FBW B", type: "fbwB", carb: "HC", variant: 5, cycle: 1 },
+
+        // Tydzień 7 (26.01-01.02)
+        { date: "2027-01-26", week: "Tydzień 7", weekTitle: "Czas na nogach i przewyższenia", training: "Bieg ciągły ze zmiennym tempem (Kros) – 60 min", short: "Kros 60'", type: "run", carb: "MC", variant: 5, cycle: 2 },
+        { date: "2027-01-27", week: "Tydzień 7", weekTitle: "Czas na nogach i przewyższenia", training: "Basen (20:00) / Wolne od biegania", short: "Basen 20:00", type: "swim", carb: "LC", variant: 5, cycle: 3 },
+        { date: "2027-01-28", week: "Tydzień 7", weekTitle: "Czas na nogach i przewyższenia", training: "Bieg spokojny BC1 (55 min)", short: "BC1 55'", type: "run", carb: "MC", variant: 6, cycle: 1 },
+        { date: "2027-01-29", week: "Tydzień 7", weekTitle: "Czas na nogach i przewyższenia", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 6, cycle: 2 },
+        { date: "2027-01-30", week: "Tydzień 7", weekTitle: "Czas na nogach i przewyższenia", training: "Long Run: 20 km (teren + przewyższenia + żele)", short: "Long 20 km", type: "longRun", distance: 20, gelReminder: true, carb: "HC", variant: 6, cycle: 3 },
+        { date: "2027-01-31", week: "Tydzień 7", weekTitle: "Czas na nogach i przewyższenia", training: "Rower spokojny / Regeneracja", short: "Rower / Reg.", type: "bike", carb: "LC", variant: 1, cycle: 1 },
+        { date: "2027-02-01", week: "Tydzień 7", weekTitle: "Czas na nogach i przewyższenia", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "FBW B", type: "fbwB", carb: "HC", variant: 1, cycle: 2 },
+
+        // Tydzień 8 (02-08.02)
+        { date: "2027-02-02", week: "Tydzień 8", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Bieg tlenowy (50 min) + 5x luźne przebieżki", short: "50' + 5x przeb.", type: "run", carb: "MC", variant: 1, cycle: 3 },
+        { date: "2027-02-03", week: "Tydzień 8", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Basen (20:00) / Wolne od biegania", short: "Basen 20:00", type: "swim", carb: "LC", variant: 2, cycle: 1 },
+        { date: "2027-02-04", week: "Tydzień 8", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Bieg spokojny BC1 (45–50 min)", short: "BC1 50'", type: "run", carb: "MC", variant: 2, cycle: 2 },
+        { date: "2027-02-05", week: "Tydzień 8", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 2, cycle: 3 },
+        { date: "2027-02-06", week: "Tydzień 8", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Rower Tlenowy: 2,5 godziny (odciążenie stawów)", short: "Rower 2,5 h", type: "bike", carb: "HC", variant: 3, cycle: 1 },
+        { date: "2027-02-07", week: "Tydzień 8", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Regeneracja / Spacer", short: "Reg. / Spacer", type: "rest", carb: "LC", variant: 3, cycle: 2 },
+        { date: "2027-02-08", week: "Tydzień 8", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Siłownia FBW (Zestaw B) + Pomiary M2", short: "FBW B + M2", type: "fbwB", carb: "HC", variant: 3, cycle: 3, special: "Pomiary M2" },
+
+        // Tydzień 9 (09-15.02)
+        { date: "2027-02-09", week: "Tydzień 9", weekTitle: "Progresja objętości", training: "Siła: Bieg 45 min + 12x podbieg (100 m)", short: "12x podbieg", type: "run", carb: "MC", variant: 4, cycle: 1 },
+        { date: "2027-02-10", week: "Tydzień 9", weekTitle: "Progresja objętości", training: "Basen (20:00) / Wolne od biegania", short: "Basen 20:00", type: "swim", carb: "LC", variant: 4, cycle: 2 },
+        { date: "2027-02-11", week: "Tydzień 9", weekTitle: "Progresja objętości", training: "Bieg spokojny BC1 (55–60 min)", short: "BC1 60'", type: "run", carb: "MC", variant: 4, cycle: 3 },
+        { date: "2027-02-12", week: "Tydzień 9", weekTitle: "Progresja objętości", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 5, cycle: 1 },
+        { date: "2027-02-13", week: "Tydzień 9", weekTitle: "Progresja objętości", training: "Long Run: 22 km (teren / góry + żele)", short: "Long 22 km", type: "longRun", distance: 22, gelReminder: true, carb: "HC", variant: 5, cycle: 2 },
+        { date: "2027-02-14", week: "Tydzień 9", weekTitle: "Progresja objętości", training: "Rower spokojny / Regeneracja", short: "Rower / Reg.", type: "bike", carb: "LC", variant: 5, cycle: 3 },
+        { date: "2027-02-15", week: "Tydzień 9", weekTitle: "Progresja objętości", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "FBW B", type: "fbwB", carb: "HC", variant: 6, cycle: 1 },
+
+        // Tydzień 10 (16-22.02)
+        { date: "2027-02-16", week: "Tydzień 10", weekTitle: "Czas na nogach i test sprzętu", training: "Fartlek terenowy – 60 min", short: "Fartlek 60'", type: "run", carb: "MC", variant: 6, cycle: 2 },
+        { date: "2027-02-17", week: "Tydzień 10", weekTitle: "Czas na nogach i test sprzętu", training: "Basen (20:00) / Wolne od biegania", short: "Basen 20:00", type: "swim", carb: "LC", variant: 6, cycle: 3 },
+        { date: "2027-02-18", week: "Tydzień 10", weekTitle: "Czas na nogach i test sprzętu", training: "Bieg spokojny BC1 (60 min)", short: "BC1 60'", type: "run", carb: "MC", variant: 1, cycle: 1 },
+        { date: "2027-02-19", week: "Tydzień 10", weekTitle: "Czas na nogach i test sprzętu", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 1, cycle: 2 },
+        { date: "2027-02-20", week: "Tydzień 10", weekTitle: "Czas na nogach i test sprzętu", training: "Long Run: 25 km (test kamizelki, kijków i żeli)", short: "Long 25 km", type: "longRun", distance: 25, gelReminder: true, carb: "HC", variant: 1, cycle: 3 },
+        { date: "2027-02-21", week: "Tydzień 10", weekTitle: "Czas na nogach i test sprzętu", training: "Regeneracja / Spacer", short: "Reg. / Spacer", type: "rest", carb: "LC", variant: 2, cycle: 1 },
+        { date: "2027-02-22", week: "Tydzień 10", weekTitle: "Czas na nogach i test sprzętu", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "FBW B", type: "fbwB", carb: "HC", variant: 2, cycle: 2 },
+
+        // Tydzień 11 (23.02-01.03)
+        { date: "2027-02-23", week: "Tydzień 11", weekTitle: "Szczyt mikrocyklu", training: "Bieg tlenowy z podbiegami (60 min)", short: "Podbiegi 60'", type: "run", carb: "MC", variant: 2, cycle: 3 },
+        { date: "2027-02-24", week: "Tydzień 11", weekTitle: "Szczyt mikrocyklu", training: "Basen (20:00) / Wolne od biegania", short: "Basen 20:00", type: "swim", carb: "LC", variant: 3, cycle: 1 },
+        { date: "2027-02-25", week: "Tydzień 11", weekTitle: "Szczyt mikrocyklu", training: "Bieg spokojny BC1 (50 min)", short: "BC1 50'", type: "run", carb: "MC", variant: 3, cycle: 2 },
+        { date: "2027-02-26", week: "Tydzień 11", weekTitle: "Szczyt mikrocyklu", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 3, cycle: 3 },
+        { date: "2027-02-27", week: "Tydzień 11", weekTitle: "Szczyt mikrocyklu", training: "Long Run: 28 km (symulacja górska + pełne żywienie)", short: "Long 28 km", type: "longRun", distance: 28, gelReminder: true, carb: "HC", variant: 4, cycle: 1 },
+        { date: "2027-02-28", week: "Tydzień 11", weekTitle: "Szczyt mikrocyklu", training: "Rower spokojny / Regeneracja", short: "Rower / Reg.", type: "bike", carb: "LC", variant: 4, cycle: 2 },
+        { date: "2027-03-01", week: "Tydzień 11", weekTitle: "Szczyt mikrocyklu", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "FBW B", type: "fbwB", carb: "HC", variant: 4, cycle: 3 },
+
+        // Tydzień 12 (02-08.03)
+        { date: "2027-03-02", week: "Tydzień 12", weekTitle: "Regeneracja i Superkompensacja", training: "Lekki bieg regeneracyjny (40 min)", short: "Bieg reg. 40'", type: "run", carb: "MC", variant: 5, cycle: 1 },
+        { date: "2027-03-03", week: "Tydzień 12", weekTitle: "Regeneracja i Superkompensacja", training: "Basen (20:00) / Wolne od biegania", short: "Basen 20:00", type: "swim", carb: "LC", variant: 5, cycle: 2 },
+        { date: "2027-03-04", week: "Tydzień 12", weekTitle: "Regeneracja i Superkompensacja", training: "Bieg spokojny BC1 (40 min)", short: "BC1 40'", type: "run", carb: "MC", variant: 5, cycle: 3 },
+        { date: "2027-03-05", week: "Tydzień 12", weekTitle: "Regeneracja i Superkompensacja", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 6, cycle: 1 },
+        { date: "2027-03-06", week: "Tydzień 12", weekTitle: "Regeneracja i Superkompensacja", training: "Rower Tlenowy: 3 godziny", short: "Rower 3 h", type: "bike", carb: "HC", variant: 6, cycle: 2 },
+        { date: "2027-03-07", week: "Tydzień 12", weekTitle: "Regeneracja i Superkompensacja", training: "Regeneracja / Spacer", short: "Reg. / Spacer", type: "rest", carb: "LC", variant: 6, cycle: 3 },
+        { date: "2027-03-08", week: "Tydzień 12", weekTitle: "Regeneracja i Superkompensacja", training: "Siłownia FBW (Zestaw B – finał) + Pomiary M3", short: "FBW B + M3", type: "fbwB", carb: "HC", variant: 1, cycle: 1, special: "Finał + M3" }
+      ];
+
+      const SCHEDULE_MAP = {};
+      SCHEDULE.forEach(d => { SCHEDULE_MAP[d.date] = d; });
+
+      /***********************************************************************
+       * 2. FBW GYM SETS & COOL-DOWN PROTOCOL
+       ***********************************************************************/
+      const FBW_SETS = {
+        A: {
+          title: "Zestaw A (Piątek)",
+          subtitle: "Baza siłowa bez kompresji kręgosłupa + tył uda + core",
+          baselineDate: "02.12",
+          exercises: [
+            { id: "a1", name: "1. Wyciskanie nóg na suwnicy siedząc", reps: "3x10–12", base: "140+72,5 kg" },
+            { id: "a2", name: "2. Uginanie nóg na maszynie (tył uda)", reps: "3x10–12", base: "43 kg" },
+            { id: "a3", name: "3. Wyciskanie hantli leżąc płasko", reps: "3x10–12", base: "22,5 kg x2" },
+            { id: "a4", name: "4. Ściąganie drążka wyciągu górnego do klatki", reps: "3x10–12", base: "52 kg" },
+            { id: "a5", name: "5. Wznosy hantli bokiem stojąc", reps: "3x15", base: "10 kg x2" },
+            { id: "a6", name: "6. Uginanie ramion z hantlami naprzemiennie", reps: "3x12", base: "10 kg x2" },
+            { id: "a7", name: "7. Pallof Press lub Deska z odrywaniem kończyn", reps: "3x12/str. lub 3x45–60 s", base: "Deska 60 s" }
+          ]
+        },
+        B: {
+          title: "Zestaw B (Poniedziałek)",
+          subtitle: "Praca jednonóż pod podbiegi + podparcie pleców + Achilles",
+          baselineDate: "30.11",
+          exercises: [
+            { id: "b1", name: "1. Przysiady bułgarskie / Step-Up na skrzynię", reps: "3x10–12/str.", base: "20 kg" },
+            { id: "b2", name: "2. Wiosłowanie na maszynie siedząc z podparciem", reps: "3x10–12", base: "52 kg" },
+            { id: "b3", name: "3. Wyciskanie hantli na ławce skośnej", reps: "3x10–12", base: "20–22,5 kg x2 (pilnuj RIR 2)" },
+            { id: "b4", name: "4. Wyciskanie hantli nad głowę siedząc z oparciem", reps: "3x10–12", base: "12,5–15 kg x2" },
+            { id: "b5", name: "5. Wspięcia na palce w siadzie (Achilles)", reps: "3x12–15 (pauza 2 s)", base: "40+11,3 kg (51,3 kg)" },
+            { id: "b6", name: "6. Prostowanie ramion na wyciągu z linką", reps: "3x12", base: "29,3 kg" },
+            { id: "b7", name: "7. Dead Bug z obciążeniem", reps: "3x12/str.", base: "1x5 kg, 2x10 kg" }
+          ]
+        }
+      };
+
+      const COOLDOWN_STEPS = [
+        { title: "1a. Wykrok rycerski — Lewa strona", target: "Zginacze bioder", duration: 40, cue: "Klęknij na lewym kolanie, prawa stopa z przodu (90°). Napnij brzuch i delikatnie wypchnij biodra w przód bez pogłębiania lordozy lędźwiowej." },
+        { title: "1b. Wykrok rycerski — Prawa strona", target: "Zginacze bioder", duration: 40, cue: "Zmień nogę. Oddychaj spokojnie, utrzymuj proste plecy i napięty pośladek nogi zakrocznej." },
+        { title: "2a. Rozciąganie pośladków — Lewa strona", target: "Pośladki / Gruszkowaty", duration: 40, cue: "Pozycja gołębia lub leżąc na plecach: oprzyj lewą kostkę na prawym udzie i przyciągnij prawe udo do klatki." },
+        { title: "2b. Rozciąganie pośladków — Prawa strona", target: "Pośladki / Gruszkowaty", duration: 40, cue: "Zmień stronę. Barki i głowa luźno na macie, spokojny wydech." },
+        { title: "3a. Skłon do prostej nogi — Lewa noga", target: "Tył uda", duration: 40, cue: "Usiądź na macie, lewa noga prosta, prawa ugięta. Pochyl się z bioder z prostymi plecami (nie garb lędźwi)." },
+        { title: "3b. Skłon do prostej nogi — Prawa noga", target: "Tył uda", duration: 40, cue: "Zmień stronę. Delikatne rozciąganie bez bólu pod kolanem." },
+        { title: "4. Pozycja dziecka", target: "Dekompresja lędźwi", duration: 45, cue: "Usiądź na piętach, wyciągnij ramiona daleko przed siebie, oprzyj czoło o matę i całkowicie rozluźnij dolny odcinek pleców." }
+      ];
+
+      /***********************************************************************
+       * 3. 6 ANTI-REFLUX DIET VARIANTS (NO KAPSALON, NO BUDGET MODE)
+       ***********************************************************************/
+      const DIET_VARIANTS = {
+        1: {
+          id: 1,
+          name: "Wariant 1",
+          tag: "Owsianka • Kurczak z ziemniakami • Pasta jajeczna",
+          kcalHC: 2357, macrosHC: { b: 150, w: 238, t: 97 },
+          mountainTopup: {
+            breakfast: "+30 g płatków owsianych i 1 dojrzały banan (120 g)",
+            lunch: "+140 g ziemniaków (łącznie 420 g) + szczypta soli pod sód",
+            trail: "Banany, 2–3 żele/musy owocowe, daktyle + 500–750 ml wody z elektrolitami/h"
+          },
+          meals: [
+            {
+              slot: "Śniadanie",
+              title: "Owocowa owsianka z serkiem wiejskim i masłem orzechowym",
+              time: "5 min",
+              kcalHC: 781,
+              refluxNote: "Łagodne, kojące śniadanie — płatki owsiane chronią śluzówkę żołądka.",
+              ingredients: [
+                { name: "Płatki owsiane górskie", carbScale: { HC: "60 g", MC: "45 g", LC: "30 g" }, mAdd: "+30 g" },
+                { name: "Mleko 1,5%", amount: "250 ml" },
+                { name: "Serek wiejski", amount: "200 g" },
+                { name: "Masło orzechowe", amount: "30 g" },
+                { name: "Borówki mrożone", amount: "100 g" },
+                { name: "Cynamon", amount: "szczypta" }
+              ]
+            },
+            {
+              slot: "Obiad (gotuj na 3 dni)",
+              title: "Soczysta pierś z kurczaka z ziemniakami i fasolką szparagową",
+              time: "20 min",
+              kcalHC: 800,
+              refluxNote: "Refluks: pomiń czosnek granulowany; przy zgadze pomiń zasmażkę z masła i bułki tartej.",
+              ingredients: [
+                { name: "Ziemniaki", carbScale: { HC: "280 g", MC: "210 g", LC: "140 g" }, mAdd: "+140 g" },
+                { name: "Pierś z kurczaka", amount: "200 g" },
+                { name: "Fasolka szparagowa mrożona", amount: "150 g" },
+                { name: "Olej rzepakowy + masło", amount: "15 g + 15 g" },
+                { name: "Bułka tarta", amount: "20 g" },
+                { name: "Papryka słodka, koperek", amount: "do smaku" }
+              ]
+            },
+            {
+              slot: "Kolacja",
+              title: "Kanapki z pastą z jajka i serka wiejskiego",
+              time: "10 min",
+              kcalHC: 776,
+              refluxNote: "Zjedz min. 2,5–3 h przed snem.",
+              ingredients: [
+                { name: "Chleb żytni razowy", carbScale: { HC: "120 g (4 kr.)", MC: "90 g (3 kr.)", LC: "60 g (2 kr.)" } },
+                { name: "Serek wiejski", amount: "200 g" },
+                { name: "Jajka na twardo", amount: "2 szt." },
+                { name: "Masło", amount: "15 g" },
+                { name: "Ogórek świeży + roszponka", amount: "150 g + 50 g" }
+              ]
+            }
+          ],
+          shopping: [
+            "Płatki owsiane górskie (180 g)",
+            "Ziemniaki (840 g)",
+            "Chleb żytni razowy (360 g – 12 kromek)",
+            "Bułka tarta (60 g)",
+            "Pierś z kurczaka (600 g)",
+            "Serek wiejski (1200 g – 6 szt.)",
+            "Jaja (6 szt.)",
+            "Mleko 1,5% (750 ml)",
+            "Masło (90 g)",
+            "Borówki mrożone (300 g)",
+            "Fasolka szparagowa mrożona (450 g)",
+            "Ogórek świeży (450 g) + roszponka (150 g) + koperek",
+            "Masło orzechowe (90 g) + olej rzepakowy (45 ml) + cynamon + papryka słodka"
+          ]
+        },
+        2: {
+          id: 2,
+          name: "Wariant 2",
+          tag: "Makrela Omega-3 • Pulpety koperkowe • Makaron na słodko",
+          kcalHC: 2439, macrosHC: { b: 153, w: 250, t: 88 },
+          mountainTopup: {
+            breakfast: "+2 kromki chleba (60 g) i 1 banan (120 g)",
+            lunch: "+25 g kuskusu (łącznie 75 g) na szybki glikogen",
+            trail: "Banany, 2–3 żele/musy owocowe, daktyle + 500–750 ml wody z elektrolitami/h"
+          },
+          meals: [
+            {
+              slot: "Śniadanie",
+              title: "Kanapka z pastą z makreli oraz jajka (Omega-3)",
+              time: "10 min",
+              kcalHC: 820,
+              refluxNote: "Ogórek świeży zamiast pomidora; bogate w Omega-3 wspierające ścięgno Achillesa.",
+              ingredients: [
+                { name: "Chleb żytni razowy", carbScale: { HC: "150 g (5 kr.)", MC: "120 g (4 kr.)", LC: "75 g (2–3 kr.)" }, mAdd: "+60 g" },
+                { name: "Makrela wędzona", amount: "120 g" },
+                { name: "Jajko na twardo", amount: "1 szt." },
+                { name: "Jogurt naturalny 2%", amount: "60 g" },
+                { name: "Ogórek świeży + papryka czerwona", amount: "160 g + 85 g" }
+              ]
+            },
+            {
+              slot: "Obiad (gotuj na 3 dni)",
+              title: "Pulpety z indyka w sosie koperkowym z kuskusem",
+              time: "25 min",
+              kcalHC: 812,
+              refluxNote: "Refluks: bez cebuli i czosnku, dopraw majerankiem i koperkiem.",
+              ingredients: [
+                { name: "Kuskus", carbScale: { HC: "50 g", MC: "38 g", LC: "25 g" }, mAdd: "+25 g" },
+                { name: "Mięso mielone z indyka", amount: "200 g" },
+                { name: "Marchew + groszek mrożony", amount: "80 g + 75 g" },
+                { name: "Bulion warzywny", amount: "300 ml" },
+                { name: "Śmietanka 12% + mąka pszenna", amount: "80 g + 6 g" },
+                { name: "Olej rzepakowy + koperek", amount: "10 g + pęczek" }
+              ]
+            },
+            {
+              slot: "Kolacja",
+              title: "Domowe danie makaronowe na słodko z serkiem wiejskim i borówkami",
+              time: "10 min",
+              kcalHC: 807,
+              refluxNote: "Bardzo lekka kolacja przed snem.",
+              ingredients: [
+                { name: "Makaron", carbScale: { HC: "90 g", MC: "65 g", LC: "45 g" } },
+                { name: "Serek wiejski", amount: "300 g" },
+                { name: "Borówki mrożone", amount: "100 g" },
+                { name: "Pestki słonecznika + erytrol", amount: "20 g" }
+              ]
+            }
+          ],
+          shopping: [
+            "Kuskus (150 g) + makaron (270 g)",
+            "Chleb żytni razowy (450 g – 15 kromek) + mąka pszenna (18 g)",
+            "Mięso mielone z indyka (600 g)",
+            "Makrela wędzona (360 g)",
+            "Serek wiejski (900 g – 4,5 szt.)",
+            "Jaja (3 szt.) + jogurt 2% (180 g) + śmietanka 12% (240 ml)",
+            "Borówki mrożone (300 g) + groszek mrożony (225 g)",
+            "Ogórek świeży (480 g) + papryka czerwona (255 g) + marchew (240 g) + koperek",
+            "Pestki słonecznika (60 g) + bulion warzywny (900 ml) + olej (30 ml) + erytrol + majeranek"
+          ]
+        },
+        3: {
+          id: 3,
+          name: "Wariant 3",
+          tag: "Jaglanka • Makaron śmietanowy z cukinią • Tost z mozzarellą",
+          kcalHC: 2422, macrosHC: { b: 141, w: 280, t: 82 },
+          mountainTopup: {
+            breakfast: "+30 g płatków jaglanych i 1 banan (120 g)",
+            lunch: "+50 g makaronu (łącznie 150 g) na doładowanie węglowodanów",
+            trail: "Banany, 2–3 żele/musy owocowe, daktyle + 500–750 ml wody z elektrolitami/h"
+          },
+          meals: [
+            {
+              slot: "Śniadanie",
+              title: "Jaglanka z jabłkiem oraz cynamonem",
+              time: "10 min",
+              kcalHC: 816,
+              refluxNote: "Płatki jaglane działają zasadotwórczo i łagodzą kwasowość żołądka.",
+              ingredients: [
+                { name: "Płatki jaglane", carbScale: { HC: "65 g", MC: "50 g", LC: "32 g" }, mAdd: "+30 g" },
+                { name: "Mleko 1,5%", amount: "250 ml" },
+                { name: "Skyr naturalny", amount: "150 g" },
+                { name: "Jabłko + cynamon + erytrol", amount: "150 g" },
+                { name: "Masło orzechowe + pestki słonecznika", amount: "25 g + 20 g" }
+              ]
+            },
+            {
+              slot: "Obiad (gotuj na 3 dni)",
+              title: "Makaron z kurczakiem w sosie śmietanowo-ziołowym z cukinią",
+              time: "15–20 min",
+              kcalHC: 804,
+              refluxNote: "Refluks: bez cebuli; przy zgadze użyj pół na pół śmietanki 12% z jogurtem 2%.",
+              ingredients: [
+                { name: "Makaron", carbScale: { HC: "100 g", MC: "75 g", LC: "50 g" }, mAdd: "+50 g" },
+                { name: "Pierś z kurczaka", amount: "175 g" },
+                { name: "Cukinia", amount: "100 g" },
+                { name: "Śmietanka 12%", amount: "108 g" },
+                { name: "Olej rzepakowy + zioła prowansalskie + natka", amount: "10 g" }
+              ]
+            },
+            {
+              slot: "Kolacja",
+              title: "Tost z mozzarellą oraz szynką z kurczaka",
+              time: "7 min",
+              kcalHC: 802,
+              refluxNote: "Ogórek świeży zamiast pomidorków koktajlowych; wybieraj mozzarellę light.",
+              ingredients: [
+                { name: "Chleb żytni razowy", carbScale: { HC: "180 g (6 kr.)", MC: "135 g (4–5 kr.)", LC: "90 g (3 kr.)" } },
+                { name: "Mozzarella light", amount: "120 g" },
+                { name: "Szynka z kurczaka", amount: "30 g" },
+                { name: "Ogórek świeży", amount: "160 g" }
+              ]
+            }
+          ],
+          shopping: [
+            "Płatki jaglane (195 g) + makaron (300 g)",
+            "Chleb żytni razowy (540 g – 18 kromek)",
+            "Pierś z kurczaka (525 g) + szynka z kurczaka (90 g)",
+            "Mozzarella kulka light (360 g – 3 szt.)",
+            "Skyr naturalny (450 g – 3 szt.)",
+            "Mleko 1,5% (750 ml) + śmietanka 12% (324 ml)",
+            "Jabłka (450 g – 3 szt.) + cukinia (300 g) + ogórek świeży (480 g) + natka",
+            "Masło orzechowe (75 g) + pestki słonecznika (60 g) + olej (30 ml) + cynamon + zioła prowansalskie"
+          ]
+        },
+        4: {
+          id: 4,
+          name: "Wariant 4",
+          tag: "Serek z owsem • Pieczony mintaj • Carpaccio z buraka",
+          kcalHC: 2368, macrosHC: { b: 157, w: 246, t: 89 },
+          mountainTopup: {
+            breakfast: "+30 g płatków owsianych i 1 banan (120 g)",
+            lunch: "+40 g ryżu basmati/białego (łącznie 120 g)",
+            trail: "Banany, 2–3 żele/musy owocowe, daktyle + 500–750 ml wody z elektrolitami/h"
+          },
+          meals: [
+            {
+              slot: "Śniadanie",
+              title: "Serek wiejski na słodko z masłem orzechowym, dżemem i owsem",
+              time: "5 min",
+              kcalHC: 805,
+              refluxNote: "Refluks: przy silnym refluksie zamień dżem jagodowy na 1 dojrzałego banana.",
+              ingredients: [
+                { name: "Płatki owsiane górskie (zalane wrzątkiem)", carbScale: { HC: "70 g", MC: "50 g", LC: "35 g" }, mAdd: "+30 g" },
+                { name: "Serek wiejski", amount: "300 g" },
+                { name: "Masło orzechowe", amount: "25 g" },
+                { name: "Dżem jagodowy (lub 1 banan)", amount: "60 g" }
+              ]
+            },
+            {
+              slot: "Obiad (gotuj na 3 dni)",
+              title: "Pieczony mintaj z ryżem i surówką z kapusty pekińskiej",
+              time: "20 min",
+              kcalHC: 793,
+              refluxNote: "Refluks: pomiń sok z cytryny, upiecz rybę z koperkiem i odrobiną wody.",
+              ingredients: [
+                { name: "Ryż basmati lub biały", carbScale: { HC: "80 g", MC: "60 g", LC: "40 g" }, mAdd: "+40 g" },
+                { name: "Filet z mintaja", amount: "300 g" },
+                { name: "Kapusta pekińska + papryka + ogórek", amount: "100 g + 85 g + 75 g" },
+                { name: "Olej rzepakowy + koperek", amount: "25 g" }
+              ]
+            },
+            {
+              slot: "Kolacja",
+              title: "Carpaccio z buraka z serkiem wiejskim i pieczywem",
+              time: "5 min",
+              kcalHC: 770,
+              refluxNote: "Refluks: pomiń czerwoną cebulę! Buraki dostarczają azotanów pod biegi.",
+              ingredients: [
+                { name: "Chleb żytni razowy", carbScale: { HC: "90 g (3 kr.)", MC: "65 g (2 kr.)", LC: "45 g (1,5 kr.)" } },
+                { name: "Gotowane buraki", amount: "200 g" },
+                { name: "Serek wiejski", amount: "300 g" },
+                { name: "Papryka czerwona + olej rzepakowy + szczypiorek/zioła", amount: "85 g + 15 g" }
+              ]
+            }
+          ],
+          shopping: [
+            "Płatki owsiane górskie (210 g) + ryż basmati/biały (240 g)",
+            "Chleb żytni razowy (270 g – 9 kromek)",
+            "Filet z mintaja mrożony (900 g)",
+            "Serek wiejski (1800 g – 9 szt.)",
+            "Buraki gotowane (600 g) + kapusta pekińska (300 g)",
+            "Papryka czerwona (510 g) + ogórek świeży (225 g) + koperek + szczypiorek",
+            "Masło orzechowe (75 g) + dżem jagodowy (180 g) + olej rzepakowy (120 ml) + zioła prowansalskie"
+          ]
+        },
+        5: {
+          id: 5,
+          name: "Wariant 5",
+          tag: "Kanapka z jajkiem • Kotlet z indyka • Owsianka z bananem",
+          kcalHC: 2405, macrosHC: { b: 158, w: 272, t: 78 },
+          mountainTopup: {
+            breakfast: "+2 kromki chleba (60 g) i 1 banan (120 g)",
+            lunch: "+35 g białej kaszy gryczanej (łącznie 105 g)",
+            trail: "Banany, 2–3 żele/musy owocowe, daktyle + 500–750 ml wody z elektrolitami/h"
+          },
+          meals: [
+            {
+              slot: "Śniadanie",
+              title: "Kanapka z jajkiem i szynką z kurczaka",
+              time: "10 min",
+              kcalHC: 792,
+              refluxNote: "Ogórek świeży zamiast pomidora; przy zgadze ogranicz rzodkiewkę.",
+              ingredients: [
+                { name: "Chleb żytni razowy", carbScale: { HC: "150 g (5 kr.)", MC: "120 g (4 kr.)", LC: "75 g (2–3 kr.)" }, mAdd: "+60 g" },
+                { name: "Jajka na twardo", amount: "3 szt." },
+                { name: "Serek śmietankowy + szynka z kurczaka", amount: "50 g + 50 g" },
+                { name: "Ogórek świeży + rzodkiewka + szczypiorek", amount: "160 g + 60 g" }
+              ]
+            },
+            {
+              slot: "Obiad (gotuj na 3 dni)",
+              title: "Kotlet z indyka z białą kaszą gryczaną i buraczkami",
+              time: "20 min",
+              kcalHC: 802,
+              refluxNote: "Refluks: bez cebuli w kotlecie i bez cytryny w buraczkach.",
+              ingredients: [
+                { name: "Biała kasza gryczana (niepalona)", carbScale: { HC: "70 g", MC: "50 g", LC: "35 g" }, mAdd: "+35 g" },
+                { name: "Mięso mielone z indyka", amount: "250 g" },
+                { name: "Bułka tarta + olej rzepakowy + natka", amount: "20 g + 10 g" },
+                { name: "Gotowane buraki z erytrolem", amount: "100 g" }
+              ]
+            },
+            {
+              slot: "Kolacja",
+              title: "Owsianka z masłem orzechowym i bananem",
+              time: "5 min",
+              kcalHC: 811,
+              refluxNote: "Kojąca, łagodna kolacja przed snem.",
+              ingredients: [
+                { name: "Płatki owsiane górskie", carbScale: { HC: "70 g", MC: "50 g", LC: "35 g" } },
+                { name: "Banan", carbScale: { HC: "120 g (1 szt.)", MC: "120 g (1 szt.)", LC: "60 g (0,5 szt.)" } },
+                { name: "Mleko 1,5% + skyr naturalny", amount: "250 ml + 225 g" },
+                { name: "Masło orzechowe", amount: "30 g" }
+              ]
+            }
+          ],
+          shopping: [
+            "Płatki owsiane górskie (210 g) + biała kasza gryczana niepalona (210 g)",
+            "Chleb żytni razowy (450 g – 15 kromek) + bułka tarta (60 g)",
+            "Mięso mielone z indyka (750 g) + szynka z kurczaka (150 g)",
+            "Jaja (9 szt.) + skyr naturalny (675 g – 4,5 szt.)",
+            "Mleko 1,5% (750 ml) + serek śmietankowy (150 g)",
+            "Banany (360 g – 3 szt.) + buraki gotowane (300 g)",
+            "Ogórek świeży (480 g) + rzodkiewka (180 g) + szczypiorek + natka",
+            "Masło orzechowe (90 g) + olej rzepakowy (30 ml) + erytrol"
+          ]
+        },
+        6: {
+          id: 6,
+          name: "Wariant 6",
+          tag: "Serek z gruszką • Pieczony „schabowy” • Twaróg z czarnuszką",
+          kcalHC: 2410, macrosHC: { b: 145, w: 290, t: 83 },
+          mountainTopup: {
+            breakfast: "+2 wafle ryżowe (20 g) i 1 banan (120 g)",
+            lunch: "+185 g ziemniaków (łącznie 560 g)",
+            trail: "Banany, 2–3 żele/musy owocowe, daktyle + 500–750 ml wody z elektrolitami/h"
+          },
+          meals: [
+            {
+              slot: "Śniadanie",
+              title: "Serek wiejski z miodem, orzechami włoskimi, gruszką i waflami",
+              time: "5 min",
+              kcalHC: 808,
+              refluxNote: "Gruszka i orzechy włoskie (Omega-3) są łagodne i przeciwzapalne dla Achillesa.",
+              ingredients: [
+                { name: "Wafle ryżowe", carbScale: { HC: "50 g (5 szt.)", MC: "40 g (4 szt.)", LC: "25 g (2–3 szt.)" }, mAdd: "+20 g" },
+                { name: "Miód", carbScale: { HC: "24 g", MC: "24 g", LC: "12 g" } },
+                { name: "Serek wiejski", amount: "300 g" },
+                { name: "Orzechy włoskie + gruszka", amount: "25 g + 130 g" }
+              ]
+            },
+            {
+              slot: "Obiad (1 blacha na 3 dni)",
+              title: "Pieczony „schabowy” z piersi kurczaka z ziemniakami i surówką",
+              time: "25 min",
+              kcalHC: 817,
+              refluxNote: "Refluks: bez czosnku granulowanego i cytryny; pieczenie eliminuje ciężki tłuszcz ze smażenia.",
+              ingredients: [
+                { name: "Ziemniaki", carbScale: { HC: "375 g", MC: "280 g", LC: "190 g" }, mAdd: "+185 g" },
+                { name: "Pierś z kurczaka", amount: "200 g" },
+                { name: "Mleko + bułka tarta + olej rzepakowy", amount: "30 ml + 15 g + 20 g" },
+                { name: "Surówka: marchewka + jabłko + natka", amount: "80 g + 75 g" },
+                { name: "Rozmaryn, papryka słodka", amount: "przyprawy" }
+              ]
+            },
+            {
+              slot: "Kolacja",
+              title: "Pasta z sera twarogowego z czarnuszką i warzywami",
+              time: "5 min",
+              kcalHC: 785,
+              refluxNote: "Czarnuszka (10 g) działa ochronnie na śluzówkę żołądka; ogórek zamiast pomidora.",
+              ingredients: [
+                { name: "Chleb żytni razowy", carbScale: { HC: "120 g (4 kr.)", MC: "90 g (3 kr.)", LC: "60 g (2 kr.)" } },
+                { name: "Twaróg półtłusty + mleko 1,5%", amount: "150 g + 60 ml" },
+                { name: "Czarnuszka + olej rzepakowy", amount: "10 g + 15 g" },
+                { name: "Ogórek świeży + papryka + rzodkiewka + roszponka", amount: "310 g + 170 g + 30 g + 25 g" }
+              ]
+            }
+          ],
+          shopping: [
+            "Ziemniaki (1125 g) + chleb żytni razowy (360 g – 12 kromek)",
+            "Wafle ryżowe (150 g) + bułka tarta (45 g)",
+            "Pierś z kurczaka (600 g)",
+            "Serek wiejski (900 g – 4,5 szt.) + twaróg półtłusty (450 g) + mleko 1,5% (270 ml)",
+            "Gruszki (390 g – 3 szt.) + jabłka (225 g) + marchew (240 g)",
+            "Ogórek świeży (930 g) + papryka czerwona (510 g) + rzodkiewka (90 g) + roszponka (75 g) + natka",
+            "Orzechy włoskie (75 g) + miód (72 g) + czarnuszka (30 g) + olej (105 ml) + rozmaryn + papryka słodka"
+          ]
+        }
+      };
+
+      const MOUNTAIN_SHOPPING_EXTRA = [
+        "🏔️ [Paliwo górskie] Banany (3–4 szt.)",
+        "🏔️ [Paliwo górskie] Żele energetyczne / musy owocowe w tubce (4–6 szt.)",
+        "🏔️ [Paliwo górskie] Suszone daktyle (1 op.)",
+        "🏔️ [Paliwo górskie] Elektrolity (tabletki / saszetki)",
+        "🏔️ [Paliwo górskie] Dodatkowy ryż / wafle ryżowe (+150 g)"
+      ];
+
+      const VACATION_DATA = {
+        rules: [
+          { n: "1", t: "Kotwica białkowa w 3 głównych posiłkach", d: "Nie liczysz kalorii ani gramów, ale w śniadaniu, obiedzie i kolacji zawsze ląduje konkretne białko (jajka, twaróg/skyr, ryba, chude mięso, owoce morza)." },
+          { n: "2", t: "Zasada 1 talerza i 80% sytości + 1:1 woda", d: "Na bufecie nakładasz 1 pełny talerz (połowa warzywa, ćwiartka białko, ćwiartka węgle) i jesz do 80% sytości. Przy alkoholu: 1 porcja = 1 duża szklanka wody." },
+          { n: "3", t: "Luźny ruch bez presji + 1 dzień 🟢 LC po powrocie", d: "Celuj w 8–10 tys. kroków, pływanie lub luźne 30–45 min Z1/Z2 bez stresu o siłownię. Pierwszego dnia po powrocie robisz 1 dzień buforowy 🟢 Low Carb." }
+        ],
+        inspirations: [
+          { slot: "Śniadanie (Hotel / Apartament)", items: ["Omlet lub 3 jajka + 1–2 bułki + świeże warzywa", "Skyr / jogurt grecki + owoce sezonowe + garść orzechów lub owsa", "Kanapki z chudą wędliną drobiową / łososiem wędzonym i ogórkiem"] },
+          { slot: "Obiad (Restauracja / Tawerna)", items: ["Grillowana ryba lub owoce morza + ziemniaki/ryż + duża porcja warzyw", "Pierś z kurczaka lub indyka z grilla + kasza/ziemniaki + surówka", "Lekki makaron z kurczakiem i warzywami lub zupa rybna"] },
+          { slot: "Kolacja (Lekko na wieczór)", items: ["Sałatka z grillowanym kurczakiem, tuńczykiem lub mozzarellą + 1–2 kromki pieczywa", "Twarożek / serek wiejski z ogórkiem, rzodkiewką i pieczywem", "Pieczone warzywa z chudą rybą lub mięsem"] }
+        ]
+      };
+
+      /***********************************************************************
+       * 4. STATE MANAGEMENT (localStorage with safe try/catch)
+       ***********************************************************************/
+      const DEFAULT_STATE = {
+        theme: "dark",
+        completedDays: {},
+        carbOverrides: {},
+        mountainMode: false,
+        vacationMode: false,
+        refluxMode: false,
+        gymWeights: {
+          a1: "140+72,5 kg", a2: "43 kg", a3: "22,5 kg x2", a4: "52 kg", a5: "10 kg x2", a6: "10 kg x2", a7: "Deska 60 s",
+          b1: "20 kg", b2: "52 kg", b3: "20–22,5 kg x2", b4: "12,5–15 kg x2", b5: "40+11,3 kg", b6: "29,3 kg", b7: "1x5 kg, 2x10 kg"
+        },
+        gymCheckedSets: {},
+        gymHistory: [],
+        shoppingChecked: {},
+        measurements: [
+          { id: "base-2026-11-08", date: "2026-11-08", weight: 90.7, waistNavel: 96, waistNarrow: null, hips: null, chest: 104, thigh: 56, arm: null, calf: "", rhr: null }
+        ],
+        gelCalc: { minutes: 120, carbsPerHour: 45 }
+      };
+
+      function cloneObj(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneObj(DEFAULT_STATE);
+          const parsed = JSON.parse(raw);
+          const merged = Object.assign(cloneObj(DEFAULT_STATE), parsed);
+          merged.gymWeights = Object.assign(cloneObj(DEFAULT_STATE.gymWeights), parsed.gymWeights || {});
+          merged.gelCalc = Object.assign(cloneObj(DEFAULT_STATE.gelCalc), parsed.gelCalc || {});
+          if (!Array.isArray(merged.measurements) || merged.measurements.length === 0) {
+            merged.measurements = cloneObj(DEFAULT_STATE.measurements);
+          }
+          if (merged.mountainMode && merged.vacationMode) {
+            merged.mountainMode = false;
+          }
+          return merged;
+        } catch (e) {
+          return cloneObj(DEFAULT_STATE);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota / private mode errors safely
+        }
+      }
+
+      let state = loadState();
+
+      /***********************************************************************
+       * 5. DATE & UI RUNTIME STATE
+       ***********************************************************************/
+      function getLocalTodayISO() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function daysBetweenISO(a, b) {
+        const d1 = new Date(a + "T12:00:00");
+        const d2 = new Date(b + "T12:00:00");
+        return Math.round((d2 - d1) / 86400000);
+      }
+
+      const todayISO = getLocalTodayISO();
+      const isBeforeStart = todayISO < PLAN_START;
+      const initialSelectedDate = SCHEDULE_MAP[todayISO] ? todayISO : PLAN_START;
+
+      const ui = {
+        activeTab: "today",
+        selectedDate: initialSelectedDate,
+        calendarMonth: initialSelectedDate.slice(0, 7),
+        activeGymSet: "A",
+        warmupOpen: false,
+        gymHistoryOpen: false,
+        activeDietVariant: 1,
+        dietPreviewCarb: "HC",
+        restTimer: { total: 90, remaining: 90, running: false, interval: null },
+        cooldownTimer: { stepIdx: 0, remaining: COOLDOWN_STEPS[0].duration, running: false, interval: null }
+      };
+
+      /***********************************************************************
+       * 6. HELPERS (Formatting, Audio, Toast, Confirm Modal)
+       ***********************************************************************/
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      const DAYS_PL = ["Niedziela", "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota"];
+      const MONTHS_PL = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
+
+      function formatDatePL(iso) {
+        const d = new Date(iso + "T12:00:00");
+        return `${DAYS_PL[d.getDay()]}, ${d.getDate()} ${MONTHS_PL[d.getMonth()]} ${d.getFullYear()}`;
+      }
+
+      function formatShortDate(iso) {
+        const parts = iso.split("-");
+        return `${parts[2]}.${parts[1]}.${parts[0]}`;
+      }
+
+      function formatMMSS(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      function getCompletedCount() {
+        return SCHEDULE.filter(d => !!state.completedDays[d.date]).length;
+      }
+
+      function getCarbMeta(code) {
+        if (code === "HC") return { emoji: "🔴", short: "HC 100%", label: "High Carb (100% węgli)", kcal: "~2380–2430 kcal", badgeClass: "badge-hc", dotColor: "#f43f5e", factor: 1.0 };
+        if (code === "MC") return { emoji: "🟡", short: "MC 75%", label: "Medium Carb (75% węgli)", kcal: "~2180–2260 kcal", badgeClass: "badge-mc", dotColor: "#f59e0b", factor: 0.92 };
+        if (code === "LC") return { emoji: "🟢", short: "LC 50%", label: "Low Carb (50% węgli)", kcal: "~1980–2060 kcal", badgeClass: "badge-lc", dotColor: "#10b981", factor: 0.84 };
+        return { emoji: "⚪", short: "Okno", label: "Okno Świąteczno-Imprezowe", kcal: "Elastycznie", badgeClass: "badge-okno", dotColor: "#e2e8f0", factor: 1.0 };
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+      }
+
+      function playBeep(freq, dur, count) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          for (let i = 0; i < count; i++) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.12, ctx.currentTime + i * (dur + 0.1));
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * (dur + 0.1) + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + i * (dur + 0.1));
+            osc.stop(ctx.currentTime + i * (dur + 0.1) + dur);
+          }
+        } catch (e) {
+          // Ignore audio restrictions
+        }
+      }
+
+      let confirmCallback = null;
+      function openConfirmModal(title, text, onOk) {
+        document.getElementById("confirmTitle").textContent = title;
+        document.getElementById("confirmText").textContent = text;
+        confirmCallback = onOk;
+        document.getElementById("confirmModal").classList.add("open");
+      }
+
+      function closeConfirmModal() {
+        document.getElementById("confirmModal").classList.remove("open");
+        confirmCallback = null;
+      }
+
+      document.getElementById("confirmOkBtn").addEventListener("click", () => {
+        const cb = confirmCallback;
+        closeConfirmModal();
+        if (cb) cb();
+      });
+
+      function applyTheme() {
+        if (state.theme === "light") {
+          document.body.classList.add("light");
+          document.getElementById("themeBtn").textContent = "🌙";
+        } else {
+          document.body.classList.remove("light");
+          document.getElementById("themeBtn").textContent = "☀️";
+        }
+      }
+
+      /***********************************************************************
+       * 7. SHARED MODE SWITCHER & MEAL RENDERERS
+       ***********************************************************************/
+      function renderModeSwitches() {
+        return `
+          <div class="grid-3">
+            <button class="mode-btn ${state.mountainMode ? 'on-mountain' : ''}" onclick="toggleMountainMode()">
+              <div class="m-top"><span>🏔️ Góry</span><span class="dot"></span></div>
+              <div class="m-sub">+750 kcal W</div>
+            </button>
+            <button class="mode-btn ${state.vacationMode ? 'on-vacation' : ''}" onclick="toggleVacationMode()">
+              <div class="m-top"><span>🏖️ Wakacje</span><span class="dot"></span></div>
+              <div class="m-sub">Zero liczenia</div>
+            </button>
+            <button class="mode-btn ${state.refluxMode ? 'on-reflux' : ''}" onclick="toggleRefluxMode()">
+              <div class="m-top"><span>🛡️ Refluks</span><span class="dot"></span></div>
+              <div class="m-sub">4 posiłki</div>
+            </button>
+          </div>
+        `;
+      }
+
+      function renderVacationView(includeInspirations) {
+        return `
+          <div class="stack">
+            <div class="callout callout-cyan stack-sm">
+              <div class="h3">🏖️ Tryb Wakacje — Zero stresu i liczenia</div>
+              <div class="small muted">Waga kuchenna zostaje w domu. Trzymasz 3 proste zasady:</div>
+              ${VACATION_DATA.rules.map(r => `
+                <div class="card-sub">
+                  <div style="font-weight:800;font-size:12px;">${r.n}. ${escapeHtml(r.t)}</div>
+                  <div class="small muted" style="margin-top:2px;">${escapeHtml(r.d)}</div>
+                </div>
+              `).join("")}
+            </div>
+            ${includeInspirations ? `
+              <div class="stack-sm">
+                <div class="label-xs">Inspiracje posiłków (hotel / restauracja)</div>
+                ${VACATION_DATA.inspirations.map(g => `
+                  <div class="card-sub">
+                    <div style="font-weight:800;font-size:12px;color:var(--cyan);margin-bottom:4px;">${escapeHtml(g.slot)}</div>
+                    <ul style="padding-left:16px;font-size:12px;display:flex;flex-direction:column;gap:4px;">
+                      ${g.items.map(it => `<li>${escapeHtml(it)}</li>`).join("")}
+                    </ul>
+                  </div>
+                `).join("")}
+              </div>
+            ` : `
+              <button class="btn btn-sky" onclick="switchTab('diet')">🍽️ Zobacz inspiracje posiłków na wyjazd →</button>
+            `}
+          </div>
+        `;
+      }
+
+      function renderVariantMeals(variantId, carbLevel) {
+        const v = DIET_VARIANTS[variantId];
+        const scaleKey = state.mountainMode ? "HC" : (["HC", "MC", "LC"].includes(carbLevel) ? carbLevel : "HC");
+        const carbBadge = getCarbMeta(scaleKey).badgeClass;
+
+        const mealsHtml = v.meals.map((meal, idx) => {
+          const mountainExtra = state.mountainMode && idx === 0
+            ? v.mountainTopup.breakfast
+            : (state.mountainMode && idx === 1 ? v.mountainTopup.lunch : null);
+          const showRefluxSplit = state.refluxMode && idx === 1;
+
+          return `
+            <div class="card-sub stack-sm" style="${state.mountainMode ? 'border-color:rgba(245,158,11,0.45);' : state.refluxMode ? 'border-color:rgba(20,184,166,0.45);' : ''}">
+              <div class="row">
+                <span class="label-xs">${escapeHtml(meal.slot)}</span>
+                <span class="badge badge-okno">⏱ ${escapeHtml(meal.time)}</span>
+              </div>
+              <div class="h3">${escapeHtml(meal.title)}</div>
+
+              ${mountainExtra ? `
+                <div class="callout callout-amber small">
+                  <b>🏔️ Doładowanie górskie:</b> ${escapeHtml(mountainExtra)}
+                </div>
+              ` : ""}
+
+              ${showRefluxSplit ? `
+                <div class="callout callout-teal small">
+                  <b>🛡️ Tryb Refluks (4 posiłki dziennie):</b> podziel obiad na 2 mniejsze porcje (~400 kcal każda, np. 12:30 i 15:30). Zachowaj min. 2,5–3 h odstępu przed wysiłkiem i snem.
+                </div>
+              ` : ""}
+
+              <ul class="ing-list">
+                ${meal.ingredients.map(ing => {
+                  const isCarb = !!ing.carbScale;
+                  let amtText = isCarb ? ing.carbScale[scaleKey] : (ing.amount || "");
+                  if (isCarb && state.mountainMode && ing.mAdd) {
+                    amtText += ` (${ing.mAdd})`;
+                  }
+                  return `
+                    <li class="ing-item">
+                      <span>${escapeHtml(ing.name)}</span>
+                      <span class="ing-amt ${isCarb ? `ing-carb ${state.mountainMode ? 'badge-amber' : carbBadge}` : ''}">${escapeHtml(amtText)}</span>
+                    </li>
+                  `;
+                }).join("")}
+              </ul>
+
+              <div class="small" style="padding:7px 9px;border-radius:9px;${state.refluxMode ? 'background:var(--teal-bg);border:1px solid rgba(20,184,166,0.4);font-weight:700;' : 'background:var(--bg-elev);color:var(--text-muted);'}">
+                ${escapeHtml(meal.refluxNote)}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const mountainTrailHtml = state.mountainMode ? `
+          <div class="callout callout-amber stack-sm">
+            <div class="h3">⚡ Paliwo na szlak (+750 kcal, zakres +600–900 kcal W)</div>
+            <div class="small">${escapeHtml(v.mountainTopup.trail)}</div>
+            <div class="small muted"><b>Reguła „Tydzień po górach”:</b> po weekendzie &gt;1500 m wzniosu wtorkowy akcent zamieniasz na lekki trucht 30–40 min (Z1/Z2) lub trenażer 45–60 min (125–135 bpm).</div>
+          </div>
+        ` : "";
+
+        return mealsHtml + mountainTrailHtml;
+      }
+
+      /***********************************************************************
+       * 8. TAB 1: DZIŚ
+       ***********************************************************************/
+      function renderTodayTab() {
+        const day = SCHEDULE_MAP[ui.selectedDate] || SCHEDULE[0];
+        const idx = SCHEDULE.findIndex(d => d.date === day.date);
+        const isDone = !!state.completedDays[day.date];
+        const doneCount = getCompletedCount();
+        const pct = Math.round((doneCount / SCHEDULE.length) * 100);
+
+        const overrideCarb = state.carbOverrides[day.date] || null;
+        const effectiveCarb = overrideCarb || day.carb;
+        const carbMeta = getCarbMeta(effectiveCarb);
+        const scaleCarb = effectiveCarb === "OKNO" ? (day.oknoBase || "MC") : effectiveCarb;
+        const variant = DIET_VARIANTS[day.variant];
+        const estKcal = state.mountainMode
+          ? variant.kcalHC + 750
+          : Math.round(variant.kcalHC * carbMeta.factor);
+
+        // Pre-start countdown banner
+        let preStartHtml = "";
+        if (isBeforeStart) {
+          const daysToStart = Math.max(0, daysBetweenISO(todayISO, PLAN_START));
+          const daysToRace = daysBetweenISO(todayISO, "2026-12-05");
+          preStartHtml = `
+            <div class="callout callout-amber stack-sm">
+              <div class="row">
+                <b>⏳ Start bloku 08.12.2026 za ${daysToStart} dni</b>
+                <span class="badge badge-amber">Podgląd</span>
+              </div>
+              ${daysToRace >= 0 ? `<div class="small">🏁 <b>Garmin Ultra Race Gdańsk 10 km (05.12):</b> za ${daysToRace} dni! Oszczędzaj nogi, nawadniaj się i trzymaj lekkostrawną dietę bez refluksu.</div>` : ""}
+            </div>
+          `;
+        }
+
+        // Contextual training guidance
+        let tipsHtml = "";
+        if (state.vacationMode) {
+          tipsHtml = `
+            <div class="callout callout-cyan small">
+              <b>🏖️ Tryb Wakacje:</b> zero presji na siłownię i tempo — 8–10 tys. kroków, pływanie lub luźne 30–45 min w Z1/Z2.
+            </div>
+          `;
+        } else if (day.type === "fbwA" || day.type === "fbwB") {
+          const setKey = day.type === "fbwA" ? "A" : "B";
+          tipsHtml = `
+            <div class="callout callout-emerald stack-sm">
+              <div class="small"><b>FBW Zestaw ${setKey}:</b> czas 75–85 min (z rozgrzewką 15' i Cool-down), zasada <b>RIR 2</b>, zero kompresji lędźwi.</div>
+              <button class="btn btn-primary" onclick="openGymSet('${setKey}')">🏋️ Otwórz Zestaw ${setKey} w Siłowni →</button>
+            </div>
+          `;
+        } else if (day.type === "run" || day.type === "longRun") {
+          tipsHtml = `
+            <div class="callout callout-sky stack-sm">
+              <div class="row-wrap">
+                <span class="badge badge-sky">❤️ BC1: 125–144 bpm</span>
+                <span class="badge badge-indigo">👟 Kadencja: 162–168 kr/min</span>
+              </div>
+              <div class="small">HRmax ~192 bpm. Odstaw <b>Altra Olympus 6 (0 mm)</b> na 3–4 tyg. — biegaj w butach z dropem <b>4–8 mm</b>. Na stromych podbiegach przechodź do dynamicznego marszu.</div>
+              ${day.gelReminder ? `
+                <div class="callout callout-amber small">
+                  <b>⚡ Long Run ${day.distance} km — Żele i Płyny:</b> 30–50 g W/h (pierwszy żel w <b>35–40. min</b>) + 500–700 ml wody z elektrolitami/h.
+                  <button class="btn btn-sm" style="margin-top:6px;" onclick="switchTab('metrics')">Otwórz kalkulator żeli →</button>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        } else if (day.type === "bike") {
+          tipsHtml = `
+            <div class="callout callout-cyan stack-sm">
+              <div class="row-wrap">
+                <span class="badge badge-cyan">🚴 Elite Avanti ERG</span>
+                <span class="badge badge-sky">125–140 bpm (120–145 W)</span>
+                <span class="badge badge-indigo">85–95 obr./min</span>
+              </div>
+              <div class="small">Wstawaj w pedały na <b>20–30 s co 20–25 min</b> (dekompresja lędźwi). Mocny wentylator, 500–750 ml płynów z elektrolitami/h, a po zejściu obowiązkowy <b>wykrok rycerski</b>.</div>
+            </div>
+          `;
+        } else if (day.type === "swim") {
+          tipsHtml = `
+            <div class="callout callout-sky small">
+              <b>🏊 Basen / Mobilność:</b> po środowym basenie (20:00) zjedz lekką kolację lub przesuń większą porcję przed basen (min. 2,5–3 h przed snem pod refluks).
+            </div>
+          `;
+        }
+
+        return `
+          ${preStartHtml}
+
+          <!-- 3 Quick Mode Switches -->
+          ${renderModeSwitches()}
+
+          <!-- Date Navigator & Progress -->
+          <section class="card stack">
+            <div class="row">
+              <button class="btn btn-sm" onclick="shiftDay(-1)" ${idx <= 0 ? "disabled" : ""}>◀ Poprzedni</button>
+              <div style="text-align:center;flex:1;">
+                <div class="label-xs" style="color:var(--emerald);">${escapeHtml(day.week)} • Dzień ${idx + 1}/91</div>
+                <input type="date" value="${day.date}" min="${PLAN_START}" max="${PLAN_END}" onchange="selectDate(this.value)" style="margin-top:4px;text-align:center;padding:5px 8px;" />
+              </div>
+              <button class="btn btn-sm" onclick="shiftDay(1)" ${idx >= SCHEDULE.length - 1 ? "disabled" : ""}>Następny ▶</button>
+            </div>
+            <div style="text-align:center;" class="muted">${formatDatePL(day.date)}</div>
+
+            <div class="stack-sm">
+              <div class="row small">
+                <span class="muted">Postęp 91-dniowego planu</span>
+                <b style="color:var(--emerald);">${doneCount} / 91 dni (${pct}%)</b>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+
+            <button class="btn ${isDone ? 'btn-done' : ''}" onclick="toggleDayCompleted('${day.date}')">
+              ${isDone ? "☑ Wykonano" : "☐ Oznacz jako wykonane"}
+            </button>
+          </section>
+
+          <!-- Training Card -->
+          <section class="card stack">
+            <div class="row">
+              <span class="label-xs" style="color:var(--sky);">Trening na dziś</span>
+              ${day.special ? `<span class="badge badge-indigo">${escapeHtml(day.special)}</span>` : ""}
+            </div>
+            <div class="h2">${escapeHtml(day.training)}</div>
+            <div class="muted">${escapeHtml(day.weekTitle)}</div>
+            ${tipsHtml}
+            <button class="btn btn-indigo" onclick="openCooldownModal()">🧘 Uruchom Cool-down pod lędźwie (4 ćw.)</button>
+          </section>
+
+          <!-- Diet Card -->
+          <section class="card stack">
+            <div class="row">
+              <div>
+                <div class="label-xs" style="color:var(--emerald);">Dieta na dziś</div>
+                <div class="h2">${state.vacationMode ? "🏖️ Tryb Wakacje" : `${variant.name} (Dzień ${day.cycle}/3)`}</div>
+              </div>
+              ${state.vacationMode
+                ? `<span class="badge badge-cyan">🏖️ Urlop</span>`
+                : state.mountainMode
+                  ? `<span class="badge badge-amber">🏔️ +750 kcal</span>`
+                  : `<span class="badge ${carbMeta.badgeClass}">${carbMeta.emoji} ${carbMeta.short}</span>`
+              }
+            </div>
+
+            ${state.refluxMode ? `
+              <div class="callout callout-teal small">
+                <b>🛡️ Tryb Refluks aktywny:</b> 4 mniejsze posiłki (~550–600 kcal), min. 2,5–3 h odstępu przed wysiłkiem i snem.
+              </div>
+            ` : ""}
+
+            ${state.vacationMode ? renderVacationView(false) : `
+              <div class="grid-2">
+                <div class="kpi-box">
+                  <div class="kpi-val">${estKcal} kcal</div>
+                  <div class="kpi-lbl">${state.mountainMode ? "Cel z +750 kcal Góry" : carbMeta.label}</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" style="color:var(--emerald);">${variant.macrosHC.b} g</div>
+                  <div class="kpi-lbl">Białko (100% zachowane)</div>
+                </div>
+              </div>
+
+              ${day.carbNote ? `<div class="callout small">ℹ️ ${escapeHtml(day.carbNote)}</div>` : ""}
+
+              ${effectiveCarb === "OKNO" && !state.mountainMode ? `
+                <div class="callout small stack-sm">
+                  <b>⚪ Protokół Okna Świątecznego:</b>
+                  <div>1. Kotwica białkowo-warzywna przed ciastem i pierogami.</div>
+                  <div>2. Zasada 1:1 przy alkoholu (1 porcja = 1 szklanka wody) + elektrolity przed snem.</div>
+                  <div>3. Zero karnych głodówek — nazajutrz wracasz na 🟢 Low Carb.</div>
+                </div>
+              ` : ""}
+
+              <div class="grid-4">
+                ${["HC", "MC", "LC", "OKNO"].map(c => {
+                  const m = getCarbMeta(c);
+                  const active = state.mountainMode ? c === "HC" : effectiveCarb === c;
+                  return `<button class="btn btn-sm ${active ? m.badgeClass : ''}" style="width:100%;" onclick="setDayCarbOverride('${day.date}','${c}')">${m.emoji} ${c === 'OKNO' ? 'Okno' : c}</button>`;
+                }).join("")}
+              </div>
+
+              <div class="stack">
+                ${renderVariantMeals(day.variant, scaleCarb)}
+              </div>
+
+              <button class="btn" onclick="openDietVariant(${day.variant})">🛒 Otwórz listę zakupów dla ${variant.name}</button>
+            `}
+          </section>
+        `;
+      }
+
+      /***********************************************************************
+       * 9. TAB 2: KALENDARZ (4 MONTHS, 91 DAYS)
+       ***********************************************************************/
+      const MONTHS_META = [
+        { key: "2026-12", label: "Gru 2026", year: 2026, month: 11, startDay: 7, endDay: 31 },
+        { key: "2027-01", label: "Sty 2027", year: 2027, month: 0, startDay: 1, endDay: 31 },
+        { key: "2027-02", label: "Lut 2027", year: 2027, month: 1, startDay: 1, endDay: 28 },
+        { key: "2027-03", label: "Mar 2027", year: 2027, month: 2, startDay: 1, endDay: 8 }
+      ];
+
+      function renderCalendarTab() {
+        const m = MONTHS_META.find(x => x.key === ui.calendarMonth) || MONTHS_META[0];
+        const totalDone = getCompletedCount();
+        const totalPct = Math.round((totalDone / SCHEDULE.length) * 100);
+
+        const firstObj = new Date(m.year, m.month, m.startDay);
+        const leading = (firstObj.getDay() + 6) % 7;
+
+        let cells = "";
+        for (let i = 0; i < leading; i++) {
+          cells += `<div class="cal-cell empty"></div>`;
+        }
+
+        for (let d = m.startDay; d <= m.endDay; d++) {
+          const iso = `${m.year}-${String(m.month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+          const item = SCHEDULE_MAP[iso];
+          if (!item) {
+            cells += `<div class="cal-cell" style="opacity:0.4;cursor:default;"><div class="cal-day-num">${String(d).padStart(2, "0")}</div><div class="cal-var">Po GUR</div></div>`;
+            continue;
+          }
+          const isDone = !!state.completedDays[iso];
+          const isSel = ui.selectedDate === iso;
+          const effCarb = state.carbOverrides[iso] || item.carb;
+          const dotColor = getCarbMeta(effCarb).dotColor;
+
+          cells += `
+            <div class="cal-cell ${isDone ? 'done' : ''} ${isSel ? 'selected' : ''}" onclick="openDayFromCalendar('${iso}')">
+              <div class="row" style="gap:2px;">
+                <span class="cal-day-num">${String(d).padStart(2, "0")}</span>
+                <span style="width:7px;height:7px;border-radius:50%;background:${dotColor};"></span>
+              </div>
+              <div>
+                <div class="cal-short">${escapeHtml(item.short)}</div>
+                <div class="cal-var">W${item.variant} (${item.cycle}/3)</div>
+              </div>
+              <button class="cal-chk ${isDone ? 'checked' : ''}" onclick="toggleDayCompleted('${iso}', event)">${isDone ? "✓" : "☐"}</button>
+            </div>
+          `;
+        }
+
+        return `
+          <section class="card stack-sm">
+            <div class="row">
+              <div class="h3">Postęp planu (08.12.2026 – 08.03.2027)</div>
+              <b style="color:var(--emerald);">${totalDone} / 91 dni (${totalPct}%)</b>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${totalPct}%"></div></div>
+          </section>
+
+          <div class="seg-bar grid-4">
+            ${MONTHS_META.map(x => `
+              <button class="seg-btn ${ui.calendarMonth === x.key ? 'active' : ''}" onclick="selectCalendarMonth('${x.key}')">${x.label}</button>
+            `).join("")}
+          </div>
+
+          <div class="row-wrap small muted" style="justify-content:space-between;padding:0 2px;">
+            <span>🔴 HC 100%</span>
+            <span>🟡 MC 75%</span>
+            <span>🟢 LC 50%</span>
+            <span>⚪ Okno</span>
+          </div>
+
+          <div>
+            <div class="cal-weekdays">
+              <span>Pn</span><span>Wt</span><span>Śr</span><span>Cz</span><span>Pt</span><span>Sb</span><span>Nd</span>
+            </div>
+            <div class="cal-grid">${cells}</div>
+          </div>
+        `;
+      }
+
+      /***********************************************************************
+       * 10. TAB 3: SIŁOWNIA (FBW + REST TIMER + COOL-DOWN)
+       ***********************************************************************/
+      function getLastWeight(exId, fallback) {
+        const setKey = exId.startsWith("a") ? "A" : "B";
+        const found = state.gymHistory.find(h => h.set === setKey && h.weights && h.weights[exId]);
+        return found ? found.weights[exId] : fallback;
+      }
+
+      function renderGymTab() {
+        const setObj = FBW_SETS[ui.activeGymSet];
+        const rt = ui.restTimer;
+        const rtPct = rt.total > 0 ? Math.round((rt.remaining / rt.total) * 100) : 0;
+        const hist = state.gymHistory.filter(h => h.set === ui.activeGymSet).slice(0, 6);
+
+        return `
+          <div class="seg-bar grid-2">
+            <button class="seg-btn ${ui.activeGymSet === 'A' ? 'active' : ''}" onclick="setGymSet('A')">Zestaw A (Pt)</button>
+            <button class="seg-btn ${ui.activeGymSet === 'B' ? 'active' : ''}" onclick="setGymSet('B')">Zestaw B (Pn)</button>
+          </div>
+
+          <!-- Rest Timer -->
+          <section class="card stack-sm">
+            <div class="row">
+              <div>
+                <div class="label-xs" style="color:var(--sky);">Minutnik przerw</div>
+                <div class="timer-big" id="restTimerDisplay">${formatMMSS(rt.remaining)}</div>
+              </div>
+              <div class="grid-2" style="gap:5px;">
+                ${[60, 90, 120, 150].map(sec => `
+                  <button class="btn btn-sm ${rt.total === sec ? 'btn-sky' : ''}" onclick="setRestPreset(${sec})">${sec}s</button>
+                `).join("")}
+              </div>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="restTimerBar" style="width:${rtPct}%;"></div></div>
+            <div class="grid-2">
+              <button class="btn ${rt.running ? 'badge-amber' : 'btn-primary'}" id="restToggleBtn" onclick="toggleRestTimer()">${rt.running ? "⏸ Pauza" : "▶ Start"}</button>
+              <button class="btn" onclick="resetRestTimer()">↺ Reset</button>
+            </div>
+          </section>
+
+          <!-- Warm-up Reminder -->
+          <section class="card stack-sm">
+            <button class="row" style="width:100%;text-align:left;" onclick="toggleWarmup()">
+              <div>
+                <div class="h3">🔥 Rozgrzewka (15 min) + Zasada RIR 2</div>
+                <div class="small muted">Realny czas sesji: 75–85 min • Zero kompresji lędźwi</div>
+              </div>
+              <span>${ui.warmupOpen ? "▲" : "▼"}</span>
+            </button>
+            ${ui.warmupOpen ? `
+              <div class="small muted stack-sm" style="padding-top:6px;border-top:1px solid var(--border);">
+                <div>• <b>10 min Orbitrek:</b> spokojne tempo, stopniowo lekko zwiększaj opór.</div>
+                <div>• <b>5 min Mobilizacja:</b> krążenia ramion, wymachy nóg, skręty tułowia, 10–15 przysiadów bez ciężaru.</div>
+                <div>• <b>RIR 2:</b> zawsze 2 powtórzenia w rezerwie, bez wyginania lędźwi w łuk.</div>
+              </div>
+            ` : ""}
+          </section>
+
+          <!-- Exercises -->
+          <div class="stack-sm">
+            <div>
+              <div class="h2">${setObj.title}</div>
+              <div class="muted">${setObj.subtitle}</div>
+            </div>
+
+            ${setObj.exercises.map(ex => {
+              const sets = state.gymCheckedSets[ex.id] || [false, false, false];
+              const lastW = getLastWeight(ex.id, ex.base);
+              const curW = state.gymWeights[ex.id] != null ? state.gymWeights[ex.id] : lastW;
+              return `
+                <div class="card stack-sm">
+                  <div class="h3">${escapeHtml(ex.name)}</div>
+                  <div class="small muted">${escapeHtml(ex.reps)} • Baza (${setObj.baselineDate}): <b>${escapeHtml(ex.base)}</b></div>
+                  <div class="row" style="gap:10px;margin-top:4px;">
+                    <div class="row-wrap" style="gap:6px;flex-shrink:0;">
+                      ${[0, 1, 2].map(i => `
+                        <button class="set-circle ${sets[i] ? 'on' : ''}" onclick="toggleGymSet('${ex.id}', ${i})">${sets[i] ? "✓" : `S${i + 1}`}</button>
+                      `).join("")}
+                    </div>
+                    <div style="flex:1;">
+                      <input type="text" value="${escapeHtml(curW)}" oninput="updateGymWeight('${ex.id}', this.value)" placeholder="Ciężar" />
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <button class="btn btn-primary" onclick="saveGymSession()">💾 Zapisz sesję (${setObj.title}) do historii</button>
+          <button class="btn btn-indigo" onclick="openCooldownModal()">🧘 Prowadzony Cool-down (4 ćw. × 40s)</button>
+
+          <!-- History -->
+          <section class="card stack-sm">
+            <button class="row" style="width:100%;" onclick="toggleGymHistory()">
+              <span class="h3">📜 Historia sesji (${setObj.title}: ${hist.length})</span>
+              <span>${ui.gymHistoryOpen ? "▲" : "▼"}</span>
+            </button>
+            ${ui.gymHistoryOpen ? `
+              <div class="stack-sm" style="padding-top:6px;border-top:1px solid var(--border);">
+                ${hist.length === 0 ? `<div class="muted">Brak zapisanych sesji.</div>` : hist.map(h => `
+                  <div class="card-sub small">
+                    <b style="color:var(--emerald);">${formatShortDate(h.date)} • Zestaw ${h.set}</b>
+                    <div style="margin-top:4px;">
+                      ${FBW_SETS[h.set].exercises.map(ex => `<div>• ${escapeHtml(ex.name.split('.')[1] || ex.name)}: <b>${escapeHtml(h.weights[ex.id] || "-")}</b></div>`).join("")}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+          </section>
+        `;
+      }
+
+      /***********************************************************************
+       * 11. TAB 4: DIETA I ZAKUPY (6 ANTI-REFLUX VARIANTS, NO KAPSALON)
+       ***********************************************************************/
+      function renderDietTab() {
+        const v = DIET_VARIANTS[ui.activeDietVariant] || DIET_VARIANTS[1];
+        const effCarb = state.mountainMode ? "HC" : ui.dietPreviewCarb;
+        const carbMeta = getCarbMeta(effCarb);
+        const displayKcal = state.mountainMode ? (v.kcalHC + 750) : Math.round(v.kcalHC * carbMeta.factor);
+
+        const shoppingItems = v.shopping.map(t => ({ text: t, isMountain: false }))
+          .concat(state.mountainMode ? MOUNTAIN_SHOPPING_EXTRA.map(t => ({ text: t, isMountain: true })) : []);
+        const checkedMap = state.shoppingChecked[v.id] || {};
+        const checkedCount = shoppingItems.filter((_, i) => !!checkedMap[i]).length;
+
+        return `
+          <!-- 3 Quick Mode Switches -->
+          ${renderModeSwitches()}
+
+          ${state.vacationMode ? renderVacationView(true) : `
+            <!-- Variant 1-6 Switcher -->
+            <div class="h-scroll">
+              ${[1, 2, 3, 4, 5, 6].map(id => `
+                <button class="pill-tab ${ui.activeDietVariant === id ? 'active' : ''}" onclick="selectDietVariant(${id})">Wariant ${id}</button>
+              `).join("")}
+            </div>
+
+            <!-- Variant Summary & Carb Scale -->
+            <section class="card stack">
+              <div>
+                <div class="h2">${v.name}</div>
+                <div class="muted">${v.tag}</div>
+              </div>
+
+              <div class="grid-4">
+                <div class="kpi-box">
+                  <div class="kpi-val">${displayKcal}</div>
+                  <div class="kpi-lbl">${state.mountainMode ? "kcal Góry" : "kcal"}</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" style="color:var(--emerald);">${v.macrosHC.b} g</div>
+                  <div class="kpi-lbl">Białko</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" style="color:var(--amber);">${state.mountainMode ? v.macrosHC.w + 175 : v.macrosHC.w} g</div>
+                  <div class="kpi-lbl">Węgle HC</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-val" style="color:var(--sky);">${v.macrosHC.t} g</div>
+                  <div class="kpi-lbl">Tłuszcz</div>
+                </div>
+              </div>
+
+              <div class="grid-3">
+                ${["HC", "MC", "LC"].map(lvl => {
+                  const m = getCarbMeta(lvl);
+                  return `<button class="btn btn-sm ${effCarb === lvl ? m.badgeClass : ''}" style="width:100%;" onclick="setDietPreviewCarb('${lvl}')">${m.emoji} ${m.short}</button>`;
+                }).join("")}
+              </div>
+            </section>
+
+            <!-- Meals -->
+            <div class="stack">
+              ${renderVariantMeals(v.id, effCarb)}
+            </div>
+
+            <!-- Clickable 3-Day Shopping List -->
+            <section class="card stack">
+              <div class="row">
+                <div>
+                  <div class="h3">🛒 Lista zakupów na 3 dni (${v.name})</div>
+                  <div class="small muted">Kupiono: ${checkedCount} / ${shoppingItems.length} ${state.mountainMode ? "• +Paliwo górskie" : ""}</div>
+                </div>
+                <button class="btn btn-sm" onclick="resetShoppingList(${v.id})">Resetuj</button>
+              </div>
+              <div class="stack-sm">
+                ${shoppingItems.map((it, idx) => {
+                  const isChk = !!checkedMap[idx];
+                  return `
+                    <button class="shop-item ${isChk ? 'checked' : ''} ${it.isMountain && !isChk ? 'mountain' : ''}" onclick="toggleShoppingItem(${v.id}, ${idx})">
+                      <span class="shop-box">${isChk ? "✓" : ""}</span>
+                      <span>${escapeHtml(it.text)}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+          `}
+        `;
+      }
+
+      /***********************************************************************
+       * 12. TAB 5: POMIARY, STREFY I ŻELE
+       ***********************************************************************/
+      function buildWeightSvg(measurements) {
+        const pts = measurements
+          .filter(m => typeof m.weight === "number" && !isNaN(m.weight))
+          .slice()
+          .sort((a, b) => a.date.localeCompare(b.date));
+
+        const W = 340, H = 160, pL = 36, pR = 14, pT = 18, pB = 26;
+        const plotW = W - pL - pR;
+        const plotH = H - pT - pB;
+        const goal = 85.0;
+        const ws = pts.map(p => p.weight);
+        const minW = Math.floor(Math.min(goal - 1, ...ws));
+        const maxW = Math.ceil(Math.max(goal + 2, ...ws, 92));
+        const span = Math.max(1, maxW - minW);
+
+        const yFor = val => pT + ((maxW - val) / span) * plotH;
+        const xFor = i => pts.length === 1 ? pL + plotW / 2 : pL + (i / (pts.length - 1)) * plotW;
+        const goalY = yFor(goal);
+        const poly = pts.map((p, i) => `${xFor(i).toFixed(1)},${yFor(p.weight).toFixed(1)}`).join(" ");
+
+        return `
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+            ${[maxW, Math.round((maxW + minW) / 2), minW].map(v => {
+              const y = yFor(v);
+              return `
+                <line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" />
+                <text x="${pL - 6}" y="${y + 3}" text-anchor="end" fill="#94a3b8" font-size="9" font-weight="700">${v}kg</text>
+              `;
+            }).join("")}
+            <line x1="${pL}" y1="${goalY}" x2="${W - pR}" y2="${goalY}" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 4" />
+            <text x="${W - pR}" y="${goalY - 4}" text-anchor="end" fill="#38bdf8" font-size="9" font-weight="700">Cel: 85.0 kg</text>
+            ${pts.length > 1 ? `<polyline fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />` : ""}
+            ${pts.map((p, i) => {
+              const x = xFor(i), y = yFor(p.weight);
+              return `
+                <circle cx="${x}" cy="${y}" r="4.5" fill="#0b0f17" stroke="#10b981" stroke-width="2.5" />
+                <text x="${x}" y="${y - 8}" text-anchor="middle" fill="#10b981" font-size="9.5" font-weight="800">${p.weight.toFixed(1)}</text>
+                <text x="${x}" y="${H - 6}" text-anchor="middle" fill="#94a3b8" font-size="8.5">${p.date.slice(5).split("-").reverse().join(".")}</text>
+              `;
+            }).join("")}
+          </svg>
+        `;
+      }
+
+      function renderGelCalcInner() {
+        const min = state.gelCalc.minutes;
+        const rate = state.gelCalc.carbsPerHour;
+        const hrs = min / 60;
+        const totalW = Math.round(hrs * rate);
+        const isoCount = Math.max(1, Math.round(totalW / 25));
+        const hydroCount = Math.max(1, Math.round(totalW / 40));
+        const fluidMin = Math.round(hrs * 500);
+        const fluidMax = Math.round(hrs * 700);
+        const intervalMin = isoCount > 1 ? Math.max(25, Math.round((min - 35) / isoCount)) : 35;
+
+        return `
+          <div class="stack-sm">
+            <div>
+              <div class="row small" style="margin-bottom:4px;">
+                <span>Czas biegu</span>
+                <b style="color:var(--sky);">${min} min (${hrs.toFixed(1)} h)</b>
+              </div>
+              <input type="range" min="60" max="300" step="10" value="${min}" oninput="updateGelCalc('minutes', this.value)" />
+            </div>
+            <div>
+              <div class="row small" style="margin-bottom:4px;">
+                <span>Tempo podaży węgli</span>
+                <b style="color:var(--amber);">${rate} g W/h</b>
+              </div>
+              <input type="range" min="30" max="60" step="5" value="${rate}" oninput="updateGelCalc('carbsPerHour', this.value)" />
+            </div>
+            <div class="grid-3">
+              <div class="kpi-box">
+                <div class="kpi-val" style="color:var(--amber);">${isoCount} szt.</div>
+                <div class="kpi-lbl">Izotoniczne (25g)</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val" style="color:var(--emerald);">${hydroCount} szt.</div>
+                <div class="kpi-lbl">Hydrożel (40g)</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val" style="color:var(--sky);font-size:13px;">${fluidMin}–${fluidMax} ml</div>
+                <div class="kpi-lbl">Woda + elektrolity</div>
+              </div>
+            </div>
+            <div class="callout small">
+              <b>⏱ Harmonogram (~${totalW} g W):</b> pierwszy żel w <b>35–40. minucie</b>, kolejne co ok. <b>${intervalMin} min</b>. Gęste żele popijaj 2–3 łykami czystej wody.
+            </div>
+          </div>
+        `;
+      }
+
+      function renderMetricsTab() {
+        const sorted = state.measurements.slice().sort((a, b) => b.date.localeCompare(a.date));
+        const latest = sorted[0];
+        const diffGoal = latest ? (latest.weight - 85).toFixed(1) : "5.7";
+
+        return `
+          <!-- Weight SVG Chart -->
+          <section class="card stack-sm">
+            <div class="row">
+              <div class="h2">📉 Trend wagi (cel: 85 kg)</div>
+              <span class="badge badge-lc">${Number(diffGoal) > 0 ? `Do celu: -${diffGoal} kg` : "Cel 85 kg!"}</span>
+            </div>
+            ${buildWeightSvg(state.measurements)}
+          </section>
+
+          <!-- Add Measurement Form (9 Metrics) -->
+          <section class="card stack">
+            <div>
+              <div class="h2">➕ Nowy pomiar (rano na czczo)</div>
+              <div class="small muted">Cel zdrowotny talii (WHtR &lt; 0,5): <b>&lt; 92,5 cm</b></div>
+            </div>
+            <form onsubmit="addMeasurement(event)" class="stack-sm">
+              <div class="grid-2">
+                <div>
+                  <div class="label-xs" style="margin-bottom:3px;">Data*</div>
+                  <input type="date" name="date" required value="${todayISO}" />
+                </div>
+                <div>
+                  <div class="label-xs" style="margin-bottom:3px;">Waga (kg)*</div>
+                  <input type="number" step="0.1" name="weight" required placeholder="np. 89.5" />
+                </div>
+              </div>
+              <div class="grid-3">
+                <div>
+                  <div class="label-xs" style="margin-bottom:3px;">Pas (pępek)</div>
+                  <input type="number" step="0.5" name="waistNavel" placeholder="cm" />
+                </div>
+                <div>
+                  <div class="label-xs" style="margin-bottom:3px;">Talia (&lt;92,5)</div>
+                  <input type="number" step="0.5" name="waistNarrow" placeholder="cm" />
+                </div>
+                <div>
+                  <div class="label-xs" style="margin-bottom:3px;">Biodra</div>
+                  <input type="number" step="0.5" name="hips" placeholder="cm" />
+                </div>
+              </div>
+              <div class="grid-3">
+                <div>
+                  <div class="label-xs" style="margin-bottom:3px;">Klatka</div>
+                  <input type="number" step="0.5" name="chest" placeholder="cm" />
+                </div>
+                <div>
+                  <div class="label-xs" style="margin-bottom:3px;">Udo (+15cm)</div>
+                  <input type="number" step="0.5" name="thigh" placeholder="cm" />
+                </div>
+                <div>
+                  <div class="label-xs" style="margin-bottom:3px;">Ramię (bic.)</div>
+                  <input type="number" step="0.5" name="arm" placeholder="cm" />
+                </div>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="label-xs" style="margin-bottom:3px;">Łydka L / P (cm)</div>
+                  <input type="text" name="calf" placeholder="np. 39 / 39" />
+                </div>
+                <div>
+                  <div class="label-xs" style="margin-bottom:3px;">RHR śr. 7 dni (bpm)</div>
+                  <input type="number" name="rhr" placeholder="np. 52" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Zapisz pomiar</button>
+            </form>
+
+            <!-- Scrollable History Table -->
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data</th><th>Waga</th><th>Pas</th><th>Talia</th><th>Biodra</th><th>Klatka</th><th>Udo</th><th>Ramię</th><th>Łydka</th><th>RHR</th><th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${sorted.map(m => `
+                    <tr>
+                      <td><b>${formatShortDate(m.date)}</b></td>
+                      <td style="color:var(--emerald);font-weight:800;">${m.weight} kg</td>
+                      <td>${m.waistNavel ?? "—"}</td>
+                      <td>${m.waistNarrow ?? "—"}</td>
+                      <td>${m.hips ?? "—"}</td>
+                      <td>${m.chest ?? "—"}</td>
+                      <td>${m.thigh ?? "—"}</td>
+                      <td>${m.arm ?? "—"}</td>
+                      <td>${m.calf ? escapeHtml(m.calf) : "—"}</td>
+                      <td>${m.rhr ?? "—"}</td>
+                      <td>${m.id !== "base-2026-11-08" ? `<button class="btn btn-sm btn-danger" onclick="askDeleteMeasurement('${m.id}')">Usuń</button>` : `<span class="muted">Baza</span>`}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Garmin HR Zones & Gear -->
+          <section class="card stack-sm">
+            <div class="h2">❤️ Strefy Tętna Garmin (HRmax ≈ 192 bpm) &amp; Sprzęt</div>
+            <div class="stack-sm small">
+              <div class="row card-sub"><span><b>Z1</b> Regeneracja</span><b>96–115 bpm</b></div>
+              <div class="row callout callout-sky"><span><b>Z2 (BC1)</b> Baza tlenowa</span><b>125–144 bpm</b></div>
+              <div class="row callout callout-amber"><span><b>Z3</b> Kros / Tempo</span><b>146–157 bpm</b></div>
+              <div class="row card-sub" style="background:var(--rose-bg);border-color:rgba(244,63,94,0.35);"><span><b>Z4</b> Próg / Podbiegi</span><b>159–173 bpm</b></div>
+            </div>
+            <div class="callout small stack-sm">
+              <div><b>👟 Kadencja i Buty (Achilles):</b> celuj w <b>162–168 kr/min</b>. Odstaw <b>Altra Olympus 6 (0 mm)</b> na 3–4 tygodnie — używaj butów z dropem <b>4–8 mm</b>.</div>
+              <div><b>🚴 Elite Avanti (ERG):</b> <b>125–140 bpm</b> (120–145 W), kadencja <b>85–95 obr./min</b>, wstawaj na 20–30 s co 20–25 min dla dekompresji lędźwi.</div>
+            </div>
+          </section>
+
+          <!-- Gel & Fluid Calculator -->
+          <section class="card stack-sm">
+            <div class="h2">⚡ Kalkulator Żeli i Płynów na trasę</div>
+            <div id="gelCalcContainer">${renderGelCalcInner()}</div>
+          </section>
+
+          <!-- Backup -->
+          <section class="card stack-sm">
+            <div class="h2">💾 Kopia zapasowa danych</div>
+            <div class="grid-2">
+              <button class="btn btn-sky" onclick="exportBackupJSON()">⬇ Eksportuj JSON</button>
+              <button class="btn btn-primary" onclick="triggerImportJSON()">⬆ Importuj JSON</button>
+            </div>
+            <button class="btn btn-danger" onclick="askResetAll()">🗑️ Resetuj wszystkie dane</button>
+          </section>
+        `;
+      }
+
+      /***********************************************************************
+       * 13. NAVIGATION & GLOBAL INTERACTION HANDLERS
+       ***********************************************************************/
+      const NAV_ITEMS = [
+        { id: "today", icon: "🏠", label: "Dziś" },
+        { id: "calendar", icon: "📅", label: "Kalendarz" },
+        { id: "gym", icon: "🏋️", label: "Siłownia" },
+        { id: "diet", icon: "🍽️", label: "Dieta" },
+        { id: "metrics", icon: "📊", label: "Pomiary" }
+      ];
+
+      function renderBottomNav() {
+        document.getElementById("bottomNav").innerHTML = NAV_ITEMS.map(it => `
+          <button class="nav-btn ${ui.activeTab === it.id ? 'active' : ''}" onclick="switchTab('${it.id}')">
+            <span class="nav-ico">${it.icon}</span>
+            <span>${it.label}</span>
+          </button>
+        `).join("");
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderBottomNav();
+        const main = document.getElementById("mainContent");
+        if (ui.activeTab === "today") main.innerHTML = renderTodayTab();
+        else if (ui.activeTab === "calendar") main.innerHTML = renderCalendarTab();
+        else if (ui.activeTab === "gym") main.innerHTML = renderGymTab();
+        else if (ui.activeTab === "diet") main.innerHTML = renderDietTab();
+        else if (ui.activeTab === "metrics") main.innerHTML = renderMetricsTab();
+      }
+
+      // Expose handlers on window
+      window.switchTab = function (tabId) {
+        ui.activeTab = tabId;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "instant" });
+      };
+
+      window.toggleTheme = function () {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        saveState();
+        applyTheme();
+      };
+
+      window.shiftDay = function (delta) {
+        const idx = SCHEDULE.findIndex(d => d.date === ui.selectedDate);
+        const next = idx + delta;
+        if (next >= 0 && next < SCHEDULE.length) {
+          ui.selectedDate = SCHEDULE[next].date;
+          ui.calendarMonth = ui.selectedDate.slice(0, 7);
+          renderAll();
+        }
+      };
+
+      window.selectDate = function (val) {
+        if (SCHEDULE_MAP[val]) {
+          ui.selectedDate = val;
+          ui.calendarMonth = val.slice(0, 7);
+          renderAll();
+        }
+      };
+
+      window.toggleDayCompleted = function (dateStr, ev) {
+        if (ev) ev.stopPropagation();
+        state.completedDays[dateStr] = !state.completedDays[dateStr];
+        saveState();
+        renderAll();
+        showToast(state.completedDays[dateStr] ? "Dzień oznaczony jako wykonany ✓" : "Odznaczono dzień");
+      };
+
+      window.toggleMountainMode = function () {
+        state.mountainMode = !state.mountainMode;
+        if (state.mountainMode) state.vacationMode = false;
+        saveState();
+        renderAll();
+        showToast(state.mountainMode ? "🏔️ Tryb Góry włączony (+750 kcal W)" : "Tryb Góry wyłączony");
+      };
+
+      window.toggleVacationMode = function () {
+        state.vacationMode = !state.vacationMode;
+        if (state.vacationMode) state.mountainMode = false;
+        saveState();
+        renderAll();
+        showToast(state.vacationMode ? "🏖️ Tryb Wakacje włączony — zero stresu!" : "Tryb Wakacje wyłączony");
+      };
+
+      window.toggleRefluxMode = function () {
+        state.refluxMode = !state.refluxMode;
+        saveState();
+        renderAll();
+        showToast(state.refluxMode ? "🛡️ Tryb Refluks włączony (4 posiłki)" : "Tryb Refluks wyłączony");
+      };
+
+      window.setDayCarbOverride = function (dateStr, lvl) {
+        state.carbOverrides[dateStr] = lvl;
+        if (lvl !== "HC" && state.mountainMode) state.mountainMode = false;
+        saveState();
+        renderAll();
+      };
+
+      window.selectCalendarMonth = function (key) {
+        ui.calendarMonth = key;
+        renderAll();
+      };
+
+      window.openDayFromCalendar = function (iso) {
+        ui.selectedDate = iso;
+        window.switchTab("today");
+      };
+
+      window.openGymSet = function (setKey) {
+        ui.activeGymSet = setKey;
+        window.switchTab("gym");
+      };
+
+      window.setGymSet = function (setKey) {
+        ui.activeGymSet = setKey;
+        renderAll();
+      };
+
+      window.toggleWarmup = function () {
+        ui.warmupOpen = !ui.warmupOpen;
+        renderAll();
+      };
+
+      window.toggleGymHistory = function () {
+        ui.gymHistoryOpen = !ui.gymHistoryOpen;
+        renderAll();
+      };
+
+      window.toggleGymSet = function (exId, setIdx) {
+        if (!state.gymCheckedSets[exId]) state.gymCheckedSets[exId] = [false, false, false];
+        state.gymCheckedSets[exId][setIdx] = !state.gymCheckedSets[exId][setIdx];
+        saveState();
+        renderAll();
+        if (state.gymCheckedSets[exId][setIdx] && !ui.restTimer.running) {
+          ui.restTimer.remaining = ui.restTimer.total;
+          window.toggleRestTimer();
+        }
+      };
+
+      window.updateGymWeight = function (exId, val) {
+        state.gymWeights[exId] = val;
+        saveState();
+      };
+
+      window.saveGymSession = function () {
+        const setKey = ui.activeGymSet;
+        const snapshot = {};
+        FBW_SETS[setKey].exercises.forEach(ex => {
+          snapshot[ex.id] = state.gymWeights[ex.id] || ex.base;
+          state.gymCheckedSets[ex.id] = [false, false, false];
+        });
+        state.gymHistory.unshift({ date: getLocalTodayISO(), set: setKey, weights: snapshot });
+        saveState();
+        renderAll();
+        showToast(`Zapisano sesję Zestaw ${setKey} ✓`);
+      };
+
+      // Rest Timer
+      function stopRest() {
+        if (ui.restTimer.interval) {
+          clearInterval(ui.restTimer.interval);
+          ui.restTimer.interval = null;
+        }
+      }
+
+      window.setRestPreset = function (sec) {
+        stopRest();
+        ui.restTimer.total = sec;
+        ui.restTimer.remaining = sec;
+        ui.restTimer.running = false;
+        renderAll();
+      };
+
+      window.toggleRestTimer = function () {
+        if (ui.restTimer.running) {
+          stopRest();
+          ui.restTimer.running = false;
+          renderAll();
+        } else {
+          if (ui.restTimer.remaining <= 0) ui.restTimer.remaining = ui.restTimer.total;
+          ui.restTimer.running = true;
+          ui.restTimer.interval = setInterval(() => {
+            ui.restTimer.remaining--;
+            if (ui.restTimer.remaining <= 0) {
+              ui.restTimer.remaining = 0;
+              ui.restTimer.running = false;
+              stopRest();
+              playBeep(880, 0.22, 3);
+              showToast("Koniec przerwy! Kolejna seria 💪");
+            }
+            const disp = document.getElementById("restTimerDisplay");
+            const bar = document.getElementById("restTimerBar");
+            const btn = document.getElementById("restToggleBtn");
+            if (disp) disp.textContent = formatMMSS(ui.restTimer.remaining);
+            if (bar) bar.style.width = `${Math.round((ui.restTimer.remaining / ui.restTimer.total) * 100)}%`;
+            if (btn) btn.textContent = ui.restTimer.running ? "⏸ Pauza" : "▶ Start";
+          }, 1000);
+          renderAll();
+        }
+      };
+
+      window.resetRestTimer = function () {
+        stopRest();
+        ui.restTimer.remaining = ui.restTimer.total;
+        ui.restTimer.running = false;
+        renderAll();
+      };
+
+      // Cool-down Guided Modal
+      function stopCooldown() {
+        if (ui.cooldownTimer.interval) {
+          clearInterval(ui.cooldownTimer.interval);
+          ui.cooldownTimer.interval = null;
+        }
+      }
+
+      function renderCooldownBody() {
+        const cd = ui.cooldownTimer;
+        const step = COOLDOWN_STEPS[cd.stepIdx];
+        const pct = Math.round((cd.remaining / step.duration) * 100);
+        document.getElementById("cooldownModalBody").innerHTML = `
+          <div class="stack">
+            <div class="row small muted">
+              <span>Etap ${cd.stepIdx + 1} / ${COOLDOWN_STEPS.length}</span>
+              <span class="badge badge-indigo">${escapeHtml(step.target)}</span>
+            </div>
+            <div class="card-sub stack-sm" style="text-align:center;">
+              <div class="h3">${escapeHtml(step.title)}</div>
+              <div class="timer-big" style="color:var(--indigo);">${formatMMSS(cd.remaining)}</div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+              <p class="small muted" style="margin-top:6px;">${escapeHtml(step.cue)}</p>
+            </div>
+            <div class="grid-3">
+              <button class="btn btn-sm" style="width:100%;" onclick="stepCooldown(-1)" ${cd.stepIdx === 0 ? "disabled" : ""}>◀ Poprz.</button>
+              <button class="btn btn-primary" onclick="toggleCooldownTimer()">${cd.running ? "⏸ Pauza" : "▶ Start"}</button>
+              <button class="btn btn-sm" style="width:100%;" onclick="stepCooldown(1)" ${cd.stepIdx === COOLDOWN_STEPS.length - 1 ? "disabled" : ""}>Nast. ▶</button>
+            </div>
+          </div>
+        `;
+      }
+
+      window.openCooldownModal = function () {
+        document.getElementById("cooldownModal").classList.add("open");
+        renderCooldownBody();
+      };
+
+      window.closeCooldownModal = function () {
+        stopCooldown();
+        ui.cooldownTimer.running = false;
+        document.getElementById("cooldownModal").classList.remove("open");
+      };
+
+      window.stepCooldown = function (delta) {
+        const n = ui.cooldownTimer.stepIdx + delta;
+        if (n >= 0 && n < COOLDOWN_STEPS.length) {
+          stopCooldown();
+          ui.cooldownTimer.running = false;
+          ui.cooldownTimer.stepIdx = n;
+          ui.cooldownTimer.remaining = COOLDOWN_STEPS[n].duration;
+          renderCooldownBody();
+        }
+      };
+
+      window.toggleCooldownTimer = function () {
+        const cd = ui.cooldownTimer;
+        if (cd.running) {
+          stopCooldown();
+          cd.running = false;
+          renderCooldownBody();
+        } else {
+          if (cd.remaining <= 0) cd.remaining = COOLDOWN_STEPS[cd.stepIdx].duration;
+          cd.running = true;
+          cd.interval = setInterval(() => {
+            cd.remaining--;
+            if (cd.remaining <= 0) {
+              playBeep(720, 0.22, 2);
+              if (cd.stepIdx < COOLDOWN_STEPS.length - 1) {
+                cd.stepIdx++;
+                cd.remaining = COOLDOWN_STEPS[cd.stepIdx].duration;
+              } else {
+                cd.remaining = 0;
+                cd.running = false;
+                stopCooldown();
+                showToast("Cool-down ukończony! Lędźwie dziękują 🧘");
+              }
+            }
+            renderCooldownBody();
+          }, 1000);
+          renderCooldownBody();
+        }
+      };
+
+      // Diet & Shopping
+      window.openDietVariant = function (vId) {
+        ui.activeDietVariant = vId;
+        window.switchTab("diet");
+      };
+
+      window.selectDietVariant = function (vId) {
+        ui.activeDietVariant = vId;
+        renderAll();
+      };
+
+      window.setDietPreviewCarb = function (lvl) {
+        ui.dietPreviewCarb = lvl;
+        if (lvl !== "HC" && state.mountainMode) {
+          state.mountainMode = false;
+          saveState();
+        }
+        renderAll();
+      };
+
+      window.toggleShoppingItem = function (vId, idx) {
+        if (!state.shoppingChecked[vId]) state.shoppingChecked[vId] = {};
+        state.shoppingChecked[vId][idx] = !state.shoppingChecked[vId][idx];
+        saveState();
+        renderAll();
+      };
+
+      window.resetShoppingList = function (vId) {
+        state.shoppingChecked[vId] = {};
+        saveState();
+        renderAll();
+        showToast(`Zresetowano zakupy (Wariant ${vId})`);
+      };
+
+      // Metrics & Gel Calc
+      window.updateGelCalc = function (field, val) {
+        state.gelCalc[field] = Number(val);
+        saveState();
+        const box = document.getElementById("gelCalcContainer");
+        if (box) box.innerHTML = renderGelCalcInner();
+      };
+
+      window.addMeasurement = function (ev) {
+        ev.preventDefault();
+        const fd = new FormData(ev.target);
+        const date = fd.get("date");
+        const weight = parseFloat(fd.get("weight"));
+        if (!date || isNaN(weight)) return;
+        const num = k => {
+          const v = fd.get(k);
+          return v !== "" && v !== null && !isNaN(parseFloat(v)) ? parseFloat(v) : null;
+        };
+        state.measurements.push({
+          id: "m-" + Date.now(),
+          date,
+          weight,
+          waistNavel: num("waistNavel"),
+          waistNarrow: num("waistNarrow"),
+          hips: num("hips"),
+          chest: num("chest"),
+          thigh: num("thigh"),
+          arm: num("arm"),
+          calf: String(fd.get("calf") || "").trim(),
+          rhr: num("rhr")
+        });
+        saveState();
+        renderAll();
+        showToast(`Zapisano pomiar: ${weight.toFixed(1)} kg ✓`);
+      };
+
+      window.askDeleteMeasurement = function (id) {
+        openConfirmModal("Usuń pomiar", "Czy na pewno chcesz usunąć ten wpis pomiarowy?", () => {
+          state.measurements = state.measurements.filter(m => m.id !== id);
+          saveState();
+          renderAll();
+          showToast("Usunięto pomiar");
+        });
+      };
+
+      // Backup Export / Import / Reset
+      window.exportBackupJSON = function () {
+        try {
+          const data = JSON.stringify({ app: "Ultra_FBW_PT_MK_08-12-2026", exportedAt: new Date().toISOString(), state }, null, 2);
+          const blob = new Blob([data], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `Ultra_FBW_Backup_${getLocalTodayISO()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast("Pobrano kopię JSON ✓");
+        } catch (e) {
+          showToast("Błąd eksportu JSON");
+        }
+      };
+
+      window.triggerImportJSON = function () {
+        const inp = document.getElementById("jsonImportInput");
+        inp.value = "";
+        inp.click();
+      };
+
+      document.getElementById("jsonImportInput").addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(reader.result);
+            const imp = parsed.state || parsed;
+            if (!imp || typeof imp !== "object") throw new Error("Invalid");
+            state = Object.assign(cloneObj(DEFAULT_STATE), imp);
+            saveState();
+            renderAll();
+            showToast("Przywrócono dane z kopii JSON ✓");
+          } catch (err) {
+            showToast("Nieprawidłowy plik JSON");
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      window.askResetAll = function () {
+        openConfirmModal("Resetować wszystkie dane?", "Usuniesz odhaczone dni, zapisane ciężary, zakupy i pomiary. Najpierw zrób Eksport JSON.", () => {
+          state = cloneObj(DEFAULT_STATE);
+          saveState();
+          renderAll();
+          showToast("Wyczyszczono dane aplikacji");
+        });
+      };
+
+      window.closeConfirmModal = closeConfirmModal;
+
+      // Boot app
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
