@@ -11,15 +11,15 @@
   <meta name="description" content="13-tygodniowy plan treningowo-żywieniowy Ultra & FBW (PT_MK_08-12-2026)" />
   <title>Ultra &amp; FBW Plan (PT_MK_08-12-2026)</title>
 
-  <!-- Inline SVG Favicon -->
+  <!-- Inline SVG App Icon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Cpath d='M16 74 L42 28 L57 54 L68 36 L85 74 Z' fill='none' stroke='%2310b981' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='74' cy='22' r='7' fill='%23f43f5e'/%3E%3C/svg%3E" />
 
-  <!-- Embedded Standalone PWA Manifest -->
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Ultra%20%26%20FBW%20Plan%20(PT_MK_08-12-2026)%22%2C%22short_name%22%3A%22Ultra%20%26%20FBW%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%25230f172a%27%2F%253E%253Cpath%20d%3D%27M16%2074%20L42%2028%20L57%2054%20L68%2036%20L85%2074%20Z%27%20fill%3D%27none%27%20stroke%3D%27%252310b981%27%20stroke-width%3D%277%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <!-- Embedded Standalone PWA Manifest (fallback data URL; enhanced with Blob URL on boot) -->
+  <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Ultra%20%26%20FBW%20Plan%20(PT_MK_08-12-2026)%22%2C%22short_name%22%3A%22Ultra%20%26%20FBW%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%25230f172a%27%2F%253E%253Cpath%20d%3D%27M16%2074%20L42%2028%20L57%2054%20L68%2036%20L85%2074%20Z%27%20fill%3D%27none%27%20stroke%3D%27%252310b981%27%20stroke-width%3D%277%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
 
   <style>
     /* =====================================================================
-       DESIGN TOKENS & THEMES (Dark-First Slate + Light Option)
+       DESIGN TOKENS & THEMES (Modern Dark Athletic Default + High-Contrast Light)
        ===================================================================== */
     :root {
       --bg: #0f172a;
@@ -45,7 +45,7 @@
 
       --sky: #38bdf8;
       --sky-bg: rgba(56, 189, 248, 0.16);
-      --sky-border: rgba(56, 189, 248, 0.4);
+      --sky-border: rgba(56, 189, 248, 0.42);
 
       --cyan: #06b6d4;
       --cyan-bg: rgba(6, 182, 212, 0.16);
@@ -57,7 +57,7 @@
 
       --indigo: #818cf8;
       --indigo-bg: rgba(129, 140, 248, 0.16);
-      --indigo-border: rgba(129, 140, 248, 0.4);
+      --indigo-border: rgba(129, 140, 248, 0.42);
 
       --radius: 18px;
       --radius-sm: 12px;
@@ -77,32 +77,34 @@
     }
 
     /* =====================================================================
-       CRITICAL NATIVE MOBILE SCROLLING (Android Chrome & Standalone PWA)
-       - Zero overflow: hidden on html/body/app-shell
-       - Zero fixed height: 100vh
+       CRITICAL NATIVE WINDOW SCROLLING ARCHITECTURE (Android Chrome & PWA)
+       - ZERO height / overflow / touch-action / overscroll locks on html & body
+       - Standard browser document scrolling only
        ===================================================================== */
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
+      max-width: 100%;
     }
 
-    html, body {
+    html {
       margin: 0;
       padding: 0;
-      height: auto;
-      min-height: 100dvh;
-      overflow-x: clip;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
-      overscroll-behavior-y: contain;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
       font-size: 14px;
       line-height: 1.48;
+    }
+
+    h1, h2, h3, p, ul, ol {
+      margin: 0;
     }
 
     button, input, select, textarea {
@@ -117,26 +119,24 @@
       min-height: 44px;
       transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
     }
+
     button:active { transform: scale(0.97); }
     button:disabled { opacity: 0.4; cursor: not-allowed; }
 
     /* =====================================================================
-       APP SHELL & STICKY TOP HEADER WITH 3 MODE TOGGLES
+       APP SHELL, STICKY TOPBAR & FIXED BOTTOM NAVIGATION
        ===================================================================== */
     .app-shell {
+      width: 100%;
       max-width: 560px;
       margin: 0 auto;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      position: relative;
     }
 
-    .top-header {
+    header.topbar {
       position: sticky;
       top: 0;
-      z-index: 35;
-      background: rgba(15, 23, 42, 0.94);
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.95);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
@@ -146,11 +146,11 @@
       gap: 8px;
     }
 
-    body.light .top-header {
-      background: rgba(241, 245, 249, 0.94);
+    body.light header.topbar {
+      background: rgba(241, 245, 249, 0.95);
     }
 
-    .header-top-row {
+    .topbar-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -192,7 +192,7 @@
       color: var(--text-muted);
     }
 
-    .header-actions {
+    .topbar-actions {
       display: flex;
       align-items: center;
       gap: 6px;
@@ -214,7 +214,7 @@
       gap: 5px;
     }
 
-    /* 3 Mode Pills in Top Bar */
+    /* 3 Mode Toggles */
     .mode-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -289,53 +289,48 @@
       box-shadow: 0 0 8px var(--teal);
     }
 
-    /* =====================================================================
-       MAIN CONTENT AREA (Generous Bottom Padding Above Fixed Nav)
-       ===================================================================== */
-    .main-content {
-      flex: 1;
-      padding: 12px 14px calc(92px + env(safe-area-inset-bottom, 0px));
+    /* Inner Content Container (overflow-x: clip ONLY here, never on html/body) */
+    main.main-content {
+      padding: 12px 14px calc(105px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
       gap: 12px;
-      touch-action: pan-y;
+      overflow-x: clip;
     }
 
-    .anim-fade { animation: fadeIn 0.18s ease-out; }
-    .anim-left { animation: slideLeft 0.2s ease-out; }
-    .anim-right { animation: slideRight 0.2s ease-out; }
+    .anim-fade { animation: fadeIn 0.16s ease-out; }
+    .anim-left { animation: slideLeft 0.18s ease-out; }
+    .anim-right { animation: slideRight 0.18s ease-out; }
 
     @keyframes fadeIn {
-      from { opacity: 0.45; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0.5; }
+      to { opacity: 1; }
     }
     @keyframes slideLeft {
-      from { opacity: 0.4; transform: translateX(22px); }
+      from { opacity: 0.45; transform: translateX(18px); }
       to { opacity: 1; transform: translateX(0); }
     }
     @keyframes slideRight {
-      from { opacity: 0.4; transform: translateX(-22px); }
+      from { opacity: 0.45; transform: translateX(-18px); }
       to { opacity: 1; transform: translateX(0); }
     }
 
-    /* =====================================================================
-       FIXED BOTTOM NAVIGATION WITH ACTIVE UNDERLINE & PILL
-       ===================================================================== */
-    .bottom-nav {
+    /* Fixed Bottom Navigation */
+    nav.bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 40;
-      background: rgba(15, 23, 42, 0.96);
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.97);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
       padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
     }
 
-    body.light .bottom-nav {
-      background: rgba(255, 255, 255, 0.96);
+    body.light nav.bottom-nav {
+      background: rgba(255, 255, 255, 0.97);
     }
 
     .bottom-nav-inner {
@@ -383,7 +378,7 @@
     }
 
     /* =====================================================================
-       REUSABLE LAYOUT & COMPONENT STYLES
+       UI PRIMITIVES & COMPONENTS
        ===================================================================== */
     .card {
       background: var(--card);
@@ -419,17 +414,16 @@
     .h2 { font-size: 16px; font-weight: 800; letter-spacing: -0.015em; }
     .h3 { font-size: 14px; font-weight: 800; }
     .muted { color: var(--text-muted); font-size: 12px; }
-    .small { font-size: 11.5px; }
+    .small { font-size: 12px; }
 
-    /* Swipe hint banner */
     .swipe-hint {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       font-size: 11px;
       color: var(--text-muted);
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
       background: var(--card);
       border: 1px dashed var(--border);
@@ -467,7 +461,7 @@
     body.light .badge-teal { color: #0f766e; }
     body.light .badge-indigo { color: #4338ca; }
 
-    /* Buttons (Tap Targets >= 44px) */
+    /* Buttons */
     .btn {
       width: 100%;
       min-height: 44px;
@@ -510,7 +504,7 @@
     .callout {
       padding: 10px 12px;
       border-radius: 13px;
-      font-size: 12px;
+      font-size: 12.5px;
       border: 1px solid var(--border);
       background: var(--card-2);
       line-height: 1.48;
@@ -559,7 +553,7 @@
     }
 
     /* Ingredients */
-    .ing-list { list-style: none; }
+    .ing-list { list-style: none; padding: 0; }
     .ing-item {
       display: flex;
       align-items: flex-start;
@@ -583,17 +577,19 @@
       font-weight: 800;
     }
 
-    /* Horizontal Scroll Containers (Protected from Tab Swipe) */
-    .scroll-x {
-      display: flex;
-      gap: 7px;
+    /* Horizontal Scroll Regions (Marked .h-scroll so swipe ignores them) */
+    .h-scroll {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      touch-action: pan-x;
-      padding-bottom: 4px;
       scrollbar-width: none;
     }
-    .scroll-x::-webkit-scrollbar { display: none; }
+    .h-scroll::-webkit-scrollbar { display: none; }
+
+    .pill-row {
+      display: flex;
+      gap: 7px;
+      padding-bottom: 4px;
+    }
 
     .pill-tab {
       flex-shrink: 0;
@@ -755,11 +751,8 @@
       color: #052e16;
     }
 
-    /* Scrollable Data Table (Protected from Tab Swipe) */
+    /* Scrollable Data Table */
     .table-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-x;
       border-radius: 12px;
       border: 1px solid var(--border);
     }
@@ -767,7 +760,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 11.5px;
-      min-width: 600px;
+      min-width: 620px;
     }
     th, td {
       padding: 8px 9px;
@@ -800,7 +793,7 @@
     .kpi-val { font-size: 15px; font-weight: 900; }
     .kpi-lbl { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
 
-    /* Modal & Toast */
+    /* Modals — strictly display: none when closed */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -811,7 +804,9 @@
       justify-content: center;
       padding: 12px;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      display: flex;
+    }
     .modal-box {
       width: 100%;
       max-width: 500px;
@@ -819,16 +814,17 @@
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 18px;
-      max-height: 88dvh;
+      max-height: 86vh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
 
+    /* Toast */
     .toast {
       position: fixed;
       top: calc(114px + env(safe-area-inset-top, 0px));
       left: 50%;
-      transform: translateX(-50%) translateY(-10px);
+      transform: translateX(-50%);
       z-index: 70;
       background: var(--card-2);
       border: 1px solid var(--emerald);
@@ -838,53 +834,50 @@
       font-size: 12.5px;
       font-weight: 800;
       box-shadow: var(--shadow);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      display: none;
       max-width: 90vw;
       text-align: center;
     }
     .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      display: block;
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
     <!-- Sticky Top Header + 3 Mode Toggles -->
-    <header class="top-header no-swipe">
-      <div class="header-top-row">
+    <header class="topbar no-swipe">
+      <div class="topbar-row">
         <div class="brand">
           <div class="brand-icon" aria-hidden="true">⛰️</div>
           <div style="min-width:0;">
             <div class="brand-title">Ultra &amp; FBW Plan</div>
-            <div class="brand-sub">PT_MK_08-12-2026 • 91 dni</div>
+            <div class="brand-sub">PT_MK_08-12-2026 • 13 tyg. (91 dni)</div>
           </div>
         </div>
-        <div class="header-actions">
+        <div class="topbar-actions">
           <button class="icon-pill" onclick="openCooldownModal()" title="Cool-down pod lędźwie">🧘 Cool-down</button>
           <button class="icon-pill" onclick="toggleTheme()" id="themeBtn" title="Zmień motyw">☀️</button>
         </div>
       </div>
 
-      <!-- 3 Persistent Mode Pills -->
+      <!-- 3 Persistent Mode Toggles -->
       <div class="mode-bar" id="topModeBar"></div>
     </header>
 
-    <!-- Main Scrollable & Horizontally Swipeable Content Area -->
+    <!-- Native Window-Scrolling Main Area -->
     <main id="mainContent" class="main-content"></main>
-
-    <!-- Fixed Bottom Navigation Bar -->
-    <nav class="bottom-nav no-swipe" aria-label="Nawigacja główna">
-      <div class="bottom-nav-inner" id="bottomNav"></div>
-    </nav>
   </div>
+
+  <!-- Fixed Bottom Navigation Bar (5 Tabs) -->
+  <nav class="bottom-nav no-swipe" aria-label="Nawigacja główna">
+    <div class="bottom-nav-inner" id="bottomNav"></div>
+  </nav>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Guided Cool-down Modal -->
+  <!-- Guided Cool-down Modal (display: none when closed) -->
   <div id="cooldownModal" class="modal-backdrop no-swipe" onclick="if(event.target===this) closeCooldownModal()">
     <div class="modal-box">
       <div class="row" style="margin-bottom: 12px;">
@@ -898,7 +891,7 @@
     </div>
   </div>
 
-  <!-- Custom Confirm Modal (No native alert/confirm) -->
+  <!-- Custom Confirmation Dialog (Zero native alert/confirm) -->
   <div id="confirmModal" class="modal-backdrop no-swipe" onclick="if(event.target===this) closeConfirmModal()">
     <div class="modal-box" style="max-width: 380px; align-self: center;">
       <div class="h2" id="confirmTitle" style="margin-bottom: 6px;">Potwierdzenie</div>
@@ -918,6 +911,32 @@
       "use strict";
 
       /***********************************************************************
+       * 0. DYNAMIC BLOB PWA MANIFEST (Improves Standalone Launch on GitHub Pages)
+       ***********************************************************************/
+      (function attachBlobManifest() {
+        try {
+          const svgIcon = "data:image/svg+xml," + encodeURIComponent(
+            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#0f172a'/><path d='M16 74 L42 28 L57 54 L68 36 L85 74 Z' fill='none' stroke='#10b981' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/><circle cx='74' cy='22' r='7' fill='#f43f5e'/></svg>"
+          );
+          const manifestObj = {
+            name: "Ultra & FBW Plan (PT_MK_08-12-2026)",
+            short_name: "Ultra & FBW",
+            display: "standalone",
+            orientation: "portrait",
+            background_color: "#0f172a",
+            theme_color: "#0f172a",
+            start_url: window.location.href.split("#")[0],
+            icons: [{ src: svgIcon, sizes: "any", type: "image/svg+xml", purpose: "any maskable" }]
+          };
+          const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+          const link = document.getElementById("pwaManifestLink");
+          if (link) link.href = URL.createObjectURL(blob);
+        } catch (e) {
+          // Keep static data URL manifest fallback
+        }
+      })();
+
+      /***********************************************************************
        * 1. CONSTANTS & FULL 91-DAY SCHEDULE (PT_MK_08-12-2026)
        ***********************************************************************/
       const STORAGE_KEY = "ultra_fbw_plan_pt_mk_v3";
@@ -927,128 +946,128 @@
 
       const SCHEDULE = [
         // Faza 0 (08.12 – 14.12.2026)
-        { date: "2026-12-08", week: "Faza 0", weekTitle: "Roztrenowanie po Garmin Ultra Race 10 km", training: "Wolne / Mobilność 20 min po starcie", short: "Mob. 20'", type: "rest", carb: "LC", variant: 1, cycle: 1 },
-        { date: "2026-12-09", week: "Faza 0", weekTitle: "Roztrenowanie po Garmin Ultra Race 10 km", training: "Basen regeneracyjny (30–40 min)", short: "Basen 35'", type: "swim", carb: "LC", variant: 1, cycle: 2 },
-        { date: "2026-12-10", week: "Faza 0", weekTitle: "Roztrenowanie po Garmin Ultra Race 10 km", training: "Bieg regeneracyjny 30 min (bardzo wolno)", short: "Bieg reg. 30'", type: "run", carb: "LC", variant: 1, cycle: 3, carbNote: "Bufor przed oknem 11–13.12" },
-        { date: "2026-12-11", week: "Faza 0", weekTitle: "Roztrenowanie po Garmin Ultra Race 10 km", training: "Siłownia FBW (Zestaw A – lekki rozruch 75%)", short: "FBW A 75%", type: "fbwA", carb: "OKNO", oknoBase: "HC", variant: 2, cycle: 1, special: "Okno 11–13.12" },
-        { date: "2026-12-12", week: "Faza 0", weekTitle: "Roztrenowanie po Garmin Ultra Race 10 km", training: "Rower spokojny (45–60 min)", short: "Rower 50'", type: "bike", carb: "OKNO", oknoBase: "MC", variant: 2, cycle: 2, special: "Okno 11–13.12" },
-        { date: "2026-12-13", week: "Faza 0", weekTitle: "Roztrenowanie po Garmin Ultra Race 10 km", training: "Wolne / Długi spacer", short: "Spacer", type: "rest", carb: "OKNO", oknoBase: "LC", variant: 2, cycle: 3, special: "Okno 11–13.12" },
-        { date: "2026-12-14", week: "Faza 0", weekTitle: "Roztrenowanie po Garmin Ultra Race 10 km", training: "Siłownia FBW (Zestaw B)", short: "FBW B", type: "fbwB", carb: "LC", variant: 3, cycle: 1, carbNote: "Bufor po oknie 11–13.12" },
+        { date: "2026-12-08", week: "Faza 0", weekTitle: "Roztrenowanie po Garmin Ultra Race Gdańsk 10 km", training: "Wolne / Mobilność 20 min po starcie", short: "Mob. 20'", type: "rest", carb: "LC", variant: 1, cycle: 1 },
+        { date: "2026-12-09", week: "Faza 0", weekTitle: "Roztrenowanie po Garmin Ultra Race Gdańsk 10 km", training: "Basen regeneracyjny (30–40 min)", short: "Basen 30–40'", type: "swim", carb: "LC", variant: 1, cycle: 2 },
+        { date: "2026-12-10", week: "Faza 0", weekTitle: "Roztrenowanie po Garmin Ultra Race Gdańsk 10 km", training: "Bieg regeneracyjny 30 min (bardzo wolno)", short: "Bieg reg. 30'", type: "run", carb: "LC", variant: 1, cycle: 3, carbNote: "Bufor przed oknem 11–13.12" },
+        { date: "2026-12-11", week: "Faza 0", weekTitle: "Roztrenowanie po Garmin Ultra Race Gdańsk 10 km", training: "Siłownia FBW (Zestaw A – lekki rozruch 75%)", short: "Trening A (75%)", type: "fbwA", carb: "OKNO", oknoBase: "HC", variant: 2, cycle: 1, special: "Okno 11–13.12" },
+        { date: "2026-12-12", week: "Faza 0", weekTitle: "Roztrenowanie po Garmin Ultra Race Gdańsk 10 km", training: "Rower spokojny (45–60 min)", short: "Rower 45–60'", type: "bike", carb: "OKNO", oknoBase: "MC", variant: 2, cycle: 2, special: "Okno 11–13.12" },
+        { date: "2026-12-13", week: "Faza 0", weekTitle: "Roztrenowanie po Garmin Ultra Race Gdańsk 10 km", training: "Wolne / Długi spacer", short: "Wolne / Spacer", type: "rest", carb: "OKNO", oknoBase: "LC", variant: 2, cycle: 3, special: "Okno 11–13.12" },
+        { date: "2026-12-14", week: "Faza 0", weekTitle: "Roztrenowanie po Garmin Ultra Race Gdańsk 10 km", training: "Siłownia FBW (Zestaw B)", short: "Trening B", type: "fbwB", carb: "LC", variant: 3, cycle: 1, carbNote: "Bufor po oknie 11–13.12" },
 
         // Tydzień 1 (15.12 – 21.12.2026)
-        { date: "2026-12-15", week: "Tydzień 1", weekTitle: "Wprowadzenie do bazy górskiej", training: "Lekki bieg terenowy / kros (30–40 min)", short: "Kros 35'", type: "run", carb: "MC", variant: 3, cycle: 2 },
+        { date: "2026-12-15", week: "Tydzień 1", weekTitle: "Wprowadzenie do bazy górskiej", training: "Lekki bieg terenowy / kros (30–40 min)", short: "Kros 30–40'", type: "run", carb: "MC", variant: 3, cycle: 2 },
         { date: "2026-12-16", week: "Tydzień 1", weekTitle: "Wprowadzenie do bazy górskiej", training: "Basen (20:00) / Wolne od biegania", short: "Basen 20:00", type: "swim", carb: "LC", variant: 3, cycle: 3 },
         { date: "2026-12-17", week: "Tydzień 1", weekTitle: "Wprowadzenie do bazy górskiej", training: "Bieg spokojny BC1 (45 min, las)", short: "BC1 45'", type: "run", carb: "MC", variant: 4, cycle: 1 },
-        { date: "2026-12-18", week: "Tydzień 1", weekTitle: "Wprowadzenie do bazy górskiej", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 4, cycle: 2 },
-        { date: "2026-12-19", week: "Tydzień 1", weekTitle: "Wprowadzenie do bazy górskiej", training: "Bieg tlenowy w terenie (45–60 min)", short: "Teren 55'", type: "run", carb: "HC", variant: 4, cycle: 3 },
+        { date: "2026-12-18", week: "Tydzień 1", weekTitle: "Wprowadzenie do bazy górskiej", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "Trening A", type: "fbwA", carb: "HC", variant: 4, cycle: 2 },
+        { date: "2026-12-19", week: "Tydzień 1", weekTitle: "Wprowadzenie do bazy górskiej", training: "Bieg tlenowy w terenie (45–60 min)", short: "Tlenowy 45–60'", type: "run", carb: "HC", variant: 4, cycle: 3 },
         { date: "2026-12-20", week: "Tydzień 1", weekTitle: "Wprowadzenie do bazy górskiej", training: "Rower spokojny / Regeneracja", short: "Rower / Reg.", type: "bike", carb: "LC", variant: 5, cycle: 1 },
-        { date: "2026-12-21", week: "Tydzień 1", weekTitle: "Wprowadzenie do bazy górskiej", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "FBW B", type: "fbwB", carb: "HC", variant: 5, cycle: 2 },
+        { date: "2026-12-21", week: "Tydzień 1", weekTitle: "Wprowadzenie do bazy górskiej", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "Trening B", type: "fbwB", carb: "HC", variant: 5, cycle: 2 },
 
         // Tydzień 2 (22.12 – 28.12.2026)
-        { date: "2026-12-22", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne 24–27.12", training: "Siła: Bieg 40 min + 8x podbieg (100 m)", short: "8x podbieg", type: "run", carb: "MC", variant: 5, cycle: 3 },
-        { date: "2026-12-23", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne 24–27.12", training: "Siłownia FBW (Zestaw A – przes. z 25.12)", short: "FBW A (przes.)", type: "fbwA", carb: "LC", variant: 6, cycle: 1, carbNote: "Bufor przedświąteczny" },
-        { date: "2026-12-24", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne 24–27.12", training: "Wigilia: Bieg spokojny BC1 (45–50 min) rano", short: "BC1 45' (Wig.)", type: "run", carb: "OKNO", oknoBase: "MC", variant: 6, cycle: 2, special: "Wigilia" },
-        { date: "2026-12-25", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne 24–27.12", training: "Święta: Wolne / Długi spacer", short: "Święta", type: "rest", carb: "OKNO", oknoBase: "LC", variant: 6, cycle: 3, special: "Święta" },
-        { date: "2026-12-26", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne 24–27.12", training: "Święta: Long Run 12 km (teren / pagórki)", short: "Long 12 km", type: "longRun", distance: 12, carb: "OKNO", oknoBase: "HC", variant: 1, cycle: 1, special: "Święta" },
+        { date: "2026-12-22", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne 24–27.12", training: "Siła: Bieg 40 min + 8x podbieg (100 m)", short: "40' + 8x podbieg", type: "run", carb: "MC", variant: 5, cycle: 3 },
+        { date: "2026-12-23", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne 24–27.12", training: "Siłownia FBW (Zestaw A – przes. z 25.12)", short: "Trening A (przes.)", type: "fbwA", carb: "LC", variant: 6, cycle: 1, carbNote: "Bufor przedświąteczny" },
+        { date: "2026-12-24", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne 24–27.12", training: "Wigilia: Bieg spokojny BC1 (45–50 min) rano", short: "BC1 45–50' (Wig.)", type: "run", carb: "OKNO", oknoBase: "MC", variant: 6, cycle: 2, special: "Wigilia" },
+        { date: "2026-12-25", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne 24–27.12", training: "Święta: Wolne / Długi spacer", short: "Święta / Spacer", type: "rest", carb: "OKNO", oknoBase: "LC", variant: 6, cycle: 3, special: "Święta" },
+        { date: "2026-12-26", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne 24–27.12", training: "Święta: Long Run 12 km (teren / pagórki)", short: "Long Run 12 km", type: "longRun", distance: 12, carb: "OKNO", oknoBase: "HC", variant: 1, cycle: 1, special: "Święta" },
         { date: "2026-12-27", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne 24–27.12", training: "Regeneracja / Spacer", short: "Reg. / Spacer", type: "rest", carb: "OKNO", oknoBase: "LC", variant: 1, cycle: 2, special: "Okno 24–27.12" },
-        { date: "2026-12-28", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne 24–27.12", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "FBW B", type: "fbwB", carb: "LC", variant: 1, cycle: 3, carbNote: "Bufor poświąteczny" },
+        { date: "2026-12-28", week: "Tydzień 2", weekTitle: "Siła pod górę + Okno Świąteczne 24–27.12", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "Trening B", type: "fbwB", carb: "LC", variant: 1, cycle: 3, carbNote: "Bufor poświąteczny" },
 
         // Tydzień 3 (29.12 – 04.01.2027)
-        { date: "2026-12-29", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowe", training: "Bieg ciągły ze zmiennym tempem (Kros) – 50 min", short: "Kros 50'", type: "run", carb: "LC", variant: 2, cycle: 1, carbNote: "Bufor przedsylwestrowy" },
-        { date: "2026-12-30", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowe", training: "Siłownia FBW (Zestaw A – przes. z 01.01)", short: "FBW A (przes.)", type: "fbwA", carb: "OKNO", oknoBase: "MC", variant: 2, cycle: 2, special: "Okno 30.12–03.01" },
-        { date: "2026-12-31", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowe", training: "Sylwester: Bieg spokojny BC1 (50 min) rano", short: "BC1 50' (Sylw.)", type: "run", carb: "OKNO", oknoBase: "MC", variant: 2, cycle: 3, special: "Sylwester" },
-        { date: "2027-01-01", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowe", training: "Nowy Rok: Wolne / Odespanie + spacer", short: "Nowy Rok", type: "rest", carb: "OKNO", oknoBase: "LC", variant: 3, cycle: 1, special: "Nowy Rok" },
-        { date: "2027-01-02", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowe", training: "Regeneracja / Lekki rozruch 20 min lub spacer", short: "Rozruch 20'", type: "rest", carb: "OKNO", oknoBase: "MC", variant: 3, cycle: 2, special: "Okno 30.12–03.01" },
-        { date: "2027-01-03", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowe", training: "Long Run: 14 km (teren – przes. z 02.01)", short: "Long 14 km", type: "longRun", distance: 14, carb: "OKNO", oknoBase: "HC", variant: 3, cycle: 3, special: "Okno 30.12–03.01" },
-        { date: "2027-01-04", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowe", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "FBW B", type: "fbwB", carb: "LC", variant: 4, cycle: 1, carbNote: "Bufor poświąteczny" },
+        { date: "2026-12-29", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowo-Noworoczne", training: "Bieg ciągły ze zmiennym tempem (Kros) – 50 min", short: "Kros 50'", type: "run", carb: "LC", variant: 2, cycle: 1, carbNote: "Bufor przedsylwestrowy" },
+        { date: "2026-12-30", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowo-Noworoczne", training: "Siłownia FBW (Zestaw A – przes. z 01.01)", short: "Trening A (przes.)", type: "fbwA", carb: "OKNO", oknoBase: "MC", variant: 2, cycle: 2, special: "Okno 30.12–03.01" },
+        { date: "2026-12-31", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowo-Noworoczne", training: "Sylwester: Bieg spokojny BC1 (50 min) rano", short: "BC1 50' (Sylw.)", type: "run", carb: "OKNO", oknoBase: "MC", variant: 2, cycle: 3, special: "Sylwester" },
+        { date: "2027-01-01", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowo-Noworoczne", training: "Nowy Rok: Wolne / Odespanie + spacer", short: "Nowy Rok", type: "rest", carb: "OKNO", oknoBase: "LC", variant: 3, cycle: 1, special: "Nowy Rok" },
+        { date: "2027-01-02", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowo-Noworoczne", training: "Regeneracja / Lekki rozruch 20 min lub spacer", short: "Rozruch 20'", type: "rest", carb: "OKNO", oknoBase: "MC", variant: 3, cycle: 2, special: "Okno 30.12–03.01" },
+        { date: "2027-01-03", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowo-Noworoczne", training: "Long Run: 14 km (teren – przes. z 02.01)", short: "Long Run 14 km", type: "longRun", distance: 14, carb: "OKNO", oknoBase: "HC", variant: 3, cycle: 3, special: "Okno 30.12–03.01" },
+        { date: "2027-01-04", week: "Tydzień 3", weekTitle: "Budowa bazy + Okno Sylwestrowo-Noworoczne", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "Trening B", type: "fbwB", carb: "LC", variant: 4, cycle: 1, carbNote: "Bufor poświąteczny" },
 
         // Tydzień 4 (05.01 – 11.01.2027)
         { date: "2027-01-05", week: "Tydzień 4", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Bieg tlenowy (50 min) + 5x luźne przebieżki", short: "50' + 5x przeb.", type: "run", carb: "MC", variant: 4, cycle: 2 },
-        { date: "2027-01-06", week: "Tydzień 4", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Basen / Mobilność 20 min", short: "Basen / Mob.", type: "swim", carb: "LC", variant: 4, cycle: 3 },
+        { date: "2027-01-06", week: "Tydzień 4", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Basen / Mobilność 20 min", short: "Basen / Mob. 20'", type: "swim", carb: "LC", variant: 4, cycle: 3 },
         { date: "2027-01-07", week: "Tydzień 4", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Bieg spokojny BC1 (45 min)", short: "BC1 45'", type: "run", carb: "MC", variant: 5, cycle: 1 },
-        { date: "2027-01-08", week: "Tydzień 4", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 5, cycle: 2 },
+        { date: "2027-01-08", week: "Tydzień 4", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "Trening A", type: "fbwA", carb: "HC", variant: 5, cycle: 2 },
         { date: "2027-01-09", week: "Tydzień 4", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Rower Tlenowy: 2 godziny (odciążenie Achillesa)", short: "Rower 2 h", type: "bike", carb: "HC", variant: 5, cycle: 3 },
         { date: "2027-01-10", week: "Tydzień 4", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Regeneracja / Spacer", short: "Reg. / Spacer", type: "rest", carb: "LC", variant: 6, cycle: 1 },
-        { date: "2027-01-11", week: "Tydzień 4", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Siłownia FBW (Zestaw B) + Pomiary M1", short: "FBW B + M1", type: "fbwB", carb: "HC", variant: 6, cycle: 2, special: "Pomiary M1" },
+        { date: "2027-01-11", week: "Tydzień 4", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Siłownia FBW (Zestaw B) + Pomiary M1", short: "Trening B + M1", type: "fbwB", carb: "HC", variant: 6, cycle: 2, special: "Pomiary M1" },
 
         // Tydzień 5 (12.01 – 18.01.2027)
-        { date: "2027-01-12", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start żeli", training: "Siła: Bieg 40 min + 10x podbieg (100 m)", short: "10x podbieg", type: "run", carb: "MC", variant: 6, cycle: 3 },
-        { date: "2027-01-13", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start żeli", training: "Basen (20:00) / Wolne od biegania", short: "Basen 20:00", type: "swim", carb: "LC", variant: 1, cycle: 1 },
-        { date: "2027-01-14", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start żeli", training: "Bieg spokojny BC1 (50 min)", short: "BC1 50'", type: "run", carb: "MC", variant: 1, cycle: 2 },
-        { date: "2027-01-15", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start żeli", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 1, cycle: 3 },
-        { date: "2027-01-16", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start żeli", training: "Long Run: 16 km (teren + 1–2 żele na trasie)", short: "Long 16 km", type: "longRun", distance: 16, gelReminder: true, carb: "HC", variant: 2, cycle: 1 },
-        { date: "2027-01-17", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start żeli", training: "Rower spokojny / Regeneracja", short: "Rower / Reg.", type: "bike", carb: "LC", variant: 2, cycle: 2 },
-        { date: "2027-01-18", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start żeli", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "FBW B", type: "fbwB", carb: "HC", variant: 2, cycle: 3 },
+        { date: "2027-01-12", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start testowania żeli", training: "Siła: Bieg 40 min + 10x podbieg (100 m)", short: "40' + 10x podb.", type: "run", carb: "MC", variant: 6, cycle: 3 },
+        { date: "2027-01-13", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start testowania żeli", training: "Basen (20:00) / Wolne od biegania", short: "Basen 20:00", type: "swim", carb: "LC", variant: 1, cycle: 1 },
+        { date: "2027-01-14", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start testowania żeli", training: "Bieg spokojny BC1 (50 min)", short: "BC1 50'", type: "run", carb: "MC", variant: 1, cycle: 2 },
+        { date: "2027-01-15", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start testowania żeli", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "Trening A", type: "fbwA", carb: "HC", variant: 1, cycle: 3 },
+        { date: "2027-01-16", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start testowania żeli", training: "Long Run: 16 km (teren + 1–2 żele na trasie)", short: "Long 16 km (+ż.)", type: "longRun", distance: 16, gelReminder: true, carb: "HC", variant: 2, cycle: 1 },
+        { date: "2027-01-17", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start testowania żeli", training: "Rower spokojny / Regeneracja", short: "Rower / Reg.", type: "bike", carb: "LC", variant: 2, cycle: 2 },
+        { date: "2027-01-18", week: "Tydzień 5", weekTitle: "Wzrost objętości + Start testowania żeli", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "Trening B", type: "fbwB", carb: "HC", variant: 2, cycle: 3 },
 
         // Tydzień 6 (19.01 – 25.01.2027)
         { date: "2027-01-19", week: "Tydzień 6", weekTitle: "Czas na nogach", training: "Fartlek: 1 min szybko / 2 min wolno (45 min)", short: "Fartlek 45'", type: "run", carb: "MC", variant: 3, cycle: 1 },
         { date: "2027-01-20", week: "Tydzień 6", weekTitle: "Czas na nogach", training: "Basen (20:00) / Wolne od biegania", short: "Basen 20:00", type: "swim", carb: "LC", variant: 3, cycle: 2 },
-        { date: "2027-01-21", week: "Tydzień 6", weekTitle: "Czas na nogach", training: "Bieg spokojny BC1 (50–55 min)", short: "BC1 55'", type: "run", carb: "MC", variant: 3, cycle: 3 },
-        { date: "2027-01-22", week: "Tydzień 6", weekTitle: "Czas na nogach", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 4, cycle: 1 },
-        { date: "2027-01-23", week: "Tydzień 6", weekTitle: "Czas na nogach", training: "Long Run: 18 km (teren + żele)", short: "Long 18 km", type: "longRun", distance: 18, gelReminder: true, carb: "HC", variant: 4, cycle: 2 },
+        { date: "2027-01-21", week: "Tydzień 6", weekTitle: "Czas na nogach", training: "Bieg spokojny BC1 (50–55 min)", short: "BC1 50–55'", type: "run", carb: "MC", variant: 3, cycle: 3 },
+        { date: "2027-01-22", week: "Tydzień 6", weekTitle: "Czas na nogach", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "Trening A", type: "fbwA", carb: "HC", variant: 4, cycle: 1 },
+        { date: "2027-01-23", week: "Tydzień 6", weekTitle: "Czas na nogach", training: "Long Run: 18 km (teren + żele)", short: "Long 18 km (+ż.)", type: "longRun", distance: 18, gelReminder: true, carb: "HC", variant: 4, cycle: 2 },
         { date: "2027-01-24", week: "Tydzień 6", weekTitle: "Czas na nogach", training: "Regeneracja / Spacer", short: "Reg. / Spacer", type: "rest", carb: "LC", variant: 4, cycle: 3 },
-        { date: "2027-01-25", week: "Tydzień 6", weekTitle: "Czas na nogach", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "FBW B", type: "fbwB", carb: "HC", variant: 5, cycle: 1 },
+        { date: "2027-01-25", week: "Tydzień 6", weekTitle: "Czas na nogach", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "Trening B", type: "fbwB", carb: "HC", variant: 5, cycle: 1 },
 
         // Tydzień 7 (26.01 – 01.02.2027)
         { date: "2027-01-26", week: "Tydzień 7", weekTitle: "Czas na nogach i przewyższenia", training: "Bieg ciągły ze zmiennym tempem (Kros) – 60 min", short: "Kros 60'", type: "run", carb: "MC", variant: 5, cycle: 2 },
         { date: "2027-01-27", week: "Tydzień 7", weekTitle: "Czas na nogach i przewyższenia", training: "Basen (20:00) / Wolne od biegania", short: "Basen 20:00", type: "swim", carb: "LC", variant: 5, cycle: 3 },
         { date: "2027-01-28", week: "Tydzień 7", weekTitle: "Czas na nogach i przewyższenia", training: "Bieg spokojny BC1 (55 min)", short: "BC1 55'", type: "run", carb: "MC", variant: 6, cycle: 1 },
-        { date: "2027-01-29", week: "Tydzień 7", weekTitle: "Czas na nogach i przewyższenia", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 6, cycle: 2 },
-        { date: "2027-01-30", week: "Tydzień 7", weekTitle: "Czas na nogach i przewyższenia", training: "Long Run: 20 km (teren + przewyższenia + żele)", short: "Long 20 km", type: "longRun", distance: 20, gelReminder: true, carb: "HC", variant: 6, cycle: 3 },
+        { date: "2027-01-29", week: "Tydzień 7", weekTitle: "Czas na nogach i przewyższenia", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "Trening A", type: "fbwA", carb: "HC", variant: 6, cycle: 2 },
+        { date: "2027-01-30", week: "Tydzień 7", weekTitle: "Czas na nogach i przewyższenia", training: "Long Run: 20 km (teren + przewyższenia + żele)", short: "Long 20 km (+ż.)", type: "longRun", distance: 20, gelReminder: true, carb: "HC", variant: 6, cycle: 3 },
         { date: "2027-01-31", week: "Tydzień 7", weekTitle: "Czas na nogach i przewyższenia", training: "Rower spokojny / Regeneracja", short: "Rower / Reg.", type: "bike", carb: "LC", variant: 1, cycle: 1 },
-        { date: "2027-02-01", week: "Tydzień 7", weekTitle: "Czas na nogach i przewyższenia", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "FBW B", type: "fbwB", carb: "HC", variant: 1, cycle: 2 },
+        { date: "2027-02-01", week: "Tydzień 7", weekTitle: "Czas na nogach i przewyższenia", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "Trening B", type: "fbwB", carb: "HC", variant: 1, cycle: 2 },
 
         // Tydzień 8 (02.02 – 08.02.2027)
         { date: "2027-02-02", week: "Tydzień 8", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Bieg tlenowy (50 min) + 5x luźne przebieżki", short: "50' + 5x przeb.", type: "run", carb: "MC", variant: 1, cycle: 3 },
         { date: "2027-02-03", week: "Tydzień 8", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Basen (20:00) / Wolne od biegania", short: "Basen 20:00", type: "swim", carb: "LC", variant: 2, cycle: 1 },
-        { date: "2027-02-04", week: "Tydzień 8", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Bieg spokojny BC1 (45–50 min)", short: "BC1 50'", type: "run", carb: "MC", variant: 2, cycle: 2 },
-        { date: "2027-02-05", week: "Tydzień 8", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 2, cycle: 3 },
+        { date: "2027-02-04", week: "Tydzień 8", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Bieg spokojny BC1 (45–50 min)", short: "BC1 45–50'", type: "run", carb: "MC", variant: 2, cycle: 2 },
+        { date: "2027-02-05", week: "Tydzień 8", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "Trening A", type: "fbwA", carb: "HC", variant: 2, cycle: 3 },
         { date: "2027-02-06", week: "Tydzień 8", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Rower Tlenowy: 2,5 godziny (odciążenie stawów)", short: "Rower 2,5 h", type: "bike", carb: "HC", variant: 3, cycle: 1 },
         { date: "2027-02-07", week: "Tydzień 8", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Regeneracja / Spacer", short: "Reg. / Spacer", type: "rest", carb: "LC", variant: 3, cycle: 2 },
-        { date: "2027-02-08", week: "Tydzień 8", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Siłownia FBW (Zestaw B) + Pomiary M2", short: "FBW B + M2", type: "fbwB", carb: "HC", variant: 3, cycle: 3, special: "Pomiary M2" },
+        { date: "2027-02-08", week: "Tydzień 8", weekTitle: "Adaptacja i Odciążenie Achillesa", training: "Siłownia FBW (Zestaw B) + Pomiary M2", short: "Trening B + M2", type: "fbwB", carb: "HC", variant: 3, cycle: 3, special: "Pomiary M2" },
 
         // Tydzień 9 (09.02 – 15.02.2027)
-        { date: "2027-02-09", week: "Tydzień 9", weekTitle: "Progresja objętości", training: "Siła: Bieg 45 min + 12x podbieg (100 m)", short: "12x podbieg", type: "run", carb: "MC", variant: 4, cycle: 1 },
+        { date: "2027-02-09", week: "Tydzień 9", weekTitle: "Progresja objętości", training: "Siła: Bieg 45 min + 12x podbieg (100 m)", short: "45' + 12x podb.", type: "run", carb: "MC", variant: 4, cycle: 1 },
         { date: "2027-02-10", week: "Tydzień 9", weekTitle: "Progresja objętości", training: "Basen (20:00) / Wolne od biegania", short: "Basen 20:00", type: "swim", carb: "LC", variant: 4, cycle: 2 },
-        { date: "2027-02-11", week: "Tydzień 9", weekTitle: "Progresja objętości", training: "Bieg spokojny BC1 (55–60 min)", short: "BC1 60'", type: "run", carb: "MC", variant: 4, cycle: 3 },
-        { date: "2027-02-12", week: "Tydzień 9", weekTitle: "Progresja objętości", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 5, cycle: 1 },
-        { date: "2027-02-13", week: "Tydzień 9", weekTitle: "Progresja objętości", training: "Long Run: 22 km (teren / góry + żele)", short: "Long 22 km", type: "longRun", distance: 22, gelReminder: true, carb: "HC", variant: 5, cycle: 2 },
+        { date: "2027-02-11", week: "Tydzień 9", weekTitle: "Progresja objętości", training: "Bieg spokojny BC1 (55–60 min)", short: "BC1 55–60'", type: "run", carb: "MC", variant: 4, cycle: 3 },
+        { date: "2027-02-12", week: "Tydzień 9", weekTitle: "Progresja objętości", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "Trening A", type: "fbwA", carb: "HC", variant: 5, cycle: 1 },
+        { date: "2027-02-13", week: "Tydzień 9", weekTitle: "Progresja objętości", training: "Long Run: 22 km (teren / góry + żele)", short: "Long 22 km (+ż.)", type: "longRun", distance: 22, gelReminder: true, carb: "HC", variant: 5, cycle: 2 },
         { date: "2027-02-14", week: "Tydzień 9", weekTitle: "Progresja objętości", training: "Rower spokojny / Regeneracja", short: "Rower / Reg.", type: "bike", carb: "LC", variant: 5, cycle: 3 },
-        { date: "2027-02-15", week: "Tydzień 9", weekTitle: "Progresja objętości", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "FBW B", type: "fbwB", carb: "HC", variant: 6, cycle: 1 },
+        { date: "2027-02-15", week: "Tydzień 9", weekTitle: "Progresja objętości", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "Trening B", type: "fbwB", carb: "HC", variant: 6, cycle: 1 },
 
         // Tydzień 10 (16.02 – 22.02.2027)
         { date: "2027-02-16", week: "Tydzień 10", weekTitle: "Czas na nogach i test sprzętu", training: "Fartlek terenowy – 60 min", short: "Fartlek 60'", type: "run", carb: "MC", variant: 6, cycle: 2 },
         { date: "2027-02-17", week: "Tydzień 10", weekTitle: "Czas na nogach i test sprzętu", training: "Basen (20:00) / Wolne od biegania", short: "Basen 20:00", type: "swim", carb: "LC", variant: 6, cycle: 3 },
         { date: "2027-02-18", week: "Tydzień 10", weekTitle: "Czas na nogach i test sprzętu", training: "Bieg spokojny BC1 (60 min)", short: "BC1 60'", type: "run", carb: "MC", variant: 1, cycle: 1 },
-        { date: "2027-02-19", week: "Tydzień 10", weekTitle: "Czas na nogach i test sprzętu", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 1, cycle: 2 },
-        { date: "2027-02-20", week: "Tydzień 10", weekTitle: "Czas na nogach i test sprzętu", training: "Long Run: 25 km (test kamizelki, kijków i żeli)", short: "Long 25 km", type: "longRun", distance: 25, gelReminder: true, carb: "HC", variant: 1, cycle: 3 },
+        { date: "2027-02-19", week: "Tydzień 10", weekTitle: "Czas na nogach i test sprzętu", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "Trening A", type: "fbwA", carb: "HC", variant: 1, cycle: 2 },
+        { date: "2027-02-20", week: "Tydzień 10", weekTitle: "Czas na nogach i test sprzętu", training: "Long Run: 25 km (test kamizelki, kijków i żeli)", short: "Long 25 km (+ż.)", type: "longRun", distance: 25, gelReminder: true, carb: "HC", variant: 1, cycle: 3 },
         { date: "2027-02-21", week: "Tydzień 10", weekTitle: "Czas na nogach i test sprzętu", training: "Regeneracja / Spacer", short: "Reg. / Spacer", type: "rest", carb: "LC", variant: 2, cycle: 1 },
-        { date: "2027-02-22", week: "Tydzień 10", weekTitle: "Czas na nogach i test sprzętu", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "FBW B", type: "fbwB", carb: "HC", variant: 2, cycle: 2 },
+        { date: "2027-02-22", week: "Tydzień 10", weekTitle: "Czas na nogach i test sprzętu", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "Trening B", type: "fbwB", carb: "HC", variant: 2, cycle: 2 },
 
         // Tydzień 11 (23.02 – 01.03.2027)
         { date: "2027-02-23", week: "Tydzień 11", weekTitle: "Szczyt mikrocyklu", training: "Bieg tlenowy z podbiegami (60 min)", short: "Podbiegi 60'", type: "run", carb: "MC", variant: 2, cycle: 3 },
         { date: "2027-02-24", week: "Tydzień 11", weekTitle: "Szczyt mikrocyklu", training: "Basen (20:00) / Wolne od biegania", short: "Basen 20:00", type: "swim", carb: "LC", variant: 3, cycle: 1 },
         { date: "2027-02-25", week: "Tydzień 11", weekTitle: "Szczyt mikrocyklu", training: "Bieg spokojny BC1 (50 min)", short: "BC1 50'", type: "run", carb: "MC", variant: 3, cycle: 2 },
-        { date: "2027-02-26", week: "Tydzień 11", weekTitle: "Szczyt mikrocyklu", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 3, cycle: 3 },
-        { date: "2027-02-27", week: "Tydzień 11", weekTitle: "Szczyt mikrocyklu", training: "Long Run: 28 km (symulacja górska + pełne żywienie)", short: "Long 28 km", type: "longRun", distance: 28, gelReminder: true, carb: "HC", variant: 4, cycle: 1 },
+        { date: "2027-02-26", week: "Tydzień 11", weekTitle: "Szczyt mikrocyklu", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "Trening A", type: "fbwA", carb: "HC", variant: 3, cycle: 3 },
+        { date: "2027-02-27", week: "Tydzień 11", weekTitle: "Szczyt mikrocyklu", training: "Long Run: 28 km (symulacja górska + pełne żywienie)", short: "Long 28 km (+ż.)", type: "longRun", distance: 28, gelReminder: true, carb: "HC", variant: 4, cycle: 1 },
         { date: "2027-02-28", week: "Tydzień 11", weekTitle: "Szczyt mikrocyklu", training: "Rower spokojny / Regeneracja", short: "Rower / Reg.", type: "bike", carb: "LC", variant: 4, cycle: 2 },
-        { date: "2027-03-01", week: "Tydzień 11", weekTitle: "Szczyt mikrocyklu", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "FBW B", type: "fbwB", carb: "HC", variant: 4, cycle: 3 },
+        { date: "2027-03-01", week: "Tydzień 11", weekTitle: "Szczyt mikrocyklu", training: "Siłownia FBW (Zestaw B) + Cool-down", short: "Trening B", type: "fbwB", carb: "HC", variant: 4, cycle: 3 },
 
         // Tydzień 12 (02.03 – 08.03.2027)
         { date: "2027-03-02", week: "Tydzień 12", weekTitle: "Regeneracja i Superkompensacja", training: "Lekki bieg regeneracyjny (40 min)", short: "Bieg reg. 40'", type: "run", carb: "MC", variant: 5, cycle: 1 },
         { date: "2027-03-03", week: "Tydzień 12", weekTitle: "Regeneracja i Superkompensacja", training: "Basen (20:00) / Wolne od biegania", short: "Basen 20:00", type: "swim", carb: "LC", variant: 5, cycle: 2 },
         { date: "2027-03-04", week: "Tydzień 12", weekTitle: "Regeneracja i Superkompensacja", training: "Bieg spokojny BC1 (40 min)", short: "BC1 40'", type: "run", carb: "MC", variant: 5, cycle: 3 },
-        { date: "2027-03-05", week: "Tydzień 12", weekTitle: "Regeneracja i Superkompensacja", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "FBW A", type: "fbwA", carb: "HC", variant: 6, cycle: 1 },
+        { date: "2027-03-05", week: "Tydzień 12", weekTitle: "Regeneracja i Superkompensacja", training: "Siłownia FBW (Zestaw A) + Cool-down", short: "Trening A", type: "fbwA", carb: "HC", variant: 6, cycle: 1 },
         { date: "2027-03-06", week: "Tydzień 12", weekTitle: "Regeneracja i Superkompensacja", training: "Rower Tlenowy: 3 godziny", short: "Rower 3 h", type: "bike", carb: "HC", variant: 6, cycle: 2 },
         { date: "2027-03-07", week: "Tydzień 12", weekTitle: "Regeneracja i Superkompensacja", training: "Regeneracja / Spacer", short: "Reg. / Spacer", type: "rest", carb: "LC", variant: 6, cycle: 3 },
-        { date: "2027-03-08", week: "Tydzień 12", weekTitle: "Regeneracja i Superkompensacja", training: "Siłownia FBW (Zestaw B – finał bloku) + Pomiary M3", short: "FBW B + M3", type: "fbwB", carb: "HC", variant: 1, cycle: 1, special: "Finał + M3" }
+        { date: "2027-03-08", week: "Tydzień 12", weekTitle: "Regeneracja i Superkompensacja", training: "Siłownia FBW (Zestaw B – finał bloku) + Pomiary M3", short: "Trening B (finał)", type: "fbwB", carb: "HC", variant: 1, cycle: 1, special: "Finał + M3" }
       ];
 
       const SCHEDULE_MAP = {};
       SCHEDULE.forEach(d => { SCHEDULE_MAP[d.date] = d; });
 
       /***********************************************************************
-       * 2. FBW GYM SETS & COOL-DOWN PROTOCOL (Exact Weights from PT_MK)
+       * 2. FBW GYM SETS & COOL-DOWN PROTOCOL
        ***********************************************************************/
       const FBW_SETS = {
         A: {
@@ -1084,15 +1103,15 @@
       const COOLDOWN_STEPS = [
         { title: "1a. Wykrok rycerski — Lewa strona", target: "Zginacze bioder", duration: 40, cue: "Klęknij na lewym kolanie, prawa stopa z przodu (90°). Napnij brzuch i delikatnie wypchnij biodra w przód bez pogłębiania lordozy lędźwiowej." },
         { title: "1b. Wykrok rycerski — Prawa strona", target: "Zginacze bioder", duration: 40, cue: "Zmień nogę. Oddychaj spokojnie, utrzymuj proste plecy i napięty pośladek nogi zakrocznej." },
-        { title: "2a. Pozycja gołębia / pośladki — Lewa", target: "Pośladki", duration: 40, cue: "Leżąc na plecach oprzyj lewą kostkę na prawym udzie i przyciągnij prawe udo do klatki (lub pozycja gołębia)." },
-        { title: "2b. Pozycja gołębia / pośladki — Prawa", target: "Pośladki", duration: 40, cue: "Zmień stronę. Barki i głowa luźno na macie, spokojny wydech." },
+        { title: "2a. Pozycja gołębia / leżąc — Lewa", target: "Pośladki", duration: 40, cue: "Leżąc na plecach oprzyj lewą kostkę na prawym udzie i przyciągnij prawe udo do klatki (lub pozycja gołębia)." },
+        { title: "2b. Pozycja gołębia / leżąc — Prawa", target: "Pośladki", duration: 40, cue: "Zmień stronę. Barki i głowa luźno na macie, spokojny wydech." },
         { title: "3a. Skłon do prostej nogi — Lewa", target: "Tył uda", duration: 40, cue: "Siedząc na macie wyprostuj lewą nogę, prawą ugnij. Wykonaj delikatny skłon z bioder z prostymi plecami." },
         { title: "3b. Skłon do prostej nogi — Prawa", target: "Tył uda", duration: 40, cue: "Zmień stronę. Rozciągaj bez szarpania i bez bólu pod kolanem." },
         { title: "4. Pozycja dziecka", target: "Dekompresja lędźwi", duration: 40, cue: "Usiądź na piętach, wyciągnij ramiona daleko przed siebie na podłodze, opuść czoło do maty i rozluźnij dolne plecy." }
       ];
 
       /***********************************************************************
-       * 3. 6 EXACT ANTI-REFLUX DIET VARIANTS (NO KAPSALON, NO BUDGET MODE)
+       * 3. 6 ANTI-REFLUX DIET VARIANTS (18 RECIPES, FULL INGREDIENTS)
        ***********************************************************************/
       const DIET_VARIANTS = {
         1: {
@@ -1102,7 +1121,7 @@
           kcalHC: 2357, macrosHC: { b: 150, w: 238, t: 97 },
           mountainTopup: {
             breakfast: "+30 g płatków owsianych i 1 dojrzały banan (120 g)",
-            lunch: "+140 g ziemniaków (łącznie 420 g) + szczypta soli pod sód",
+            lunch: "+140 g ziemniaków (łącznie 420 g) + szczypta soli",
             trail: "Banany, 2–3 żele/musy owocowe, suszone daktyle + 500–750 ml wody z elektrolitami/h"
           },
           meals: [
@@ -1144,7 +1163,7 @@
               time: "10 min",
               kcalHC: 776,
               macros: "B: 48 g | T: 34 g | W: 75 g",
-              refluxNote: "Zachowaj min. 2,5–3 h odstępu między kolacją a położeniem się do snu.",
+              refluxNote: "Zachowaj min. 2,5–3 h odstępu między kolacją a snem.",
               ingredients: [
                 { name: "Chleb żytni razowy", carbScale: { HC: "120 g (4 kr.)", MC: "90 g (3 kr.)", LC: "60 g (2 kr.)" } },
                 { name: "Serek wiejski", amount: "200 g" },
@@ -1502,18 +1521,18 @@
       };
 
       const MOUNTAIN_SHOPPING_EXTRA = [
-        "🏔️ [Paliwo górskie] Banany (3–4 szt.)",
-        "🏔️ [Paliwo górskie] Żele energetyczne / musy owocowe w tubce (4–6 szt.)",
-        "🏔️ [Paliwo górskie] Suszone daktyle (1 op.)",
-        "🏔️ [Paliwo górskie] Elektrolity (tabletki / saszetki)",
-        "🏔️ [Paliwo górskie] Dodatkowe węgle: ryż / makaron / wafle (+150 g)"
+        "🏔️ [Doładowanie górskie] Banany (3–4 szt.)",
+        "🏔️ [Doładowanie górskie] Żele energetyczne / musy owocowe w tubce (4–6 szt.)",
+        "🏔️ [Doładowanie górskie] Suszone daktyle (1 op.)",
+        "🏔️ [Doładowanie górskie] Elektrolity (tabletki / saszetki)",
+        "🏔️ [Doładowanie górskie] Dodatkowe węgle: ryż / makaron / wafle (+150 g)"
       ];
 
       const VACATION_DATA = {
         rules: [
           { n: "1", t: "Kotwica białkowa w 3 głównych posiłkach", d: "Zero ważenia i liczenia kalorii, ale w śniadaniu, obiedzie i kolacji zawsze ląduje konkretne źródło białka (jajka, twaróg/skyr, ryba, chude mięso, owoce morza)." },
           { n: "2", t: "Zasada 1 talerza i 80% sytości + 1:1 woda przy alkoholu", d: "Na bufecie nakładasz 1 talerz (połowa warzywa, ćwiartka białko, ćwiartka węgle) i kończysz na 80% sytości. Każda porcja alkoholu = 1 duża szklanka wody + elektrolity przed snem." },
-          { n: "3", t: "Luźny ruch bez presji + 1 dzień 🟢 LC po powrocie", d: "Celuj w 8–10 tys. kroków, pływanie lub luźne 30–45 min Z1/Z2 bez stresu o siłownię. Pierwszego dnia po powrocie z urlopu robisz 1 dzień buforowy 🟢 Low Carb." }
+          { n: "3", t: "Luźny ruch bez presji + 1 dzień 🟢 LC po powrocie", d: "Celuj w 8–10 tys. kroków, pływanie lub luźne 30–45 min w Z1/Z2 bez stresu o siłownię. Pierwszego dnia po powrocie robisz 1 dzień buforowy 🟢 Low Carb." }
         ],
         inspirations: [
           { slot: "Śniadanie (Hotel / Apartament)", items: ["Omlet lub 3 jajka + 1–2 bułki + świeże warzywa", "Skyr / jogurt grecki + owoce sezonowe + garść orzechów lub płatków owsianych", "Kanapki z chudą szynką drobiową lub wędzonym łososiem i ogórkiem"] },
@@ -1523,7 +1542,7 @@
       };
 
       /***********************************************************************
-       * 4. PERSISTENT STATE (localStorage with full try/catch safety)
+       * 4. PERSISTENT STATE (localStorage with safe try/catch)
        ***********************************************************************/
       const DEFAULT_STATE = {
         theme: "dark",
@@ -1575,14 +1594,14 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {
-          // Ignore storage quota / private mode errors safely
+          // Ignore private mode / quota errors safely
         }
       }
 
       let state = loadState();
 
       /***********************************************************************
-       * 5. RUNTIME UI STATE & DATE UTILITIES
+       * 5. RUNTIME UI STATE & UTILITIES
        ***********************************************************************/
       function getLocalTodayISO() {
         const now = new Date();
@@ -1663,7 +1682,12 @@
         toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
       }
 
-      function playBeep(freq, dur, count) {
+      function notifyTimerDone(freq, dur, count) {
+        try {
+          if (navigator.vibrate) {
+            navigator.vibrate([180, 90, 180]);
+          }
+        } catch (e) {}
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
@@ -1674,16 +1698,14 @@
             osc.type = "sine";
             osc.frequency.value = freq;
             const startAt = ctx.currentTime + i * (dur + 0.1);
-            gain.gain.setValueAtTime(0.14, startAt);
+            gain.gain.setValueAtTime(0.15, startAt);
             gain.gain.exponentialRampToValueAtTime(0.001, startAt + dur);
             osc.connect(gain);
             gain.connect(ctx.destination);
             osc.start(startAt);
             osc.stop(startAt + dur);
           }
-        } catch (e) {
-          // Ignore browser autoplay policies
-        }
+        } catch (e) {}
       }
 
       let confirmCallback = null;
@@ -1749,7 +1771,7 @@
           <div class="stack">
             <div class="callout callout-cyan stack-sm">
               <div class="h3">🏖️ Tryb Wakacje — Zero stresu i liczenia</div>
-              <div class="small muted">Waga kuchenna i ścisłe tabelki zostają w domu. Trzymasz tylko 3 proste zasady:</div>
+              <div class="small muted">Waga kuchenna i ścisłe gramatury zostają w domu. Trzymasz tylko 3 proste zasady:</div>
               ${VACATION_DATA.rules.map(r => `
                 <div class="card-sub">
                   <div style="font-weight:800;font-size:12.5px;">${r.n}. ${escapeHtml(r.t)}</div>
@@ -1763,7 +1785,7 @@
                 ${VACATION_DATA.inspirations.map(g => `
                   <div class="card-sub">
                     <div style="font-weight:800;font-size:12.5px;color:var(--cyan);margin-bottom:5px;">${escapeHtml(g.slot)}</div>
-                    <ul style="padding-left:16px;font-size:12.5px;display:flex;flex-direction:column;gap:5px;">
+                    <ul style="padding-left:18px;font-size:12.5px;display:flex;flex-direction:column;gap:5px;">
                       ${g.items.map(it => `<li>${escapeHtml(it)}</li>`).join("")}
                     </ul>
                   </div>
@@ -1787,7 +1809,6 @@
             : (state.mountainMode && idx === 1 ? v.mountainTopup.lunch : null);
           const isRefluxLunch = state.refluxMode && idx === 1;
 
-          // Determine numbered meal label for 3 vs 4 meals/day
           let slotLabel = meal.slot;
           if (state.refluxMode) {
             if (idx === 0) slotLabel = "Posiłek 1/4 • Śniadanie";
@@ -1812,9 +1833,9 @@
 
               ${isRefluxLunch ? `
                 <div class="callout callout-teal small stack-sm">
-                  <div><b>🛡️ Podział pod Refluks (4 posiłki/dzień):</b></div>
-                  <div>• <b>Porcja 1 (~400 kcal, ok. 12:30):</b> połowa porcji obiadu.</div>
-                  <div>• <b>Porcja 2 (~400 kcal, ok. 15:30):</b> druga połowa (odstęp 2,5–3 h przed wysiłkiem i snem).</div>
+                  <div><b>🛡️ Podział pod Refluks (4 lżejsze posiłki dziennie):</b></div>
+                  <div>• <b>Porcja 1 (~400 kcal):</b> pierwsza połowa obiadu (np. 12:30).</div>
+                  <div>• <b>Porcja 2 (~400 kcal):</b> druga połowa za 2,5–3 h (pilnuj 2,5–3 h odstępu przed wysiłkiem i snem).</div>
                 </div>
               ` : ""}
 
@@ -1843,7 +1864,7 @@
 
         const mountainBlockHtml = state.mountainMode ? `
           <div class="callout callout-amber stack-sm">
-            <div class="h3">⚡ Paliwo górskie (+750 kcal z lekkich węglowodanów)</div>
+            <div class="h3">⚡ Paliwo górskie (+750 kcal, zakres +600–900 kcal W)</div>
             <div class="small">${escapeHtml(v.mountainTopup.trail)}</div>
             <div class="small muted"><b>Reguła „Tydzień po górach” (&gt;1500 m wzniosu):</b> wtorkowy akcent biegowy automatycznie zamieniasz na lekki trucht 30–40 min (Z1/Z2) albo spokojny trenażer 45–60 min (125–135 bpm).</div>
           </div>
@@ -1870,7 +1891,6 @@
           ? variant.kcalHC + 750
           : Math.round(variant.kcalHC * carbMeta.factor);
 
-        // Banner if current date is before 2026-12-08 or after 2027-03-08
         let statusBanner = "";
         if (isOutsidePlan) {
           const daysToStart = daysBetweenISO(todayISO, PLAN_START);
@@ -1888,25 +1908,24 @@
           } else {
             statusBanner = `
               <div class="callout callout-emerald small">
-                <b>🏁 Plan 08.12.2026 – 08.03.2027 zakończony.</b> Możesz przeglądać dowolny z 91 dni poniżej.
+                <b>🏁 Blok 08.12.2026 – 08.03.2027 zakończony.</b> Możesz przeglądać dowolny z 91 dni poniżej.
               </div>
             `;
           }
         }
 
-        // Contextual training guidance card
         let tipsHtml = "";
         if (state.vacationMode) {
           tipsHtml = `
             <div class="callout callout-cyan small">
-              <b>🏖️ Tryb Wakacje:</b> zero presji na siłownię i tempo — celuj w 8–10 tys. kroków, pływanie lub luźne 30–45 min w Z1/Z2.
+              <b>🏖️ Tryb Wakacje:</b> zero presji na siłownię — celuj w 8–10 tys. kroków, pływanie lub luźne 30–45 min w Z1/Z2.
             </div>
           `;
         } else if (day.type === "fbwA" || day.type === "fbwB") {
           const setKey = day.type === "fbwA" ? "A" : "B";
           tipsHtml = `
             <div class="callout callout-emerald stack-sm">
-              <div class="small"><b>FBW Zestaw ${setKey}:</b> realny czas <b>75–85 min</b> (z rozgrzewką 15' i Cool-down), zasada <b>RIR 2</b>, zero kompresji lędźwi (bez sztangi na plecach i martwego ciągu).</div>
+              <div class="small"><b>FBW Zestaw ${setKey}:</b> realny czas <b>75–85 min</b> (z rozgrzewką 15' i Cool-down), zasada <b>RIR 2</b>, bezwzględna ochrona lędźwi (zero sztangi na plecach i martwego ciągu).</div>
               <button class="btn btn-primary" onclick="openGymSet('${setKey}')">🏋️ Otwórz Zestaw ${setKey} w Siłowni →</button>
             </div>
           `;
@@ -1914,13 +1933,13 @@
           tipsHtml = `
             <div class="callout callout-sky stack-sm">
               <div class="row-wrap">
-                <span class="badge badge-sky">❤️ BC1: 125–144 bpm</span>
+                <span class="badge badge-sky">❤️ BC1 Z2: 125–144 bpm</span>
                 <span class="badge badge-indigo">👟 Kadencja: 162–168 kr/min</span>
               </div>
               <div class="small">HRmax ~192 bpm. Na stromych podbiegach przechodź do dynamicznego marszu. Odstaw <b>Altra Olympus 6 (drop 0 mm)</b> na 3–4 tygodnie na rzecz butów z dropem <b>4–8 mm</b>.</div>
               ${day.gelReminder ? `
                 <div class="callout callout-amber stack-sm small">
-                  <div><b>⚡ Long Run ${day.distance} km — Żele i Płyny:</b> 30–50 g W/h (pierwszy żel już w <b>35–40. minucie</b>) + 500–700 ml wody z elektrolitami/h.</div>
+                  <div><b>⚡ Long Run ${day.distance} km — Żele i Płyny:</b> 30–50 g W/h (pierwszy żel w <b>35–40. minucie</b>) + 500–700 ml wody z elektrolitami/h.</div>
                   <button class="btn btn-sm btn-amber" onclick="switchTab('metrics')">Otwórz kalkulator żeli →</button>
                 </div>
               ` : ""}
@@ -1940,17 +1959,17 @@
         } else if (day.type === "swim") {
           tipsHtml = `
             <div class="callout callout-sky small">
-              <b>🏊 Basen / Mobilność:</b> po środowym basenie o 20:00 zjedz lekką kolację albo przesuń większą porcję przed basen (min. 2,5–3 h odstępu przed snem pod refluks).
+              <b>🏊 Basen (20:00) / Mobilność:</b> po środowym basenie zjedz lekką kolację albo przesuń większą porcję przed basen (min. 2,5–3 h odstępu przed snem pod refluks).
             </div>
           `;
         }
 
         return `
-          <div class="swipe-hint">← Przesuń palcem w bok, aby zmienić zakładkę →</div>
+          <div class="swipe-hint">← Przesuń w bok, aby zmienić zakładkę →</div>
 
           ${statusBanner}
 
-          <!-- Date Switcher & Completion -->
+          <!-- Date Switcher & Progress -->
           <section class="card stack">
             <div class="row">
               <button class="btn btn-sm" onclick="shiftDay(-1)" ${idx <= 0 ? "disabled" : ""}>◀ Dzień</button>
@@ -1971,7 +1990,7 @@
             </div>
 
             <button class="btn ${isDone ? 'btn-done' : ''}" onclick="toggleDayCompleted('${day.date}')">
-              ${isDone ? "☑ Wykonano" : "☐ Oznacz dzień jako wykonany"}
+              ${isDone ? "☑ Wykonano" : "☐ Wykonano (kliknij, aby odhaczyć)"}
             </button>
           </section>
 
@@ -1987,7 +2006,7 @@
             <button class="btn btn-indigo" onclick="openCooldownModal()">🧘 Cool-down pod lędźwie (4 ćw. × 40 s)</button>
           </section>
 
-          <!-- Meals of the Day -->
+          <!-- Diet of the Day -->
           <section class="card stack">
             <div class="row">
               <div>
@@ -2004,7 +2023,7 @@
 
             ${state.refluxMode ? `
               <div class="callout callout-teal small">
-                <b>🛡️ Tryb Refluks aktywny:</b> 4 mniejsze posiłki dziennie (~550–600 kcal), min. 2,5–3 h odstępu przed treningiem i przed snem.
+                <b>🛡️ Tryb Refluks aktywny:</b> 4 lżejsze posiłki dziennie (obiad podzielony na 2 porcje po ~400 kcal w odstępie 2,5–3 h). Pilnuj 2,5–3 h odstępu przed wysiłkiem i snem (szczególnie po środowym basenie o 20:00).
               </div>
             ` : ""}
 
@@ -2026,7 +2045,7 @@
                 <div class="callout small stack-sm">
                   <b>⚪ Protokół Okna Świąteczno-Imprezowego:</b>
                   <div>1. Kotwica białkowo-warzywna przed pierogami i ciastem.</div>
-                  <div>2. Zasada 1:1 przy alkoholu (1 porcja = 1 szklanka wody) + elektrolity na noc.</div>
+                  <div>2. Zasada 1:1 przy alkoholu (1 porcja = 1 szklanka wody) + elektrolity przed snem.</div>
                   <div>3. Zero karnych głodówek — następnego dnia wracasz na 🟢 Low Carb.</div>
                 </div>
               ` : ""}
@@ -2050,7 +2069,7 @@
       }
 
       /***********************************************************************
-       * 8. TAB 2: KALENDARZ (4 MONTHS, 91 EXACT DAYS)
+       * 8. TAB 2: KALENDARZ (4 MONTHS, 91 DAYS)
        ***********************************************************************/
       const MONTHS_META = [
         { key: "2026-12", label: "Gru 2026", year: 2026, month: 11, startDay: 8, endDay: 31 },
@@ -2092,7 +2111,7 @@
                 <div class="cal-short">${escapeHtml(item.short)}</div>
                 <div class="cal-var">W${item.variant} (${item.cycle}/3)</div>
               </div>
-              <button class="cal-chk ${isDone ? 'checked' : ''}" onclick="toggleDayCompleted('${iso}', event)" aria-label="Oznacz wykonanie ${iso}">${isDone ? "✓" : "☐"}</button>
+              <button class="cal-chk ${isDone ? 'checked' : ''}" onclick="toggleDayCompleted('${iso}', event)" aria-label="Oznacz dzień ${iso}">${isDone ? "✓" : "☐"}</button>
             </div>
           `;
         }
@@ -2104,7 +2123,7 @@
               <b style="color:var(--emerald);">${totalDone} / 91 dni (${totalPct}%)</b>
             </div>
             <div class="progress-track"><div class="progress-fill" style="width:${totalPct}%"></div></div>
-            <div class="small muted">Dotknij dzień, aby otworzyć go w <b>Dziś</b>, lub kliknij okienko na dole kafelka, aby odznaczyć wykonanie.</div>
+            <div class="small muted">Dotknij dzień, aby otworzyć go w <b>Dziś</b>, lub kliknij okienko na dole kafelka, aby szybko odhaczyć wykonanie.</div>
           </section>
 
           <div class="seg-bar grid-4">
@@ -2130,13 +2149,13 @@
       }
 
       /***********************************************************************
-       * 9. TAB 3: SIŁOWNIA (FBW A/B + PER-EXERCISE HISTORY + TIMERS)
+       * 9. TAB 3: SIŁOWNIA (FBW A/B + HISTORY + REST TIMER + COOL-DOWN)
        ***********************************************************************/
       function renderGymTab() {
         const setObj = FBW_SETS[ui.activeGymSet];
         const rt = ui.restTimer;
         const rtPct = rt.total > 0 ? Math.round((rt.remaining / rt.total) * 100) : 0;
-        const hist = state.gymHistory.filter(h => h.set === ui.activeGymSet).slice(0, 6);
+        const hist = state.gymHistory.filter(h => h.set === ui.activeGymSet).slice(0, 8);
 
         return `
           <div class="seg-bar grid-2">
@@ -2144,11 +2163,11 @@
             <button class="seg-btn ${ui.activeGymSet === 'B' ? 'active' : ''}" onclick="setGymSet('B')">Zestaw B (baza 30.11)</button>
           </div>
 
-          <!-- Rest Timer (60 / 90 / 120 / 150 s + Web Audio Beep) -->
+          <!-- Rest Timer (60 / 90 / 120 / 150 s + Audio & Vibration) -->
           <section class="card stack-sm">
             <div class="row">
               <div>
-                <div class="label-xs" style="color:var(--sky);">Minutnik przerw</div>
+                <div class="label-xs" style="color:var(--sky);">Minutnik przerw (dźwięk + wibracja)</div>
                 <div class="timer-big" id="restTimerDisplay">${formatMMSS(rt.remaining)}</div>
               </div>
               <div class="grid-2" style="gap:6px;">
@@ -2164,25 +2183,25 @@
             </div>
           </section>
 
-          <!-- Warm-up Reminder -->
+          <!-- Warm-up 15 min -->
           <section class="card stack-sm">
             <button class="row" style="width:100%;text-align:left;" onclick="toggleWarmup()">
               <div>
                 <div class="h3">🔥 Rozgrzewka (15 min) + Zasada RIR 2</div>
-                <div class="small muted">Realny czas sesji: 75–85 min • Zero kompresji lędźwi</div>
+                <div class="small muted">10 min orbitrek + 5 min mobilizacja • Realny czas sesji: 75–85 min</div>
               </div>
               <span>${ui.warmupOpen ? "▲" : "▼"}</span>
             </button>
             ${ui.warmupOpen ? `
               <div class="small muted stack-sm" style="padding-top:6px;border-top:1px solid var(--border);">
-                <div>• <b>10 min Orbitrek:</b> spokojne tempo, z minuty na minutę lekko zwiększaj opór.</div>
-                <div>• <b>5 min Mobilizacja:</b> krążenia ramion, wymachy nóg, skręty tułowia, 10–15 powolnych przysiadów bez ciężaru.</div>
-                <div>• <b>RIR 2:</b> zawsze zostaw 2 powtórzenia w rezerwie bez wyginania dolnych pleców w łuk.</div>
+                <div>• <b>10 min Orbitrek:</b> spokojne tempo, z minuty na minutę delikatnie zwiększaj opór.</div>
+                <div>• <b>5 min Mobilizacja:</b> krążenia ramion, wymachy nóg, skręty tułowia, 10–15 powolnych przysiadów z masą ciała.</div>
+                <div>• <b>RIR 2 &amp; Lędźwie:</b> zostaw 2 powtórzenia w rezerwie, bez wyginania dolnego odcinka pleców w łuk.</div>
               </div>
             ` : ""}
           </section>
 
-          <!-- Exercise Cards with Per-Exercise Log & Recent History -->
+          <!-- Exercises -->
           <div class="stack-sm">
             <div>
               <div class="h2">${setObj.title}</div>
@@ -2208,7 +2227,7 @@
                     <div style="flex:1;min-width:0;">
                       <input type="text" id="w-in-${ex.id}" value="${escapeHtml(curW)}" oninput="updateGymWeight('${ex.id}', this.value)" placeholder="Wpisz ciężar" />
                     </div>
-                    <button class="btn btn-sm btn-sky" onclick="logSingleExercise('${ex.id}')" title="Zapisz wpis z dzisiejszą datą">+ Zapisz</button>
+                    <button class="btn btn-sm btn-sky" onclick="logSingleExercise('${ex.id}')" title="Zapisz wpis z datą">+ Zapisz</button>
                   </div>
 
                   ${logs.length > 0 ? `
@@ -2222,18 +2241,18 @@
             }).join("")}
           </div>
 
-          <button class="btn btn-primary" onclick="saveGymSession()">💾 Zapisz całą sesję (${setObj.title}) z datą ${formatShortDate(todayISO)}</button>
+          <button class="btn btn-primary" onclick="saveGymSession()">💾 Zapisz sesję do historii (${setObj.title} • ${formatShortDate(todayISO)})</button>
           <button class="btn btn-indigo" onclick="openCooldownModal()">🧘 Prowadzony Cool-down pod lędźwie (4 ćw. × 40 s)</button>
 
-          <!-- Full Session History -->
+          <!-- Saved Session History -->
           <section class="card stack-sm">
             <button class="row" style="width:100%;" onclick="toggleGymHistory()">
-              <span class="h3">📜 Historia pełnych sesji (${setObj.title}: ${hist.length})</span>
+              <span class="h3">📜 Historia zapisanych treningów (${setObj.title}: ${hist.length})</span>
               <span>${ui.gymHistoryOpen ? "▲" : "▼"}</span>
             </button>
             ${ui.gymHistoryOpen ? `
               <div class="stack-sm" style="padding-top:6px;border-top:1px solid var(--border);">
-                ${hist.length === 0 ? `<div class="muted">Brak zapisanych pełnych sesji.</div>` : hist.map(h => `
+                ${hist.length === 0 ? `<div class="muted">Brak zapisanych sesji dla tego zestawu.</div>` : hist.map(h => `
                   <div class="card-sub small">
                     <b style="color:var(--emerald);">${formatShortDate(h.date)} • Zestaw ${h.set}</b>
                     <div style="margin-top:4px;">
@@ -2248,7 +2267,7 @@
       }
 
       /***********************************************************************
-       * 10. TAB 4: DIETA I ZAKUPY (6 VARIANTS + INTERACTIVE SHOPPING LIST)
+       * 10. TAB 4: DIETA & ZAKUPY (6 VARIANTS + INTERACTIVE SHOPPING LIST)
        ***********************************************************************/
       function renderDietTab() {
         if (state.vacationMode) {
@@ -2266,14 +2285,14 @@
         const checkedCount = shoppingItems.filter((_, i) => !!checkedMap[i]).length;
 
         return `
-          <!-- Variant 1-6 Horizontal Selector (Protected from Tab Swipe) -->
-          <div class="scroll-x no-swipe">
+          <!-- Variant 1-6 Horizontal Selector (.h-scroll protected from swipe) -->
+          <div class="h-scroll pill-row">
             ${[1, 2, 3, 4, 5, 6].map(id => `
               <button class="pill-tab ${ui.activeDietVariant === id ? 'active' : ''}" onclick="selectDietVariant(${id})">Wariant ${id}</button>
             `).join("")}
           </div>
 
-          <!-- Variant Macro Summary & Carb Scale Preview -->
+          <!-- Variant Summary & Carb Preview -->
           <section class="card stack">
             <div class="row">
               <div>
@@ -2310,19 +2329,19 @@
             </div>
           </section>
 
-          <!-- 3 Meals (or 4 Split Portions in Refluks Mode) -->
+          <!-- Recipes -->
           <div class="stack">
             ${renderVariantMeals(v.id, effCarb)}
           </div>
 
-          <!-- Clickable 3-Day Shopping Checklist -->
+          <!-- Interactive 3-Day Shopping Checklist -->
           <section class="card stack">
             <div class="row">
               <div>
                 <div class="h3">🛒 Lista zakupów na 3 dni (${v.name})</div>
-                <div class="small muted">Odznaczone: ${checkedCount} / ${shoppingItems.length}${state.mountainMode ? " • +Paliwo górskie" : ""}</div>
+                <div class="small muted">Odznaczone: ${checkedCount} / ${shoppingItems.length}${state.mountainMode ? " • +Doładowanie górskie" : ""}</div>
               </div>
-              <button class="btn btn-sm" onclick="resetShoppingList(${v.id})">Resetuj</button>
+              <button class="btn btn-sm" onclick="resetShoppingList(${v.id})">Wyczyść listę</button>
             </div>
             <div class="stack-sm">
               ${shoppingItems.map((it, idx) => {
@@ -2340,7 +2359,7 @@
       }
 
       /***********************************************************************
-       * 11. TAB 5: POMIARY I STREFY (9 METRICS, SVG CHART, GARMIN, GELS, JSON)
+       * 11. TAB 5: POMIARY & STREFY
        ***********************************************************************/
       function buildWeightSvg(measurements) {
         const pts = measurements
@@ -2408,7 +2427,7 @@
             </div>
             <div>
               <div class="row small">
-                <span>Docelowe węglowodany (30–50 g/h)</span>
+                <span>Docelowe węglowodany (30–60 g/h)</span>
                 <b style="color:var(--amber);">${rate} g W/h</b>
               </div>
               <input type="range" min="30" max="60" step="5" value="${rate}" oninput="updateGelCalc('carbsPerHour', this.value)" />
@@ -2416,19 +2435,20 @@
             <div class="grid-3">
               <div class="kpi-box">
                 <div class="kpi-val" style="color:var(--amber);">${isoCount} szt.</div>
-                <div class="kpi-lbl">Izotoniczne (25g)</div>
+                <div class="kpi-lbl">Izotoniczne (~25 g)</div>
               </div>
               <div class="kpi-box">
                 <div class="kpi-val" style="color:var(--emerald);">${hydroCount} szt.</div>
-                <div class="kpi-lbl">Hydrożel (40g)</div>
+                <div class="kpi-lbl">Hydrożel (~40 g)</div>
               </div>
               <div class="kpi-box">
                 <div class="kpi-val" style="color:var(--sky);font-size:13px;">${fluidMin}–${fluidMax} ml</div>
                 <div class="kpi-lbl">Woda + elektrolity</div>
               </div>
             </div>
-            <div class="callout small">
-              <b>⏱ Strategia (~${totalW} g W):</b> pierwszy żel przyjmij w <b>35–40. minucie</b>, kolejne co ok. <b>${intervalMin} min</b>. Gęste żele popijaj 2–3 łykami czystej wody.
+            <div class="callout small stack-sm">
+              <div><b>⏱ Strategia (~${totalW} g W łącznie):</b> pierwszy żel zjedz już w <b>35–40. minucie</b>, kolejne co ok. <b>${intervalMin} min</b>.</div>
+              <div class="muted"><b>Sprawdzone modele:</b> SiS GO Isotonic (22–27 g), Maurten Gel 100/160 (25–40 g), SiS Beta Fuel (40 g), 226ERS High Energy (50 g + sód — popij wodą) oraz rotacyjnie suszone daktyle.</div>
             </div>
           </div>
         `;
@@ -2443,17 +2463,17 @@
           <!-- Weight Chart -->
           <section class="card stack-sm">
             <div class="row">
-              <div class="h2">📉 Postęp wagi (cel: 85 kg)</div>
-              <span class="badge badge-lc">${Number(diffGoal) > 0 ? `Do celu: -${diffGoal} kg` : "Cel 85 kg!"}</span>
+              <div class="h2">📉 Trend wagi (cel: 85 kg)</div>
+              <span class="badge badge-lc">${Number(diffGoal) > 0 ? `Do celu: -${diffGoal} kg` : "Cel 85 kg osiągnięty!"}</span>
             </div>
             ${buildWeightSvg(state.measurements)}
           </section>
 
-          <!-- 9-Metric Measurement Form + Table -->
+          <!-- Measurement Form + History + Rules -->
           <section class="card stack">
             <div>
               <div class="h2">➕ Dodaj pomiar (rano na czczo)</div>
-              <div class="small muted">Cel zdrowotny talii (WHtR &lt; 0,5): <b>&lt; 92,5 cm</b></div>
+              <div class="small muted">Mierz co 2–4 tygodnie. Cel zdrowotny talii (WHtR &lt; 0,5): <b>&lt; 92,5 cm</b>.</div>
             </div>
 
             <form onsubmit="addMeasurement(event)" class="stack-sm">
@@ -2508,8 +2528,8 @@
               <button type="submit" class="btn btn-primary">Zapisz pomiar</button>
             </form>
 
-            <!-- Horizontally Scrollable Table (Protected from Tab Swipe) -->
-            <div class="table-wrap no-swipe">
+            <!-- Horizontally Scrollable History Table (.h-scroll) -->
+            <div class="table-wrap h-scroll">
               <table>
                 <thead>
                   <tr>
@@ -2535,11 +2555,20 @@
                 </tbody>
               </table>
             </div>
+
+            <div class="callout small muted stack-sm">
+              <div><b>Zasady powtarzalnego pomiaru:</b></div>
+              <div>• <b>Talia:</b> najwęższe miejsce (2–3 cm nad pępkiem), luźny brzuch (cel &lt;92,5 cm).</div>
+              <div>• <b>Biodra:</b> najszersze miejsce pośladków przy złączonych stopach.</div>
+              <div>• <b>Udo:</b> zawsze dokładnie 15 cm nad górną krawędzią rzepki.</div>
+              <div>• <b>Łydka L / P:</b> najszersze miejsce w staniu (kontrola symetrii pod Achillesa).</div>
+              <div>• <b>RHR:</b> średnia z 7 dni w aplikacji Garmin Connect.</div>
+            </div>
           </section>
 
-          <!-- Garmin HR Zones & Equipment Card -->
+          <!-- Garmin HR Zones & Equipment -->
           <section class="card stack-sm">
-            <div class="h2">❤️ Strefy Garmin (HRmax ≈ 192 bpm) &amp; Sprzęt</div>
+            <div class="h2">❤️ Strefy Garmin (HRmax 192 bpm) &amp; Sprzęt</div>
             <div class="stack-sm small">
               <div class="row card-sub"><span><b>Z1</b> Regeneracja (50–60%)</span><b>96–115 bpm</b></div>
               <div class="row callout callout-sky"><span><b>Z2 (BC1)</b> Baza tlenowa (65–75%)</span><b>125–144 bpm</b></div>
@@ -2547,7 +2576,7 @@
               <div class="row callout callout-rose"><span><b>Z4</b> Próg / Podbiegi (83–90%)</span><b>159–173 bpm</b></div>
             </div>
             <div class="callout small stack-sm">
-              <div><b>👟 Kadencja i Buty (Achilles):</b> celuj w <b>162–168 kr/min</b>. Odstaw <b>Altra Olympus 6 (drop 0 mm)</b> na 3–4 tygodnie na rzecz dropu <b>4–8 mm</b>.</div>
+              <div><b>👟 Kadencja i Buty:</b> stopniowo podnoś kadencję do <b>162–168 kr/min</b>. Odstaw <b>Altra Olympus 6 (drop 0 mm)</b> na 3–4 tygodnie na rzecz dropu <b>4–8 mm</b>.</div>
               <div><b>🚴 Elite Avanti (ERG):</b> Z2 <b>125–140 bpm</b> (120–145 W), kadencja <b>85–95 obr./min</b>, wstawaj na 20–30 s co 20–25 min dla dekompresji lędźwi.</div>
             </div>
           </section>
@@ -2558,7 +2587,7 @@
             <div id="gelCalcContainer">${renderGelCalcInner()}</div>
           </section>
 
-          <!-- JSON Backup Controls -->
+          <!-- Backup Controls -->
           <section class="card stack-sm">
             <div class="h2">💾 Kopia zapasowa danych (localStorage)</div>
             <div class="grid-2">
@@ -2571,38 +2600,52 @@
       }
 
       /***********************************************************************
-       * 12. HORIZONTAL FINGER SWIPE NAVIGATION (PASSIVE, NON-BLOCKING)
+       * 12. SAFE PASSIVE HORIZONTAL SWIPE ON DOCUMENT (ZERO VERTICAL BLOCKING)
+       * - Strictly ONLY touchstart + touchend with { passive: true }
+       * - ZERO touchmove listeners, ZERO preventDefault() calls
        ***********************************************************************/
       let touchStartX = 0;
       let touchStartY = 0;
+      let touchStartTime = 0;
       let swipeBlocked = false;
 
-      const mainEl = document.getElementById("mainContent");
-
-      // CRITICAL: { passive: true } and NEVER calling preventDefault()
-      mainEl.addEventListener("touchstart", function (e) {
-        if (!e.touches || e.touches.length !== 1) {
+      document.addEventListener("touchstart", function (e) {
+        if (!e.touches || e.touches.length > 1) {
+          swipeBlocked = true;
+          return;
+        }
+        // Ignore if any modal is open
+        if (
+          document.getElementById("cooldownModal").classList.contains("open") ||
+          document.getElementById("confirmModal").classList.contains("open")
+        ) {
           swipeBlocked = true;
           return;
         }
         const target = e.target;
-        // Ignore gestures starting inside interactive controls or horizontal scroll regions
-        if (target && target.closest("input, textarea, select, button, .no-swipe, .scroll-x, .table-wrap")) {
+        if (target && target.closest && target.closest("input, textarea, select, .no-swipe, .h-scroll")) {
           swipeBlocked = true;
           return;
         }
         swipeBlocked = false;
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
+        touchStartTime = Date.now();
       }, { passive: true });
 
-      mainEl.addEventListener("touchend", function (e) {
+      document.addEventListener("touchend", function (e) {
         if (swipeBlocked || !e.changedTouches || e.changedTouches.length !== 1) return;
+
+        const dt = Date.now() - touchStartTime;
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
 
-        // Trigger tab switch only on clear intentional horizontal swipe
-        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+        if (
+          dt < 600 &&
+          Math.abs(dx) > 65 &&
+          Math.abs(dx) > Math.abs(dy) * 1.8 &&
+          Math.abs(dy) < 60
+        ) {
           const curIdx = TAB_ORDER.indexOf(ui.activeTab);
           if (dx < 0 && curIdx < TAB_ORDER.length - 1) {
             window.switchTab(TAB_ORDER[curIdx + 1], "anim-left");
@@ -2613,7 +2656,7 @@
       }, { passive: true });
 
       /***********************************************************************
-       * 13. RENDER LOOP & WINDOW EVENT HANDLERS
+       * 13. RENDER ENGINE & GLOBAL ACTIONS
        ***********************************************************************/
       const NAV_ITEMS = [
         { id: "today", icon: "🏠", label: "Dziś" },
@@ -2640,7 +2683,7 @@
         const main = document.getElementById("mainContent");
         if (withAnim) {
           main.classList.remove("anim-fade", "anim-left", "anim-right");
-          void main.offsetWidth; // trigger reflow for smooth slide animation
+          void main.offsetWidth;
           main.classList.add(ui.tabAnim || "anim-fade");
         }
 
@@ -2656,7 +2699,11 @@
         ui.activeTab = tabId;
         ui.tabAnim = animClass || "anim-fade";
         renderAll(true);
-        window.scrollTo(0, 0);
+        try {
+          window.scrollTo({ top: 0, behavior: "instant" });
+        } catch (e) {
+          window.scrollTo(0, 0);
+        }
       };
 
       window.toggleTheme = function () {
@@ -2685,7 +2732,7 @@
         state.refluxMode = !state.refluxMode;
         saveState();
         renderAll(false);
-        showToast(state.refluxMode ? "🛡️ Tryb Refluks: 4 mniejsze posiłki" : "Tryb Refluks wyłączony");
+        showToast(state.refluxMode ? "🛡️ Tryb Refluks: 4 lżejsze posiłki" : "Tryb Refluks wyłączony");
       };
 
       window.shiftDay = function (delta) {
@@ -2797,7 +2844,7 @@
         state.gymHistory.unshift({ date: today, set: setKey, weights: snapshot });
         saveState();
         renderAll(false);
-        showToast(`Zapisano całą sesję Zestaw ${setKey} ✓`);
+        showToast(`Zapisano sesję Zestaw ${setKey} do historii ✓`);
       };
 
       // Rest Timer
@@ -2830,7 +2877,7 @@
               ui.restTimer.remaining = 0;
               ui.restTimer.running = false;
               stopRest();
-              playBeep(880, 0.22, 3);
+              notifyTimerDone(880, 0.22, 3);
               showToast("Koniec przerwy! Kolejna seria 💪");
             }
             const disp = document.getElementById("restTimerDisplay");
@@ -2851,7 +2898,7 @@
         renderAll(false);
       };
 
-      // Cool-down Guided Modal
+      // Guided Cool-down Modal
       function stopCooldown() {
         if (ui.cooldownTimer.interval) {
           clearInterval(ui.cooldownTimer.interval);
@@ -2918,7 +2965,7 @@
           cd.interval = setInterval(() => {
             cd.remaining--;
             if (cd.remaining <= 0) {
-              playBeep(720, 0.22, 2);
+              notifyTimerDone(720, 0.22, 2);
               if (cd.stepIdx < COOLDOWN_STEPS.length - 1) {
                 cd.stepIdx++;
                 cd.remaining = COOLDOWN_STEPS[cd.stepIdx].duration;
@@ -2966,7 +3013,7 @@
         state.shoppingChecked[vId] = {};
         saveState();
         renderAll(false);
-        showToast(`Zresetowano listę zakupów (Wariant ${vId})`);
+        showToast(`Wyczyszczono listę zakupów (Wariant ${vId})`);
       };
 
       // Metrics & Gel Calc
@@ -3070,7 +3117,7 @@
 
       window.closeConfirmModal = closeConfirmModal;
 
-      // Initial Boot
+      // Initial Render
       renderAll(false);
     })();
   </script>
