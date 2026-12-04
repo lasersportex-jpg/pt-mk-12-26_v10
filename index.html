@@ -479,7 +479,7 @@
 
       const STORAGE_KEY = "ultra_fbw_plan_state_v2";
       const LEGACY_KEYS = ["ultra_fbw_plan_pt_mk_v3", "ultra_fbw_plan_pt_mk_v2", "ultra_fbw_plan_state"];
-      const APP_VERSION = "v3.0 · PWA";
+      const APP_VERSION = "v3.1 · PWA";
       const PLAN_START = "2026-12-08";
       const PLAN_END = "2027-03-08";
       const TABS = ["today", "calendar", "gym", "diet", "metrics"];
@@ -1361,6 +1361,16 @@
         m.hydration = (parsed && parsed.hydration && typeof parsed.hydration === "object") ? parsed.hydration : {};
         m.longRunChecklist = (parsed && parsed.longRunChecklist && typeof parsed.longRunChecklist === "object") ? parsed.longRunChecklist : {};
         m.gymCurrentSets = (parsed && parsed.gymCurrentSets && typeof parsed.gymCurrentSets === "object") ? parsed.gymCurrentSets : {};
+        // Migracja starego zapisu suwnicy: usuń dawny zapis sumy obciążeń z aktywnych serii.
+        // Nie zmieniamy innych ćwiczeń ani historycznych treningów.
+        if (Array.isArray(m.gymCurrentSets.a1)) {
+          const oldLegPressValues = new Set(["140+72.5", "140 + 72.5", "140+72,5", "140 + 72,5", "140+72.5 kg", "140 + 72.5 kg", "140+72,5 kg", "140 + 72,5 kg", "140 kg + 72,5 kg"]);
+          m.gymCurrentSets.a1 = m.gymCurrentSets.a1.map(set => {
+            if (!set || typeof set !== "object") return set;
+            const value = String(set.w == null ? "" : set.w).trim().replace(/\s+/g, " ");
+            return oldLegPressValues.has(value) ? Object.assign({}, set, { w: "212,5 kg" }) : set;
+          });
+        }
         m.gymExerciseLogs = (parsed && parsed.gymExerciseLogs && typeof parsed.gymExerciseLogs === "object") ? parsed.gymExerciseLogs : {};
         m.gymSessionHistory = Array.isArray(parsed && parsed.gymSessionHistory) ? parsed.gymSessionHistory : (Array.isArray(parsed && parsed.gymHistory) ? parsed.gymHistory : []);
         m.shoppingChecked = (parsed && parsed.shoppingChecked && typeof parsed.shoppingChecked === "object") ? parsed.shoppingChecked : {};
