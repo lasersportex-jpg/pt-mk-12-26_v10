@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ultra & FBW" />
-  <meta name="description" content="Ultra & FBW Plan v2.5 — 13-tygodniowy plan PT_MK_08-12-2026" />
-  <title>Ultra &amp; FBW Plan · v2.5 · PWA</title>
+  <meta name="description" content="Ultra & FBW Plan v2.6 — 13-tygodniowy plan PT_MK_08-12-2026" />
+  <title>Ultra &amp; FBW Plan · v2.6 · PWA</title>
 
   <!-- Inline SVG App Icon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1120'/%3E%3Cpath d='M16 74 L42 28 L57 54 L68 36 L85 74 Z' fill='none' stroke='%2310b981' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='74' cy='22' r='7' fill='%23f43f5e'/%3E%3C/svg%3E" />
@@ -773,7 +773,7 @@
           <div class="brand-logo" aria-hidden="true">⛰️</div>
           <div class="brand-title">
             <span>Ultra &amp; FBW</span>
-            <span class="ver-badge">v2.5 · PWA</span>
+            <span class="ver-badge">v2.6 · PWA</span>
           </div>
         </div>
         <div class="header-actions">
@@ -837,7 +837,7 @@
             "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#0b1120'/><path d='M16 74 L42 28 L57 54 L68 36 L85 74 Z' fill='none' stroke='#10b981' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/><circle cx='74' cy='22' r='7' fill='#f43f5e'/></svg>"
           );
           const manifestObj = {
-            name: "Ultra & FBW Plan v2.5",
+            name: "Ultra & FBW Plan v2.6",
             short_name: "Ultra & FBW",
             display: "standalone",
             orientation: "portrait",
@@ -857,7 +857,7 @@
          ===================================================================== */
       const STORAGE_KEY = "ultra_fbw_plan_state_v2";
       const LEGACY_KEYS = ["ultra_fbw_plan_pt_mk_v3", "ultra_fbw_plan_pt_mk_v2", "ultra_fbw_plan_state"];
-      const APP_VERSION = "v2.5 · PWA";
+      const APP_VERSION = "v2.6 · PWA";
       const PLAN_START = "2026-12-08";
       const PLAN_END = "2027-03-08";
       let memoryStore = {};
@@ -886,6 +886,64 @@
         LC: { label: "🟢 LC 50%", full: "Low Carb (50% węgli)", cls: "badge-lc", dot: "#10b981", factor: 0.84, desc: "Odejmij połowę węglowodanów, zachowaj 100% białka i warzyw." },
         OKNO: { label: "⚪ Okno", full: "Okno Świąteczno-Imprezowe", cls: "badge-okno", dot: "#e2e8f0", factor: 1.0, desc: "Kotwica białkowo-warzywna, 1:1 woda przy alkoholu, zero karnych głodówek." }
       };
+
+      /* Scheduled Holiday / Weekend Windows with normal carb fallbacks + buffer restoration */
+      const OKNO_WINDOWS = {
+        w_dec11: {
+          id: "w_dec11",
+          label: "Weekend 11–13.12",
+          subtitle: "Roztrenowanie po GUR (11–13.12 + bufor 14.12)",
+          dates: ["2026-12-11", "2026-12-12", "2026-12-13"],
+          normalCarbs: { "2026-12-11": "HC", "2026-12-12": "MC", "2026-12-13": "LC" },
+          buffers: { "2026-12-14": "HC" }
+        },
+        w_xmas: {
+          id: "w_xmas",
+          label: "Święta 24–27.12",
+          subtitle: "Boże Narodzenie (24–27.12 + bufory 23.12 i 28.12)",
+          dates: ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27"],
+          normalCarbs: { "2026-12-24": "MC", "2026-12-25": "LC", "2026-12-26": "HC", "2026-12-27": "LC" },
+          buffers: { "2026-12-23": "HC", "2026-12-28": "HC" }
+        },
+        w_ny: {
+          id: "w_ny",
+          label: "Sylwester 30.12–03.01",
+          subtitle: "Sylwester i Nowy Rok (30.12–03.01 + bufory 29.12 i 04.01)",
+          dates: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"],
+          normalCarbs: { "2026-12-30": "HC", "2026-12-31": "MC", "2027-01-01": "LC", "2027-01-02": "LC", "2027-01-03": "HC" },
+          buffers: { "2026-12-29": "MC", "2027-01-04": "HC" }
+        }
+      };
+
+      function getWindowForDate(iso) {
+        const keys = Object.keys(OKNO_WINDOWS);
+        for (let i = 0; i < keys.length; i++) {
+          const w = OKNO_WINDOWS[keys[i]];
+          if (w.dates.includes(iso)) return w;
+        }
+        return null;
+      }
+
+      function getBufferWindowForDate(iso) {
+        const keys = Object.keys(OKNO_WINDOWS);
+        for (let i = 0; i < keys.length; i++) {
+          const w = OKNO_WINDOWS[keys[i]];
+          if (w.buffers && Object.prototype.hasOwnProperty.call(w.buffers, iso)) return w;
+        }
+        return null;
+      }
+
+      function getNormalCarbForDay(dayObj) {
+        if (!dayObj) return "MC";
+        const win = getWindowForDate(dayObj.date);
+        if (win && win.normalCarbs[dayObj.date]) return win.normalCarbs[dayObj.date];
+        const bufWin = getBufferWindowForDate(dayObj.date);
+        if (bufWin && bufWin.buffers[dayObj.date]) return bufWin.buffers[dayObj.date];
+        if (dayObj.carb !== "OKNO") return dayObj.carb;
+        if (dayObj.type === "fbwA" || dayObj.type === "fbwB" || dayObj.type === "long") return "HC";
+        if (dayObj.type === "run" || dayObj.type === "bike") return "MC";
+        return "LC";
+      }
 
       const PLAN_B_OPTIONS = {
         ekspres: { key: "ekspres", label: "⚡ FBW Ekspres (30–35 min)", short: "FBW Ekspres", light: false, desc: "5 min rozgrzewki + 3 superserie po 3 serie (60–75 s przerwy, RIR 2)." },
@@ -1442,6 +1500,7 @@
         modes: { gory: false, wakacje: false, refluks: false },
         completedDays: {},
         carbOverrides: {},
+        disabledWindows: {},
         healthCheckins: {},
         planBLogs: {},
         offPlanMeals: {},
@@ -1473,6 +1532,7 @@
         if (parsed.refluxMode) m.modes.refluks = true;
         if (m.modes.gory && m.modes.wakacje) m.modes.wakacje = false;
         m.gelCalc = Object.assign({ minutes: 120, carbsPerHour: 45 }, parsed.gelCalc || {});
+        m.disabledWindows = (parsed.disabledWindows && typeof parsed.disabledWindows === "object") ? parsed.disabledWindows : {};
         m.cardioLogs = (parsed.cardioLogs && typeof parsed.cardioLogs === "object") ? parsed.cardioLogs : {};
         m.hydration = (parsed.hydration && typeof parsed.hydration === "object") ? parsed.hydration : {};
         m.longRunChecklist = (parsed.longRunChecklist && typeof parsed.longRunChecklist === "object") ? parsed.longRunChecklist : {};
@@ -1862,14 +1922,36 @@
          6. TAB 1: DZIŚ
          ===================================================================== */
       function getEffectiveCarb(dayObj) {
-        if (state.modes.gory) return { code: "HC", autoDowngraded: false, overridden: false };
-        const manual = state.carbOverrides[dayObj.date];
-        if (manual) return { code: manual, autoDowngraded: false, overridden: true };
-        const pb = state.planBLogs[dayObj.date];
-        if (dayObj.carb === "HC" && pb && PLAN_B_OPTIONS[pb.type] && PLAN_B_OPTIONS[pb.type].light) {
-          return { code: "LC", autoDowngraded: true, overridden: false };
+        if (state.modes.gory) {
+          return { code: "HC", autoDowngraded: false, overridden: false, windowDisabled: false, bufferRestored: false, windowObj: null };
         }
-        return { code: dayObj.carb, autoDowngraded: false, overridden: false };
+        const manual = state.carbOverrides[dayObj.date];
+        if (manual) {
+          return { code: manual, autoDowngraded: false, overridden: true, windowDisabled: false, bufferRestored: false, windowObj: getWindowForDate(dayObj.date) };
+        }
+
+        let baseCode = dayObj.carb;
+        let windowDisabled = false;
+        let bufferRestored = false;
+        let windowObj = getWindowForDate(dayObj.date);
+
+        if (windowObj && state.disabledWindows[windowObj.id]) {
+          baseCode = windowObj.normalCarbs[dayObj.date] || getNormalCarbForDay(dayObj);
+          windowDisabled = true;
+        } else {
+          const bufWin = getBufferWindowForDate(dayObj.date);
+          if (bufWin && state.disabledWindows[bufWin.id]) {
+            baseCode = bufWin.buffers[dayObj.date];
+            bufferRestored = true;
+            windowObj = bufWin;
+          }
+        }
+
+        const pb = state.planBLogs[dayObj.date];
+        if (baseCode === "HC" && pb && PLAN_B_OPTIONS[pb.type] && PLAN_B_OPTIONS[pb.type].light) {
+          return { code: "LC", autoDowngraded: true, overridden: false, windowDisabled, bufferRestored, windowObj };
+        }
+        return { code: baseCode, autoDowngraded: false, overridden: false, windowDisabled, bufferRestored, windowObj };
       }
 
       function getTrainingTip(dayObj) {
@@ -2168,9 +2250,40 @@
                 }).join("")}
               </div>
 
-              ${effCarb.code === "OKNO" && !state.modes.gory ? `
-                <div class="callout small stack-sm">
-                  <b>⚪ Okno Świąteczno-Imprezowe:</b> 1) Kotwica białkowo-warzywna przed ciastem. 2) Alkohol 1:1 z wodą + elektrolity. 3) Następnego dnia powrót na 🟢 LC bez głodówek.
+              ${effCarb.overridden && !state.modes.gory ? `
+                <div class="row xs muted" style="padding:0 2px;">
+                  <span>Ręcznie zmieniony poziom węglowodanów dla tego dnia.</span>
+                  <button type="button" class="btn btn-sm" style="min-height:26px;padding:2px 8px;font-size:11px;" onclick="clearDayCarbOverride('${day.date}')">↺ Domyślny</button>
+                </div>
+              ` : ""}
+
+              ${effCarb.code === "OKNO" && !state.modes.gory ? (() => {
+                const winObj = getWindowForDate(day.date);
+                const normCarb = getNormalCarbForDay(day);
+                const normMeta = CARB_INFO[normCarb] || CARB_INFO.MC;
+                return `
+                  <div class="callout small stack-sm">
+                    <b>⚪ Okno Świąteczno-Imprezowe${winObj ? ` (${esc(winObj.label)})` : ""}:</b>
+                    <div>1) Kotwica białkowo-warzywna przed ciastem. 2) Alkohol 1:1 z wodą + elektrolity. 3) Następnego dnia powrót na 🟢 LC bez głodówek.</div>
+                    <div class="row-wrap" style="padding-top:4px;">
+                      <button type="button" class="btn btn-sm btn-primary" onclick="disableOknoForDay('${day.date}')">↩️ Normalny tryb na dziś (${normMeta.label})</button>
+                      ${winObj ? `<button type="button" class="btn btn-sm btn-amber" onclick="toggleScheduledWindow('${winObj.id}')">🚫 Wyłącz całe okno (${esc(winObj.label)})</button>` : ""}
+                    </div>
+                  </div>
+                `;
+              })() : ""}
+
+              ${effCarb.windowDisabled && effCarb.windowObj && !state.modes.gory ? `
+                <div class="callout callout-emerald small row-wrap" style="justify-content:space-between;">
+                  <span>✅ Okno <b>${esc(effCarb.windowObj.label)}</b> wyłączone — działasz w normalnym trybie (<b>${carbInfo.label}</b>).</span>
+                  <button type="button" class="btn btn-sm" onclick="toggleScheduledWindow('${effCarb.windowObj.id}')">↩️ Przywróć Okno</button>
+                </div>
+              ` : ""}
+
+              ${effCarb.bufferRestored && effCarb.windowObj && !state.modes.gory ? `
+                <div class="callout callout-sky xs row-wrap" style="justify-content:space-between;">
+                  <span>ℹ️ Okno <b>${esc(effCarb.windowObj.label)}</b> jest wyłączone — ten dzień buforowy wrócił do normalnego poziomu <b>${carbInfo.label}</b>.</span>
+                  <button type="button" class="btn btn-sm" style="min-height:26px;padding:2px 8px;font-size:11px;" onclick="toggleScheduledWindow('${effCarb.windowObj.id}')">↩️ Przywróć</button>
                 </div>
               ` : ""}
 
@@ -2309,6 +2422,32 @@
           </div>
 
           ${renderWeekSummaryCard(ui.selectedDate)}
+
+          <!-- SCHEDULED OKNO WINDOWS MANAGER -->
+          <details class="box-details">
+            <summary>
+              <span>⚪ Okna świąteczne / weekendowe (${Object.keys(OKNO_WINDOWS).filter(id => !state.disabledWindows[id]).length}/3 aktywne)</span>
+              <span>▾</span>
+            </summary>
+            <div class="stack-sm">
+              <div class="xs muted">Wyłączenie okna przywraca normalny tryb <b>HC / MC / LC</b> dopasowany do treningów w tych dniach (wraz z dniami buforowymi).</div>
+              ${Object.keys(OKNO_WINDOWS).map(id => {
+                const w = OKNO_WINDOWS[id];
+                const disabled = !!state.disabledWindows[id];
+                return `
+                  <div class="card-sub row">
+                    <div style="min-width:0;">
+                      <div class="small" style="font-weight:800;">${esc(w.label)}</div>
+                      <div class="xs muted">${esc(w.subtitle)}</div>
+                    </div>
+                    <button type="button" class="btn btn-sm ${disabled ? "btn-done" : "btn-amber"}" style="flex-shrink:0;" onclick="toggleScheduledWindow('${w.id}')">
+                      ${disabled ? "✅ Normalny (Włącz Okno)" : "⚪ Okno (Wyłącz)"}
+                    </button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </details>
 
           <div class="seg-bar grid-4">
             ${MONTHS_META.map(x => `<button type="button" class="seg-btn ${ui.calendarMonth === x.key ? "active" : ""}" onclick="selectCalendarMonth('${x.key}')">${x.label}</button>`).join("")}
@@ -3103,6 +3242,47 @@
         renderAll(false);
       };
 
+      window.clearDayCarbOverride = function (iso) {
+        delete state.carbOverrides[iso];
+        saveState();
+        renderAll(false);
+        showToast("Przywrócono domyślny tryb dnia ↺");
+      };
+
+      window.disableOknoForDay = function (iso) {
+        const day = SCHEDULE_MAP[iso];
+        if (!day) return;
+        const norm = getNormalCarbForDay(day);
+        if (state.carbOverrides[iso] === "OKNO") {
+          delete state.carbOverrides[iso];
+        } else {
+          state.carbOverrides[iso] = norm;
+        }
+        saveState();
+        renderAll(false);
+        showToast(`Wyłączono Okno na ${fmtShortDate(iso)} → ${CARB_INFO[norm].label}`);
+      };
+
+      window.toggleScheduledWindow = function (winId) {
+        const win = OKNO_WINDOWS[winId];
+        if (!win) return;
+        const nextDisabled = !state.disabledWindows[winId];
+        if (nextDisabled) state.disabledWindows[winId] = true;
+        else delete state.disabledWindows[winId];
+
+        // Clear manual carb overrides inside the toggled window and its buffer days for clean switch
+        win.dates.forEach(d => { delete state.carbOverrides[d]; });
+        if (win.buffers) {
+          Object.keys(win.buffers).forEach(d => { delete state.carbOverrides[d]; });
+        }
+
+        saveState();
+        renderAll(false);
+        showToast(nextDisabled
+          ? `Wyłączono okno „${win.label}” — powrót do normalnego trybu ✅`
+          : `Przywrócono okno „${win.label}” ⚪`);
+      };
+
       window.setHealth = function (field, val) {
         const dt = ui.selectedDate;
         if (!state.healthCheckins[dt]) state.healthCheckins[dt] = { achilles: "ok", lumbar: "ok", stomach: "ok" };
@@ -3589,7 +3769,7 @@
       window.downloadServiceWorker = function () {
         const swCode = [
           "// Service Worker dla Ultra & FBW Plan PWA (100% Offline na GitHub Pages)",
-          "const CACHE_NAME = 'ultra-fbw-pwa-v2-5';",
+          "const CACHE_NAME = 'ultra-fbw-pwa-v2-6';",
           "const ASSETS = ['./', './index.html'];",
           "",
           "self.addEventListener('install', (event) => {",
@@ -3750,7 +3930,7 @@
       /* =====================================================================
          14. BOOT
          ===================================================================== */
-      document.addEventListener("DOMContentLoaded", function () {
+      function bootApp() {
         const confirmBtn = document.getElementById("modalConfirmBtn");
         if (confirmBtn) {
           confirmBtn.addEventListener("click", function () {
@@ -3767,7 +3947,13 @@
             if (el) el.innerHTML = renderMealTimerText();
           }
         }, 30000);
-      });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bootApp);
+      } else {
+        bootApp();
+      }
     })();
   </script>
 </body>
