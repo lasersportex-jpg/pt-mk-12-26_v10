@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -8,8 +9,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ultra & FBW" />
-  <meta name="description" content="Ultra & FBW Plan v2.6 — 13-tygodniowy plan PT_MK_08-12-2026" />
-  <title>Ultra &amp; FBW Plan · v2.6 · PWA</title>
+  <meta name="description" content="Ultra & FBW Plan v2.7 — 13-tygodniowy plan PT_MK_08-12-2026" />
+  <title>Ultra &amp; FBW Plan · v2.7 · PWA</title>
 
   <!-- Inline SVG App Icon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1120'/%3E%3Cpath d='M16 74 L42 28 L57 54 L68 36 L85 74 Z' fill='none' stroke='%2310b981' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='74' cy='22' r='7' fill='%23f43f5e'/%3E%3C/svg%3E" />
@@ -773,7 +774,7 @@
           <div class="brand-logo" aria-hidden="true">⛰️</div>
           <div class="brand-title">
             <span>Ultra &amp; FBW</span>
-            <span class="ver-badge">v2.6 · PWA</span>
+            <span class="ver-badge">v2.7 · PWA</span>
           </div>
         </div>
         <div class="header-actions">
@@ -857,7 +858,7 @@
          ===================================================================== */
       const STORAGE_KEY = "ultra_fbw_plan_state_v2";
       const LEGACY_KEYS = ["ultra_fbw_plan_pt_mk_v3", "ultra_fbw_plan_pt_mk_v2", "ultra_fbw_plan_state"];
-      const APP_VERSION = "v2.6 · PWA";
+      const APP_VERSION = "v2.7 · PWA";
       const PLAN_START = "2026-12-08";
       const PLAN_END = "2027-03-08";
       let memoryStore = {};
@@ -916,33 +917,76 @@
       };
 
       function getWindowForDate(iso) {
-        const keys = Object.keys(OKNO_WINDOWS);
-        for (let i = 0; i < keys.length; i++) {
-          const w = OKNO_WINDOWS[keys[i]];
-          if (w.dates.includes(iso)) return w;
+        const all = getAllOknoWindows();
+        for (let i = 0; i < all.length; i++) {
+          if (all[i].dates.includes(iso)) return all[i];
         }
         return null;
       }
 
       function getBufferWindowForDate(iso) {
-        const keys = Object.keys(OKNO_WINDOWS);
-        for (let i = 0; i < keys.length; i++) {
-          const w = OKNO_WINDOWS[keys[i]];
-          if (w.buffers && Object.prototype.hasOwnProperty.call(w.buffers, iso)) return w;
+        const all = getAllOknoWindows();
+        for (let i = 0; i < all.length; i++) {
+          if (all[i].buffers && Object.prototype.hasOwnProperty.call(all[i].buffers, iso)) return all[i];
         }
         return null;
+      }
+
+      function getAllOknoWindows() {
+        const list = Object.keys(OKNO_WINDOWS).map(k => Object.assign({ isCustom: false }, OKNO_WINDOWS[k]));
+        (state.customWindows || []).forEach(cw => {
+          const dates = [];
+          let cur = cw.startDate;
+          let guard = 0;
+          while (cur && cur <= cw.endDate && guard < 31) {
+            if (SCHEDULE_MAP[cur]) dates.push(cur);
+            const dObj = new Date(cur + "T12:00:00");
+            dObj.setDate(dObj.getDate() + 1);
+            cur = `${dObj.getFullYear()}-${String(dObj.getMonth() + 1).padStart(2, "0")}-${String(dObj.getDate()).padStart(2, "0")}`;
+            guard++;
+          }
+          const buffers = {};
+          if (cw.withBuffers && dates.length > 0) {
+            const firstDay = SCHEDULE_MAP[dates[0]];
+            const lastDay = SCHEDULE_MAP[dates[dates.length - 1]];
+            if (firstDay && firstDay.idx > 0) {
+              const prevDay = SCHEDULE[firstDay.idx - 1];
+              if (prevDay && prevDay.carb !== "OKNO") buffers[prevDay.date] = getNormalCarbForBaseDay(prevDay);
+            }
+            if (lastDay && lastDay.idx < SCHEDULE.length - 1) {
+              const nextDay = SCHEDULE[lastDay.idx + 1];
+              if (nextDay && nextDay.carb !== "OKNO") buffers[nextDay.date] = getNormalCarbForBaseDay(nextDay);
+            }
+          }
+          list.push({
+            id: cw.id,
+            label: cw.label || `${fmtShortDate(cw.startDate)}–${fmtShortDate(cw.endDate)}`,
+            subtitle: `${fmtShortDate(cw.startDate)} – ${fmtShortDate(cw.endDate)}${cw.withBuffers ? " + bufory LC" : ""}`,
+            dates,
+            normalCarbs: {},
+            buffers,
+            withBuffers: !!cw.withBuffers,
+            isCustom: true
+          });
+        });
+        return list;
+      }
+
+      function getNormalCarbForBaseDay(dayObj) {
+        if (!dayObj) return "MC";
+        if (dayObj.carb !== "OKNO") return dayObj.carb;
+        if (dayObj.type === "fbwA" || dayObj.type === "fbwB" || dayObj.type === "long") return "HC";
+        if (dayObj.type === "run" || dayObj.type === "bike") return "MC";
+        return "LC";
       }
 
       function getNormalCarbForDay(dayObj) {
         if (!dayObj) return "MC";
         const win = getWindowForDate(dayObj.date);
-        if (win && win.normalCarbs[dayObj.date]) return win.normalCarbs[dayObj.date];
+        if (win && win.normalCarbs && win.normalCarbs[dayObj.date]) return win.normalCarbs[dayObj.date];
         const bufWin = getBufferWindowForDate(dayObj.date);
-        if (bufWin && bufWin.buffers[dayObj.date]) return bufWin.buffers[dayObj.date];
-        if (dayObj.carb !== "OKNO") return dayObj.carb;
-        if (dayObj.type === "fbwA" || dayObj.type === "fbwB" || dayObj.type === "long") return "HC";
-        if (dayObj.type === "run" || dayObj.type === "bike") return "MC";
-        return "LC";
+        if (bufWin && bufWin.buffers && bufWin.buffers[dayObj.date]) return bufWin.buffers[dayObj.date];
+        return getNormalCarbForBaseDay(dayObj);
       }
 
       const PLAN_B_OPTIONS = {
@@ -1501,6 +1545,7 @@
         completedDays: {},
         carbOverrides: {},
         disabledWindows: {},
+        customWindows: [],
         healthCheckins: {},
         planBLogs: {},
         offPlanMeals: {},
@@ -1533,6 +1578,7 @@
         if (m.modes.gory && m.modes.wakacje) m.modes.wakacje = false;
         m.gelCalc = Object.assign({ minutes: 120, carbsPerHour: 45 }, parsed.gelCalc || {});
         m.disabledWindows = (parsed.disabledWindows && typeof parsed.disabledWindows === "object") ? parsed.disabledWindows : {};
+        m.customWindows = Array.isArray(parsed.customWindows) ? parsed.customWindows : [];
         m.cardioLogs = (parsed.cardioLogs && typeof parsed.cardioLogs === "object") ? parsed.cardioLogs : {};
         m.hydration = (parsed.hydration && typeof parsed.hydration === "object") ? parsed.hydration : {};
         m.longRunChecklist = (parsed.longRunChecklist && typeof parsed.longRunChecklist === "object") ? parsed.longRunChecklist : {};
@@ -1575,6 +1621,7 @@
         shopSecondVar: 2,
         swStatus: "checking",
         openPlanBForm: false,
+        openNewWindowForm: false,
         openOffPlanMeal: null,
         warmupOpen: false,
         gymHistoryOpen: false,
@@ -1923,35 +1970,45 @@
          ===================================================================== */
       function getEffectiveCarb(dayObj) {
         if (state.modes.gory) {
-          return { code: "HC", autoDowngraded: false, overridden: false, windowDisabled: false, bufferRestored: false, windowObj: null };
+          return { code: "HC", autoDowngraded: false, overridden: false, windowDisabled: false, bufferRestored: false, isCustomBuffer: false, windowObj: null };
         }
         const manual = state.carbOverrides[dayObj.date];
         if (manual) {
-          return { code: manual, autoDowngraded: false, overridden: true, windowDisabled: false, bufferRestored: false, windowObj: getWindowForDate(dayObj.date) };
+          return { code: manual, autoDowngraded: false, overridden: true, windowDisabled: false, bufferRestored: false, isCustomBuffer: false, windowObj: getWindowForDate(dayObj.date) };
         }
 
         let baseCode = dayObj.carb;
         let windowDisabled = false;
         let bufferRestored = false;
+        let isCustomBuffer = false;
         let windowObj = getWindowForDate(dayObj.date);
 
-        if (windowObj && state.disabledWindows[windowObj.id]) {
-          baseCode = windowObj.normalCarbs[dayObj.date] || getNormalCarbForDay(dayObj);
-          windowDisabled = true;
+        if (windowObj) {
+          if (state.disabledWindows[windowObj.id]) {
+            baseCode = (windowObj.normalCarbs && windowObj.normalCarbs[dayObj.date]) || getNormalCarbForBaseDay(dayObj);
+            windowDisabled = true;
+          } else if (windowObj.isCustom) {
+            baseCode = "OKNO";
+          }
         } else {
           const bufWin = getBufferWindowForDate(dayObj.date);
-          if (bufWin && state.disabledWindows[bufWin.id]) {
-            baseCode = bufWin.buffers[dayObj.date];
-            bufferRestored = true;
+          if (bufWin) {
             windowObj = bufWin;
+            if (state.disabledWindows[bufWin.id]) {
+              baseCode = bufWin.buffers[dayObj.date];
+              bufferRestored = true;
+            } else if (bufWin.isCustom) {
+              baseCode = "LC";
+              isCustomBuffer = true;
+            }
           }
         }
 
         const pb = state.planBLogs[dayObj.date];
         if (baseCode === "HC" && pb && PLAN_B_OPTIONS[pb.type] && PLAN_B_OPTIONS[pb.type].light) {
-          return { code: "LC", autoDowngraded: true, overridden: false, windowDisabled, bufferRestored, windowObj };
+          return { code: "LC", autoDowngraded: true, overridden: false, windowDisabled, bufferRestored, isCustomBuffer, windowObj };
         }
-        return { code: baseCode, autoDowngraded: false, overridden: false, windowDisabled, bufferRestored, windowObj };
+        return { code: baseCode, autoDowngraded: false, overridden: false, windowDisabled, bufferRestored, isCustomBuffer, windowObj };
       }
 
       function getTrainingTip(dayObj) {
@@ -2271,7 +2328,18 @@
                     </div>
                   </div>
                 `;
-              })() : ""}
+              })() : `
+                <div class="row xs muted" style="padding:0 2px;">
+                  <span>Planujesz wyjazd, urodziny lub święto w tym terminie?</span>
+                  <button type="button" class="btn btn-sm" style="min-height:28px;padding:2px 9px;font-size:11px;" onclick="jumpToAddWindow('${day.date}')">➕ Dodaj nowe okno</button>
+                </div>
+              `}
+
+              ${effCarb.isCustomBuffer && effCarb.windowObj && !state.modes.gory ? `
+                <div class="callout callout-emerald xs">
+                  🟢 <b>Automatyczny bufor przed/po oknie „${esc(effCarb.windowObj.label)}”:</b> obniżono węglowodany do <b>LC 50%</b> dla lepszego bilansu.
+                </div>
+              ` : ""}
 
               ${effCarb.windowDisabled && effCarb.windowObj && !state.modes.gory ? `
                 <div class="callout callout-emerald small row-wrap" style="justify-content:space-between;">
@@ -2404,45 +2472,73 @@
                 <div class="cal-short">${esc(item.short)}</div>
                 <div class="cal-var">W${item.variant} (${item.cycleDay}/3)</div>
               </div>
-              <button type="button" class="cal-chk ${isDone ? "checked" : ""}" onclick="toggleDayDone('${iso}', event)" aria-label="Oznacz wykonanie ${iso}">
-                <span>${isDone ? "✓" : "☐"}</span>${hasPB ? "🔄" : ""}${hasOff ? "🍽️" : ""}${hasCardio ? "👟" : ""}${hasWarn ? "⚠️" : ""}
+              <button type="button" class="cal-chk ${isDone ? "checked" : ""}" onclick="toggleDayDone('${iso}', event)" aria-label="Wykonano ${iso}">
+                <span>${isDone ? "✓" : "☐"}</span>${hasPB ? `<span title="Plan B">🔄</span>` : ""}${hasOff ? `<span title="Poza planem">🍽️</span>` : ""}${hasCardio ? `<span title="Log biegu">👟</span>` : ""}${hasWarn ? `<span title="Alert zdrowia">⚠️</span>` : ""}
               </button>
             </div>
           `;
         }
 
         return `
+          ${renderWeekSummaryCard(ui.selectedDate)}
+
           <div class="card stack-sm">
             <div class="row">
-              <div class="h3">Postęp bloku (08.12.2026 – 08.03.2027)</div>
+              <div class="h3">Postęp planu (08.12.2026 – 08.03.2027)</div>
               <b style="color:var(--emerald);">${totalDone} / 91 dni (${totalPct}%)</b>
             </div>
             <div class="progress-track"><div class="progress-fill" style="width:${totalPct}%"></div></div>
-            <div class="xs muted">Kliknij dzień, aby go otworzyć w <b>Dziś</b>, lub kliknij <b>☐ / ✓</b> u dołu kafelka, aby od razu odhaczyć wykonanie.</div>
+            <div class="xs muted">Dotknij dzień, aby otworzyć go w <b>Dziś</b>, lub odhacz ✓ bezpośrednio w kafelku.</div>
           </div>
 
-          ${renderWeekSummaryCard(ui.selectedDate)}
-
-          <!-- SCHEDULED OKNO WINDOWS MANAGER -->
-          <details class="box-details">
+          <!-- SCHEDULED & CUSTOM OKNO WINDOWS MANAGER -->
+          <details class="box-details" ${ui.openNewWindowForm ? "open" : ""}>
             <summary>
-              <span>⚪ Okna świąteczne / weekendowe (${Object.keys(OKNO_WINDOWS).filter(id => !state.disabledWindows[id]).length}/3 aktywne)</span>
+              <span>⚪ Okna świąteczne i własne (${getAllOknoWindows().filter(w => !state.disabledWindows[w.id]).length}/${getAllOknoWindows().length} aktywne)</span>
               <span>▾</span>
             </summary>
             <div class="stack-sm">
-              <div class="xs muted">Wyłączenie okna przywraca normalny tryb <b>HC / MC / LC</b> dopasowany do treningów w tych dniach (wraz z dniami buforowymi).</div>
-              ${Object.keys(OKNO_WINDOWS).map(id => {
-                const w = OKNO_WINDOWS[id];
-                const disabled = !!state.disabledWindows[id];
+              <div class="row-wrap" style="justify-content:space-between;">
+                <span class="xs muted" style="flex:1;">Dodaj własne okno (wyjazd, urodziny, impreza) lub wyłącz zaplanowane.</span>
+                <button type="button" class="btn btn-sm btn-primary" onclick="toggleNewWindowForm()">${ui.openNewWindowForm ? "✕ Zamknij" : "➕ Dodaj nowe okno"}</button>
+              </div>
+
+              ${ui.openNewWindowForm ? `
+                <div class="card-sub stack-sm" style="border-color:var(--sky-bd);">
+                  <div class="label-xs" style="color:var(--sky);">Nowe okno elastyczne (⚪ Okno)</div>
+                  <input type="text" id="nw_label" placeholder="Nazwa okna (np. Urodziny, Wyjazd weekendowy, Wesele)" />
+                  <div class="grid-2">
+                    <div>
+                      <div class="label-xs">Od dnia</div>
+                      <input type="date" id="nw_start" value="${ui.selectedDate}" min="${PLAN_START}" max="${PLAN_END}" />
+                    </div>
+                    <div>
+                      <div class="label-xs">Do dnia</div>
+                      <input type="date" id="nw_end" value="${ui.selectedDate}" min="${PLAN_START}" max="${PLAN_END}" />
+                    </div>
+                  </div>
+                  <label class="row xs" style="cursor:pointer;padding:4px 2px;">
+                    <span>🟢 Dodaj automatyczne bufory <b>Low Carb (50%)</b> 1 dzień przed i 1 dzień po oknie</span>
+                    <input type="checkbox" id="nw_buffers" checked style="width:20px;height:20px;min-height:20px;flex-shrink:0;" />
+                  </label>
+                  <button type="button" class="btn btn-sm btn-primary" onclick="saveCustomWindow()">💾 Zapisz nowe okno</button>
+                </div>
+              ` : ""}
+
+              ${getAllOknoWindows().map(w => {
+                const disabled = !!state.disabledWindows[w.id];
                 return `
                   <div class="card-sub row">
                     <div style="min-width:0;">
-                      <div class="small" style="font-weight:800;">${esc(w.label)}</div>
+                      <div class="small" style="font-weight:800;">${esc(w.label)} ${w.isCustom ? `<span class="badge badge-sky" style="font-size:9.5px;padding:1px 6px;">Własne</span>` : ""}</div>
                       <div class="xs muted">${esc(w.subtitle)}</div>
                     </div>
-                    <button type="button" class="btn btn-sm ${disabled ? "btn-done" : "btn-amber"}" style="flex-shrink:0;" onclick="toggleScheduledWindow('${w.id}')">
-                      ${disabled ? "✅ Normalny (Włącz Okno)" : "⚪ Okno (Wyłącz)"}
-                    </button>
+                    <div class="row-wrap" style="flex-shrink:0;">
+                      <button type="button" class="btn btn-sm ${disabled ? "btn-done" : "btn-amber"}" onclick="toggleScheduledWindow('${w.id}')">
+                        ${disabled ? "✅ Normalny" : "⚪ Aktywne"}
+                      </button>
+                      ${w.isCustom ? `<button type="button" class="btn btn-sm btn-danger" style="padding:0 8px;" onclick="deleteCustomWindow('${w.id}')" aria-label="Usuń okno">✕</button>` : ""}
+                    </div>
                   </div>
                 `;
               }).join("")}
@@ -3264,7 +3360,8 @@
       };
 
       window.toggleScheduledWindow = function (winId) {
-        const win = OKNO_WINDOWS[winId];
+        const all = getAllOknoWindows();
+        const win = all.find(w => w.id === winId);
         if (!win) return;
         const nextDisabled = !state.disabledWindows[winId];
         if (nextDisabled) state.disabledWindows[winId] = true;
@@ -3281,6 +3378,60 @@
         showToast(nextDisabled
           ? `Wyłączono okno „${win.label}” — powrót do normalnego trybu ✅`
           : `Przywrócono okno „${win.label}” ⚪`);
+      };
+
+      window.toggleNewWindowForm = function () {
+        ui.openNewWindowForm = !ui.openNewWindowForm;
+        renderAll(false);
+      };
+
+      window.jumpToAddWindow = function (iso) {
+        ui.selectedDate = iso;
+        ui.calendarMonth = iso.slice(0, 7);
+        ui.openNewWindowForm = true;
+        ui.activeTab = "calendar";
+        renderAll(true);
+      };
+
+      window.saveCustomWindow = function () {
+        const labelInp = document.getElementById("nw_label");
+        const startInp = document.getElementById("nw_start");
+        const endInp = document.getElementById("nw_end");
+        const bufInp = document.getElementById("nw_buffers");
+        const startDate = startInp ? startInp.value : "";
+        let endDate = endInp ? endInp.value : "";
+        if (!startDate || !SCHEDULE_MAP[startDate]) { showToast("Wybierz poprawną datę rozpoczęcia w zakresie planu"); return; }
+        if (!endDate || endDate < startDate) endDate = startDate;
+        if (!SCHEDULE_MAP[endDate]) endDate = PLAN_END;
+
+        const label = (labelInp && labelInp.value.trim()) ? labelInp.value.trim() : `Okno ${fmtShortDate(startDate)}–${fmtShortDate(endDate)}`;
+        const withBuffers = !!(bufInp && bufInp.checked);
+        const id = "cw_" + Date.now();
+
+        state.customWindows.push({ id, label, startDate, endDate, withBuffers });
+        // Clear any manual overrides on those dates so the new window takes effect immediately
+        const created = getAllOknoWindows().find(w => w.id === id);
+        if (created) {
+          created.dates.forEach(d => { delete state.carbOverrides[d]; });
+          if (created.buffers) Object.keys(created.buffers).forEach(d => { delete state.carbOverrides[d]; });
+        }
+
+        ui.openNewWindowForm = false;
+        ui.selectedDate = startDate;
+        ui.calendarMonth = startDate.slice(0, 7);
+        saveState();
+        renderAll(false);
+        showToast(`Dodano okno „${label}” ⚪`);
+      };
+
+      window.deleteCustomWindow = function (winId) {
+        openConfirmModal("Usuń własne okno", "Czy na pewno chcesz usunąć to okno i przywrócić standardowe dni planu?", () => {
+          state.customWindows = (state.customWindows || []).filter(w => w.id !== winId);
+          delete state.disabledWindows[winId];
+          saveState();
+          renderAll(false);
+          showToast("Usunięto własne okno");
+        });
       };
 
       window.setHealth = function (field, val) {
@@ -3958,3 +4109,4 @@
   </script>
 </body>
 </html>
+```
