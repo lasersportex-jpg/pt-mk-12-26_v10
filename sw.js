@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ultra-fbw-v29';
+const CACHE_NAME = 'ultra-fbw-v30';
 const ASSETS = ['./', './index.html'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));

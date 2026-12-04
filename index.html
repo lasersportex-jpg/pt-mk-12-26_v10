@@ -8,12 +8,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ultra & FBW" />
-  <meta name="description" content="Ultra & FBW Plan v2.9 — 13-tygodniowy plan PT_MK_08-12-2026" />
-  <title>Ultra &amp; FBW Plan · v2.9 · PWA</title>
+  <meta name="description" content="Ultra & FBW Plan v3.0 — 13-tygodniowy plan PT_MK_08-12-2026" />
+  <title>Ultra &amp; FBW Plan · v3.0 · PWA</title>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Cpath d='M16 74 L42 28 L57 54 L68 36 L85 74 Z' fill='none' stroke='%2310b981' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='74' cy='22' r='7' fill='%23f43f5e'/%3E%3C/svg%3E" />
 
-  <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Ultra%20%26%20FBW%20Plan%20PWA%20v2.9%22%2C%22short_name%22%3A%22Ultra%20%26%20FBW%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%25230f172a%27%2F%253E%253Cpath%20d%3D%27M16%2074%20L42%2028%20L57%2054%20L68%2036%20L85%2074%20Z%27%20fill%3D%27none%27%20stroke%3D%27%252310b981%27%20stroke-width%3D%277%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%253E%253Ccircle%20cx%3D%2774%27%20cy%3D%2722%27%20r%3D%277%27%20fill%3D%27%2523f43f5e%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Ultra%20%26%20FBW%20Plan%20PWA%20v3.0%22%2C%22short_name%22%3A%22Ultra%20%26%20FBW%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%25230f172a%27%2F%253E%253Cpath%20d%3D%27M16%2074%20L42%2028%20L57%2054%20L68%2036%20L85%2074%20Z%27%20fill%3D%27none%27%20stroke%3D%27%252310b981%27%20stroke-width%3D%277%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%253E%253Ccircle%20cx%3D%2774%27%20cy%3D%2722%27%20r%3D%277%27%20fill%3D%27%2523f43f5e%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
 
   <style>
     :root {
@@ -388,7 +388,7 @@
           <div class="brand-logo" aria-hidden="true">⛰️</div>
           <div class="brand-title">
             <span>Ultra &amp; FBW</span>
-            <span class="ver-badge">v2.9 · PWA</span>
+            <span class="ver-badge">v3.0 · PWA</span>
           </div>
         </div>
         <div class="header-actions">
@@ -479,7 +479,7 @@
 
       const STORAGE_KEY = "ultra_fbw_plan_state_v2";
       const LEGACY_KEYS = ["ultra_fbw_plan_pt_mk_v3", "ultra_fbw_plan_pt_mk_v2", "ultra_fbw_plan_state"];
-      const APP_VERSION = "v2.9 · PWA";
+      const APP_VERSION = "v3.0 · PWA";
       const PLAN_START = "2026-12-08";
       const PLAN_END = "2027-03-08";
       const TABS = ["today", "calendar", "gym", "diet", "metrics"];
@@ -1279,7 +1279,7 @@
           subtitle: "Baza siłowa bez kompresji kręgosłupa + tył uda + core",
           baseDate: "02.12",
           exercises: [
-            { id: "a1", name: "1. Wyciskanie nóg na suwnicy siedząc", reps: "3x10–12", base: "140+72,5 kg", defaultSets: [{ w: "140+72,5 kg", r: "12" }, { w: "140+72,5 kg", r: "12" }, { w: "140+72,5 kg", r: "10" }] },
+            { id: "a1", name: "1. Wyciskanie nóg na suwnicy siedząc", reps: "3x10–12", base: "212,5 kg", defaultSets: [{ w: "212,5 kg", r: "12" }, { w: "212,5 kg", r: "12" }, { w: "212,5 kg", r: "10" }] },
             { id: "a2", name: "2. Uginanie nóg na maszynie (tył uda)", reps: "3x10–12", base: "43 kg", defaultSets: [{ w: "43 kg", r: "12" }, { w: "43 kg", r: "12" }, { w: "43 kg", r: "10" }] },
             { id: "a3", name: "3. Wyciskanie hantli leżąc płasko", reps: "3x10–12", base: "22,5 kg x2", defaultSets: [{ w: "22,5 kg x2", r: "12" }, { w: "22,5 kg x2", r: "11" }, { w: "22,5 kg x2", r: "10" }] },
             { id: "a4", name: "4. Ściąganie drążka wyciągu górnego do klatki", reps: "3x10–12", base: "52 kg", defaultSets: [{ w: "52 kg", r: "12" }, { w: "52 kg", r: "12" }, { w: "52 kg", r: "10" }] },
@@ -1386,7 +1386,7 @@
       }
 
       function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { console.error("Nie udało się zapisać danych lokalnie:", e); if (typeof showToast === "function") showToast("Uwaga: przeglądarka nie zapisała zmian. Sprawdź pamięć urządzenia."); }
       }
 
       let state = loadState();
@@ -3368,7 +3368,7 @@
       });
 
       window.downloadServiceWorker = function () {
-        const swCode = `const CACHE_NAME = 'ultra-fbw-v29';
+        const swCode = `const CACHE_NAME = 'ultra-fbw-v30';
 const ASSETS = ['./', './index.html'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -3424,11 +3424,18 @@ self.addEventListener('fetch', event => {
 
       if ("serviceWorker" in navigator) {
         try {
-          navigator.serviceWorker.register("./sw.js?v=2.9", { updateViaCache: "none" })
+          navigator.serviceWorker.register("./sw.js?v=3.0", { updateViaCache: "none" })
             .then(function (registration) { return registration.update().catch(function () {}); })
             .catch(function (error) { console.warn("Nie udało się zaktualizować Service Workera:", error); });
         } catch (error) { console.warn("Service Worker niedostępny:", error); }
       }
+
+      window.addEventListener("error", function (event) {
+        console.error("Błąd JavaScript:", event.error || event.message);
+      });
+      window.addEventListener("unhandledrejection", function (event) {
+        console.error("Nieobsłużony błąd Promise:", event.reason);
+      });
 
       function bootApp() {
         try {
