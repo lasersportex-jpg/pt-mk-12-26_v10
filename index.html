@@ -8,12 +8,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ultra & FBW" />
-  <meta name="description" content="Ultra & FBW Plan v4.0 — 13-tygodniowy plan PT_MK_08-12-2026" />
-  <title>Ultra &amp; FBW Plan · v4.0 · PWA</title>
+  <meta name="description" content="Ultra & FBW Plan v4.1 — 13-tygodniowy plan PT_MK_08-12-2026" />
+  <title>Ultra &amp; FBW Plan · v4.1 · PWA</title>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Cpath d='M16 74 L42 28 L57 54 L68 36 L85 74 Z' fill='none' stroke='%2310b981' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='74' cy='22' r='7' fill='%23f43f5e'/%3E%3C/svg%3E" />
 
-  <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Ultra%20%26%20FBW%20Plan%20PWA%20v4.0%22%2C%22short_name%22%3A%22Ultra%20%26%20FBW%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%25230f172a%27%2F%253E%253Cpath%20d%3D%27M16%2074%20L42%2028%20L57%2054%20L68%2036%20L85%2074%20Z%27%20fill%3D%27none%27%20stroke%3D%27%252310b981%27%20stroke-width%3D%277%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%253E%253Ccircle%20cx%3D%2774%27%20cy%3D%2722%27%20r%3D%277%27%20fill%3D%27%2523f43f5e%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Ultra%20%26%20FBW%20Plan%20PWA%20v4.1%22%2C%22short_name%22%3A%22Ultra%20%26%20FBW%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%25230f172a%27%2F%253E%253Cpath%20d%3D%27M16%2074%20L42%2028%20L57%2054%20L68%2036%20L85%2074%20Z%27%20fill%3D%27none%27%20stroke%3D%27%252310b981%27%20stroke-width%3D%277%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%253E%253Ccircle%20cx%3D%2774%27%20cy%3D%2722%27%20r%3D%277%27%20fill%3D%27%2523f43f5e%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
 
   <style>
     :root {
@@ -22,6 +22,7 @@
       --bg-input: #0b1220;
       --card: #1e293b;
       --card-2: #243247;
+      --surface-2: #243247;
       --border: #334155;
       --text: #f8fafc;
       --text-muted: #94a3b8;
@@ -66,6 +67,7 @@
       --bg-input: #f8fafc;
       --card: #ffffff;
       --card-2: #f8fafc;
+      --surface-2: #f8fafc;
       --border: #cbd5e1;
       --text: #0f172a;
       --text-muted: #475569;
@@ -353,7 +355,6 @@
     .toast.show { display: block; }
   </style>
   <script>
-    // Awaryjna diagnostyka działa również wtedy, gdy główny skrypt ma błąd składni.
     (function () {
       function showStartupError(title, detail) {
         var paint = function () {
@@ -363,7 +364,7 @@
             '<h2 style="margin-bottom:8px;">' + title + '</h2>' +
             '<p style="margin-bottom:8px;">Aplikacja nie uruchomiła się poprawnie. Twoje zapisane dane nie zostały celowo usunięte.</p>' +
             '<pre style="white-space:pre-wrap;font-size:12px;">' + String(detail || "Brak szczegółów").replace(/[&<>]/g, function (c) { return ({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]; }) + '</pre>' +
-            '<button type="button" class="btn" onclick="location.reload()">Odśwież aplikację</button>' +
+            '<button type="button" class="btn" style="margin-bottom:8px;" onclick="location.reload()">Odśwież aplikację</button>' +
             '<button type="button" class="btn" onclick="if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}).then(function(){location.reload();})">Wyczyść starą wersję offline i odśwież</button>' +
           '</section>';
         };
@@ -388,7 +389,7 @@
           <div class="brand-logo" aria-hidden="true">⛰️</div>
           <div class="brand-title">
             <span>Ultra &amp; FBW</span>
-            <span class="ver-badge">v4.0 · PWA</span>
+            <span class="ver-badge">v4.1 · PWA</span>
           </div>
         </div>
         <div class="header-actions">
@@ -440,29 +441,13 @@
     (function () {
       "use strict";
 
-      window.addEventListener("error", function (ev) {
-        var el = document.getElementById("appMain");
-        if (el) {
-          var detail = String(ev.message || "Nieznany błąd") + (ev.filename ? "\n" + ev.filename + ":" + ev.lineno + ":" + ev.colno : "");
-          el.innerHTML = '<div class="card callout-rose" role="alert" style="padding:16px;overflow-wrap:anywhere;"><b>Błąd uruchamiania:</b><pre style="white-space:pre-wrap;">' + detail.replace(/[&<>]/g, function (c) { return ({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]; }) + '</pre></div>';
-        }
-      });
-      window.addEventListener("unhandledrejection", function (ev) {
-        var el = document.getElementById("appMain");
-        if (el) {
-          var reason = ev.reason;
-          var detail = reason && (reason.stack || reason.message) || String(reason || "Nieznany błąd");
-          el.innerHTML = '<div class="card callout-rose" role="alert"><b>Błąd asynchroniczny:</b><pre style="white-space:pre-wrap;overflow-wrap:anywhere;">' + String(detail).replace(/[&<>]/g, function (c) { return ({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]; }) + '</pre></div>';
-        }
-      });
-
       (function attachBlobManifest() {
         try {
           const svgIcon = "data:image/svg+xml," + encodeURIComponent(
             "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#0f172a'/><path d='M16 74 L42 28 L57 54 L68 36 L85 74 Z' fill='none' stroke='#10b981' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/><circle cx='74' cy='22' r='7' fill='#f43f5e'/></svg>"
           );
           const manifestObj = {
-            name: "Ultra & FBW Plan PWA v2.8",
+            name: "Ultra & FBW Plan PWA v4.1",
             short_name: "Ultra & FBW",
             display: "standalone",
             orientation: "portrait",
@@ -479,7 +464,7 @@
 
       const STORAGE_KEY = "ultra_fbw_plan_state_v2";
       const LEGACY_KEYS = ["ultra_fbw_plan_pt_mk_v3", "ultra_fbw_plan_pt_mk_v2", "ultra_fbw_plan_state"];
-      const APP_VERSION = "v4.0 · PWA";
+      const APP_VERSION = "v4.1 · PWA";
       const PLAN_START = "2026-12-08";
       const PLAN_END = "2027-03-08";
       const TABS = ["today", "calendar", "gym", "diet", "metrics"];
@@ -1364,8 +1349,7 @@
         m.hydration = (parsed && parsed.hydration && typeof parsed.hydration === "object") ? parsed.hydration : {};
         m.longRunChecklist = (parsed && parsed.longRunChecklist && typeof parsed.longRunChecklist === "object") ? parsed.longRunChecklist : {};
         m.gymCurrentSets = (parsed && parsed.gymCurrentSets && typeof parsed.gymCurrentSets === "object") ? parsed.gymCurrentSets : {};
-        // Migracja starego zapisu suwnicy: usuń dawny zapis sumy obciążeń z aktywnych serii.
-        // Nie zmieniamy innych ćwiczeń ani historycznych treningów.
+
         if (Array.isArray(m.gymCurrentSets.a1)) {
           const oldLegPressValues = new Set(["140+72.5", "140 + 72.5", "140+72,5", "140 + 72,5", "140+72.5 kg", "140 + 72.5 kg", "140+72,5 kg", "140 + 72,5 kg", "140 kg + 72,5 kg"]);
           m.gymCurrentSets.a1 = m.gymCurrentSets.a1.map(set => {
@@ -1375,6 +1359,7 @@
             return isOld ? Object.assign({}, set, { w: "212,5 kg" }) : set;
           });
         }
+
         m.gymExerciseLogs = (parsed && parsed.gymExerciseLogs && typeof parsed.gymExerciseLogs === "object") ? parsed.gymExerciseLogs : {};
         m.gymSessionHistory = Array.isArray(parsed && parsed.gymSessionHistory) ? parsed.gymSessionHistory : (Array.isArray(parsed && parsed.gymHistory) ? parsed.gymHistory : []);
         m.lastGymSummary = parsed && parsed.lastGymSummary && typeof parsed.lastGymSummary === "object" ? parsed.lastGymSummary : null;
@@ -1404,7 +1389,12 @@
       }
 
       function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { console.error("Nie udało się zapisać danych lokalnie:", e); if (typeof showToast === "function") showToast("Uwaga: przeglądarka nie zapisała zmian. Sprawdź pamięć urządzenia."); }
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          console.error("Nie udało się zapisać danych lokalnie:", e);
+          if (typeof showToast === "function") showToast("Uwaga: przeglądarka nie zapisała zmian. Sprawdź pamięć urządzenia.");
+        }
       }
 
       let state = loadState();
@@ -1640,27 +1630,40 @@
       }
 
       function numericLoad(value) {
-        const m = String(value == null ? "" : value).replace(/,/g, ".").match(/(\d+(?:\.\d+)?)/);
-        return m ? Number(m[1]) : null;
+        const str = String(value == null ? "" : value).replace(/,/g, ".");
+        const kgMatch = str.match(/(\d+(?:\.\d+)?)\s*kg/i);
+        if (kgMatch) return Number(kgMatch[1]);
+        const nums = str.match(/(\d+(?:\.\d+)?)/g);
+        if (!nums) return null;
+        return Math.max(...nums.map(Number));
       }
+
       function getExercisePR(exId) {
         const logs = state.gymExerciseLogs[exId] || [];
         let best = null;
         logs.forEach(log => (log.sets || []).forEach(set => {
           const load = numericLoad(set.w), reps = parseInt(set.r, 10) || 0;
           if (load == null) return;
-          if (!best || load > best.load || (load === best.load && reps > best.reps)) best = { load, reps, weight: set.w, date: log.date };
+          if (!best || load > best.load || (load === best.load && reps > best.reps)) {
+            best = { load, reps, weight: set.w, date: log.date };
+          }
         }));
         return best;
       }
+
       function getProgressionHint(exId) {
         const logs = state.gymExerciseLogs[exId] || [];
         if (logs.length === 0) return "Brak wcześniejszego zapisu — wykonaj serię kontrolną i zapisz trening.";
         const last = logs[0];
         const reps = (last.sets || []).map(s => parseInt(s.r, 10) || 0);
         const exDef = findExObj(exId);
-        const targetMatch = exDef && String(exDef.reps).match(/3x(\d+)/i);
-        const targetReps = targetMatch ? Number(targetMatch[1]) : 12;
+        let targetReps = 12;
+        if (exDef && exDef.reps) {
+          const rangeMatch = String(exDef.reps).match(/3x\d+[–-](\d+)/i);
+          const singleMatch = String(exDef.reps).match(/3x(\d+)/i);
+          if (rangeMatch) targetReps = Number(rangeMatch[1]);
+          else if (singleMatch) targetReps = Number(singleMatch[1]);
+        }
         const allAtTop = reps.length > 0 && reps.every(r => r >= targetReps);
         let advice = "utrzymaj ciężar i spróbuj dodać 1 powtórzenie w jednej z serii";
         if (last.feeling === "easy" && allAtTop) advice = "wszystkie serie osiągnęły górny zakres i były łatwe — rozważ najmniejszy dostępny skok ciężaru";
@@ -1672,30 +1675,66 @@
         else if (last.feeling === "pain") advice = "zgłoszono ból — nie zwiększaj obciążenia; przerwij ruch wywołujący ból i oceń sytuację";
         return `Ostatnio (${fmtShortDate(last.date)}): ${(last.sets || []).map(s => `${s.w}×${s.r}`).join(" / ")} · ${advice}.`;
       }
+
       function getGymInsights() {
         const sessions = state.gymSessionHistory.slice();
         const now = new Date();
-        const monday = new Date(now); monday.setHours(0,0,0,0); monday.setDate(monday.getDate() - ((monday.getDay()+6)%7));
-        const weekKey = monday.toISOString().slice(0,10);
+        const monday = new Date(now);
+        monday.setHours(0, 0, 0, 0);
+        monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+        const weekKey = `${monday.getFullYear()}-${String(monday.getMonth() + 1).padStart(2, "0")}-${String(monday.getDate()).padStart(2, "0")}`;
         const thisWeek = sessions.filter(h => h.date >= weekKey);
         const recent = sessions.slice(0, 6);
-        const exerciseCount = Object.keys(FBW_SETS).reduce((n,k) => n + FBW_SETS[k].exercises.length, 0);
+        const exerciseCount = Object.keys(FBW_SETS).reduce((n, k) => n + FBW_SETS[k].exercises.length, 0);
         return { total: sessions.length, thisWeek: thisWeek.length, recent, exerciseCount };
       }
+
       function renderGymInsights() {
         const g = getGymInsights();
         const days = {};
         state.gymSessionHistory.forEach(h => { (days[h.date] ||= []).push(h.set); });
         const today = new Date();
-        const month = today.toISOString().slice(0,7);
+        const month = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}`;
         const first = new Date(today.getFullYear(), today.getMonth(), 1);
-        const offset = (first.getDay()+6)%7;
-        const count = new Date(today.getFullYear(), today.getMonth()+1, 0).getDate();
-        const cells = Array.from({length:offset},()=>'<span></span>').concat(Array.from({length:count},(_,i)=>{
-          const d = `${month}-${String(i+1).padStart(2,'0')}`; const sets = days[d] || [];
-          return `<span title="${d}: ${sets.join(', ')}" style="display:grid;place-items:center;min-height:31px;border-radius:8px;background:${sets.length?'rgba(16,185,129,.22)':'var(--surface-2)'};border:1px solid ${sets.length?'var(--emerald)':'var(--border)'};font-size:11px;">${i+1}${sets.length?'<small style="color:var(--emerald);font-weight:800;">•</small>':''}</span>`;
-        })).join('');
-        return `<div class="card stack-sm"><div class="h2">📊 Statystyki i kalendarz FBW</div><div class="grid-3"><div class="kpi-box"><div class="kpi-val" style="color:var(--emerald);">${g.thisWeek}</div><div class="kpi-lbl">Treningi w tym tygodniu</div></div><div class="kpi-box"><div class="kpi-val">${g.total}</div><div class="kpi-lbl">Zapisane sesje</div></div><div class="kpi-box"><div class="kpi-val">${g.exerciseCount}</div><div class="kpi-lbl">Ćwiczenia w planie</div></div></div><div class="xs muted">${MONTHS_PL[today.getMonth()]} ${today.getFullYear()} · zielone dni oznaczają zapisany trening</div><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;"><span class="xs muted">Pn</span><span class="xs muted">Wt</span><span class="xs muted">Śr</span><span class="xs muted">Cz</span><span class="xs muted">Pt</span><span class="xs muted">Sb</span><span class="xs muted">Nd</span>${cells}</div></div>`;
+        const offset = (first.getDay() + 6) % 7;
+        const count = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+        const cells = Array.from({ length: offset }, () => "<span></span>").concat(Array.from({ length: count }, (_, i) => {
+          const d = `${month}-${String(i + 1).padStart(2, "0")}`;
+          const sets = days[d] || [];
+          return `<span title="${d}: ${sets.join(", ")}" style="display:grid;place-items:center;min-height:31px;border-radius:8px;background:${sets.length ? "rgba(16,185,129,.22)" : "var(--card-2)"};border:1px solid ${sets.length ? "var(--emerald)" : "var(--border)"};font-size:11px;">${i + 1}${sets.length ? '<small style="color:var(--emerald);font-weight:800;">•</small>' : ""}</span>`;
+        })).join("");
+
+        return `
+          <details class="box-details">
+            <summary><span>📊 Statystyki i kalendarz FBW (${g.thisWeek} w tym tyg. · ${g.total} łącznie)</span><span>▾</span></summary>
+            <div class="stack-sm" style="padding-top:4px;">
+              <div class="grid-3">
+                <div class="kpi-box"><div class="kpi-val" style="color:var(--emerald);">${g.thisWeek}</div><div class="kpi-lbl">Treningi w tym tygodniu</div></div>
+                <div class="kpi-box"><div class="kpi-val">${g.total}</div><div class="kpi-lbl">Zapisane sesje</div></div>
+                <div class="kpi-box"><div class="kpi-val">${g.exerciseCount}</div><div class="kpi-lbl">Ćwiczenia w planie</div></div>
+              </div>
+              <div class="xs muted">${MONTHS_PL[today.getMonth()]} ${today.getFullYear()} · zielone dni oznaczają zapisany trening</div>
+              <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;">
+                <span class="xs muted">Pn</span><span class="xs muted">Wt</span><span class="xs muted">Śr</span><span class="xs muted">Cz</span><span class="xs muted">Pt</span><span class="xs muted">Sb</span><span class="xs muted">Nd</span>
+                ${cells}
+              </div>
+              ${state.lastGymSummary ? `
+                <div class="card-sub stack-sm" style="margin-top:4px;">
+                  <div class="row">
+                    <b class="small">🏁 Ostatni trening · Zestaw ${esc(state.lastGymSummary.set)}</b>
+                    <span class="xs muted">${fmtShortDate(state.lastGymSummary.date)}</span>
+                  </div>
+                  <div class="grid-3">
+                    <div class="kpi-box"><div class="kpi-val">${state.lastGymSummary.exercises}</div><div class="kpi-lbl">Ćwiczenia</div></div>
+                    <div class="kpi-box"><div class="kpi-val">${state.lastGymSummary.sets}</div><div class="kpi-lbl">Serie</div></div>
+                    <div class="kpi-box"><div class="kpi-val">${state.lastGymSummary.reps}</div><div class="kpi-lbl">Powtórzenia</div></div>
+                  </div>
+                  <div class="xs muted">${esc(state.lastGymSummary.message || "Dobra robota — trening zapisany.")}</div>
+                </div>
+              ` : ""}
+            </div>
+          </details>
+        `;
       }
 
       function getShoeStats() {
@@ -2323,23 +2362,24 @@
 
       function exerciseGuide(id) {
         const guides = {
-          a1:"Mięśnie: czworogłowe uda, pośladki. Ustaw stopy stabilnie, kolana prowadź w linii palców, opuszczaj platformę tylko do zakresu bez podwijania miednicy. Nie blokuj gwałtownie kolan.",
-          a2:"Mięśnie: dwugłowe uda i pozostałe mięśnie kulszowo-goleniowe. Utrzymuj biodra na siedzisku, wykonuj kontrolowany ruch i krótką pauzę w spięciu.",
-          a3:"Mięśnie: klatka piersiowa, triceps, przedni akton barków. Łopatki stabilnie, nadgarstki nad łokciami, opuszczaj hantle pod kontrolą.",
-          a4:"Mięśnie: najszerszy grzbietu, obłe, biceps. Ściągaj łokcie w dół, nie odchylaj tułowia i nie szarp ciężaru.",
-          a5:"Mięśnie: boczny akton barków. Lekko ugnij łokcie, unoś do komfortowej wysokości bez bujania tułowiem.",
-          a6:"Mięśnie: biceps i mięsień ramienny. Łokcie blisko tułowia, bez kołysania i kontrolowany powrót.",
-          a7:"Core i stabilizacja tułowia. Utrzymuj żebra nad miednicą, nie pozwól na rotację ani przeprost lędźwi.",
-          b1:"Mięśnie: pośladki i uda. Stabilne podparcie, kolano prowadź nad stopą, kontroluj zejście i pracuj bez odbicia.",
-          b2:"Mięśnie: środkowy grzbiet, najszerszy grzbietu, tył barków. Klatka oparta, łopatki prowadź naturalnie, nie szarp.",
-          b3:"Mięśnie: górna część klatki, triceps, barki. Stabilne łopatki, kontrolowany zakres i bez przeprostu lędźwi.",
-          b4:"Mięśnie: barki i triceps. Plecy oparte, brzuch napięty, nie wyginaj lędźwi; dobierz zakres bez dyskomfortu.",
-          b5:"Mięśnie: płaszczkowaty i łydka. Pełny komfortowy zakres, pauza 2 s u góry i powolne opuszczanie.",
-          b6:"Mięśnie: triceps. Łokcie przy tułowiu, barki nieruchomo, pełny kontrolowany wyprost bez szarpania.",
-          b7:"Core i stabilizacja. Dociskaj odcinek lędźwiowy w neutralnej pozycji, ruch naprzemienny powolny, bez utraty kontroli."
+          a1: "Mięśnie: czworogłowe uda, pośladki. Ustaw stopy stabilnie, kolana prowadź w linii palców, opuszczaj platformę tylko do zakresu bez podwijania miednicy. Nie blokuj gwałtownie kolan.",
+          a2: "Mięśnie: dwugłowe uda i pozostałe mięśnie kulszowo-goleniowe. Utrzymuj biodra na siedzisku, wykonuj kontrolowany ruch i krótką pauzę w spięciu.",
+          a3: "Mięśnie: klatka piersiowa, triceps, przedni akton barków. Łopatki stabilnie, nadgarstki nad łokciami, opuszczaj hantle pod kontrolą.",
+          a4: "Mięśnie: najszerszy grzbietu, obłe, biceps. Ściągaj łokcie w dół, nie odchylaj tułowia i nie szarp ciężaru.",
+          a5: "Mięśnie: boczny akton barków. Lekko ugnij łokcie, unoś do komfortowej wysokości bez bujania tułowiem.",
+          a6: "Mięśnie: biceps i mięsień ramienny. Łokcie blisko tułowia, bez kołysania i kontrolowany powrót.",
+          a7: "Core i stabilizacja tułowia. Utrzymuj żebra nad miednicą, nie pozwól na rotację ani przeprost lędźwi.",
+          b1: "Mięśnie: pośladki i uda. Stabilne podparcie, kolano prowadź nad stopą, kontroluj zejście i pracuj bez odbicia.",
+          b2: "Mięśnie: środkowy grzbiet, najszerszy grzbietu, tył barków. Klatka oparta, łopatki prowadź naturalnie, nie szarp.",
+          b3: "Mięśnie: górna część klatki, triceps, barki. Stabilne łopatki, kontrolowany zakres i bez przeprostu lędźwi.",
+          b4: "Mięśnie: barki i triceps. Plecy oparte, brzuch napięty, nie wyginaj lędźwi; dobierz zakres bez dyskomfortu.",
+          b5: "Mięśnie: płaszczkowaty i łydka. Pełny komfortowy zakres, pauza 2 s u góry i powolne opuszczanie.",
+          b6: "Mięśnie: triceps. Łokcie przy tułowiu, barki nieruchomo, pełny kontrolowany wyprost bez szarpania.",
+          b7: "Core i stabilizacja. Dociskaj odcinek lędźwiowy w neutralnej pozycji, ruch naprzemienny powolny, bez utraty kontroli."
         };
         return guides[id] || "Wykonuj ruch płynnie, kontroluj fazę opuszczania i dobierz obciążenie bez bólu.";
       }
+
       function renderGymTab() {
         const setObj = FBW_SETS[ui.activeGymSub];
         const wt = ui.warmupTimer;
@@ -2349,12 +2389,12 @@
         const hist = state.gymSessionHistory.filter(h => h.set === ui.activeGymSub).slice(0, 8);
 
         return `
-          ${renderGymInsights()}
-          ${state.lastGymSummary ? `<div class="card stack-sm"><div class="h3">🏁 Ostatni trening — podsumowanie</div><div class="xs muted">${fmtShortDate(state.lastGymSummary.date)} · Zestaw ${state.lastGymSummary.set}</div><div class="grid-3"><div class="kpi-box"><div class="kpi-val">${state.lastGymSummary.exercises}</div><div class="kpi-lbl">Ćwiczenia</div></div><div class="kpi-box"><div class="kpi-val">${state.lastGymSummary.sets}</div><div class="kpi-lbl">Serie</div></div><div class="kpi-box"><div class="kpi-val">${state.lastGymSummary.reps}</div><div class="kpi-lbl">Powtórzenia</div></div></div><div class="xs muted">${esc(state.lastGymSummary.message || "Dobra robota — trening zapisany.")}</div></div>` : ""}
           <div class="seg-bar grid-2">
             <button type="button" class="seg-btn ${ui.activeGymSub === "A" ? "active" : ""}" onclick="setGymSub('A')">Zestaw A (baza 02.12)</button>
             <button type="button" class="seg-btn ${ui.activeGymSub === "B" ? "active" : ""}" onclick="setGymSub('B')">Zestaw B (baza 30.11)</button>
           </div>
+
+          ${renderGymInsights()}
 
           <div class="card stack-sm">
             <button type="button" class="row" style="width:100%;text-align:left;" onclick="toggleWarmupOpen()">
@@ -2390,7 +2430,7 @@
                 <div class="label-xs" style="color:var(--sky);">Minutnik przerw</div>
                 <div class="timer-big" id="restDisp">${fmtMMSS(rt.remaining)}</div>
               </div>
-              <div class="grid-2" style="gap:5px;">
+              <div class="grid-3" style="gap:5px;">
                 ${[45, 60, 90, 120, 150, 180].map(sec => `<button type="button" class="btn btn-sm ${rt.total === sec ? "btn-sky" : ""}" onclick="setRestPreset(${sec})">${sec}s</button>`).join("")}
               </div>
             </div>
@@ -2414,6 +2454,7 @@
             ${setObj.exercises.map(ex => {
               const sets = getCurrentSetList(ex);
               const hint = getProgressionHint(ex.id);
+              const pr = getExercisePR(ex.id);
               const logs = (state.gymExerciseLogs[ex.id] || []).slice(0, 4);
               const curFeel = ex._feel || "";
               const curNote = ex._note || "";
@@ -2423,8 +2464,11 @@
                   <div class="h3">${esc(ex.name)}</div>
                   <div class="xs muted">${esc(ex.reps)} • Baza (${setObj.baseDate}): <b>${esc(ex.base)}</b></div>
                   ${hint ? `<div class="callout callout-sky xs">💡 ${esc(hint)}</div>` : ""}
-                  ${(() => { const pr = getExercisePR(ex.id); return pr ? `<div class="xs muted">🏆 Najlepszy zapis: <b>${esc(pr.weight)} × ${pr.reps}</b> · ${fmtShortDate(pr.date)}</div>` : `<div class="xs muted">🏆 Rekord osobisty pojawi się po zapisaniu ćwiczenia.</div>`; })()}
-                  <details class="box-details"><summary>📖 Technika, mięśnie i wskazówki</summary><div class="xs muted" style="padding:8px 0;">${esc(exerciseGuide(ex.id))}</div></details>
+                  ${pr ? `<div class="xs muted">🏆 Najlepszy zapis: <b>${esc(pr.weight)} × ${pr.reps}</b> · ${fmtShortDate(pr.date)}</div>` : `<div class="xs muted">🏆 Rekord osobisty pojawi się po zapisaniu ćwiczenia.</div>`}
+                  <details class="box-details">
+                    <summary><span>📖 Technika, mięśnie i wskazówki</span><span>▾</span></summary>
+                    <div class="xs muted" style="padding:4px 0;">${esc(exerciseGuide(ex.id))}</div>
+                  </details>
 
                   <div class="stack-sm">
                     ${sets.map((s, si) => `
@@ -2742,6 +2786,7 @@
         const latest = sorted[0];
         const diffGoal = latest ? (latest.weight - 85).toFixed(1) : "5.7";
         const shoes = getShoeStats();
+        const backupAgeDays = state.lastBackupAt ? Math.floor((Date.now() - new Date(state.lastBackupAt).getTime()) / 86400000) : null;
 
         return `
           <div class="card stack-sm">
@@ -2830,8 +2875,12 @@
 
           <div class="card stack-sm">
             <div class="row">
-              <div class="h2">💾 Kopia zapasowa i Offline</div><div class="xs muted">Zalecenie: eksportuj JSON przed aktualizacją aplikacji i po każdym ważnym bloku treningowym. Import zachowuje zgodność ze starszymi kopiami.</div><div class="callout ${!state.lastBackupAt || (Date.now() - new Date(state.lastBackupAt).getTime()) > 7*86400000 ? "callout-amber" : "callout-sky"} xs">${!state.lastBackupAt ? "⚠️ Nie wykonano jeszcze kopii zapasowej w tej wersji." : (Date.now() - new Date(state.lastBackupAt).getTime()) > 7*86400000 ? "⚠️ Ostatnia kopia ma ponad 7 dni — warto ją odświeżyć." : `✅ Ostatnia kopia: ${fmtShortDate(state.lastBackupAt.slice(0,10))}`}</div>
+              <div class="h2">💾 Kopia zapasowa i Offline</div>
               <span class="badge badge-sky">${APP_VERSION}</span>
+            </div>
+            <div class="xs muted">Zalecenie: eksportuj JSON przed aktualizacją aplikacji i po każdym ważnym bloku treningowym. Import zachowuje zgodność ze starszymi kopiami.</div>
+            <div class="callout ${backupAgeDays === null || backupAgeDays > 7 ? "callout-amber" : "callout-sky"} xs">
+              ${backupAgeDays === null ? "⚠️ Nie wykonano jeszcze kopii zapasowej w tej wersji." : backupAgeDays > 7 ? "⚠️ Ostatnia kopia ma ponad 7 dni — warto ją odświeżyć." : `✅ Ostatnia kopia: ${fmtShortDate(state.lastBackupAt.slice(0, 10))}`}
             </div>
             <div class="grid-2">
               <button type="button" class="btn btn-sky" onclick="exportBackupJSON()">⬇ Eksportuj JSON</button>
@@ -3436,6 +3485,7 @@
           const a = document.createElement("a");
           a.href = url; a.download = `Ultra_FBW_Backup_${getTodayISO()}.json`;
           document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+          renderAll();
           showToast("Pobrano kopię JSON ✓");
         } catch (e) { showToast("Błąd eksportu JSON"); }
       };
@@ -3459,7 +3509,7 @@
       });
 
       window.downloadServiceWorker = function () {
-        const swCode = `const CACHE_NAME = 'ultra-fbw-v40';
+        const swCode = `const CACHE_NAME = 'ultra-fbw-v41';
 const ASSETS = ['./', './index.html'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -3515,18 +3565,11 @@ self.addEventListener('fetch', event => {
 
       if ("serviceWorker" in navigator) {
         try {
-          navigator.serviceWorker.register("./sw.js?v=4.0", { updateViaCache: "none" })
+          navigator.serviceWorker.register("./sw.js?v=4.1", { updateViaCache: "none" })
             .then(function (registration) { return registration.update().catch(function () {}); })
             .catch(function (error) { console.warn("Nie udało się zaktualizować Service Workera:", error); });
         } catch (error) { console.warn("Service Worker niedostępny:", error); }
       }
-
-      window.addEventListener("error", function (event) {
-        console.error("Błąd JavaScript:", event.error || event.message);
-      });
-      window.addEventListener("unhandledrejection", function (event) {
-        console.error("Nieobsłużony błąd Promise:", event.reason);
-      });
 
       function bootApp() {
         try {
