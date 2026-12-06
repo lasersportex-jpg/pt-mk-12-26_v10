@@ -8,12 +8,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ultra & FBW" />
-  <meta name="description" content="Ultra & FBW Plan v4.2 — 13-tygodniowy plan PT_MK_08-12-2026" />
-  <title>Ultra &amp; FBW Plan · v4.2 · PWA</title>
+  <meta name="description" content="Ultra & FBW Plan v4.3 — 13-tygodniowy plan PT_MK_08-12-2026" />
+  <title>Ultra &amp; FBW Plan · v4.3 · PWA</title>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Cpath d='M16 74 L42 28 L57 54 L68 36 L85 74 Z' fill='none' stroke='%2310b981' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='74' cy='22' r='7' fill='%23f43f5e'/%3E%3C/svg%3E" />
 
-  <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Ultra%20%26%20FBW%20Plan%20PWA%20v4.2%22%2C%22short_name%22%3A%22Ultra%20%26%20FBW%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%25230f172a%27%2F%253E%253Cpath%20d%3D%27M16%2074%20L42%2028%20L57%2054%20L68%2036%20L85%2074%20Z%27%20fill%3D%27none%27%20stroke%3D%27%252310b981%27%20stroke-width%3D%277%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%253E%253Ccircle%20cx%3D%2774%27%20cy%3D%2722%27%20r%3D%277%27%20fill%3D%27%2523f43f5e%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Ultra%20%26%20FBW%20Plan%20PWA%20v4.3%22%2C%22short_name%22%3A%22Ultra%20%26%20FBW%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%25230f172a%27%2F%253E%253Cpath%20d%3D%27M16%2074%20L42%2028%20L57%2054%20L68%2036%20L85%2074%20Z%27%20fill%3D%27none%27%20stroke%3D%27%252310b981%27%20stroke-width%3D%277%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%253E%253Ccircle%20cx%3D%2774%27%20cy%3D%2722%27%20r%3D%277%27%20fill%3D%27%2523f43f5e%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
 
   <style>
     :root {
@@ -353,6 +353,24 @@
       box-shadow: var(--shadow); display: none; max-width: 90vw; text-align: center;
     }
     .toast.show { display: block; }
+    .photo-slot {
+      position: relative; aspect-ratio: 3 / 4; border-radius: 11px; overflow: hidden;
+      border: 1px dashed var(--border); background: var(--bg-input);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      text-align: center; padding: 6px;
+    }
+    .photo-slot.has-img { border-style: solid; padding: 0; }
+    .photo-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-slot-lbl {
+      position: absolute; bottom: 4px; left: 4px; right: 4px;
+      background: rgba(2, 6, 23, 0.72); color: #f8fafc; font-size: 10px; font-weight: 800;
+      padding: 2px 5px; border-radius: 6px; text-align: center;
+    }
+    .photo-del-btn {
+      position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; min-height: 24px;
+      border-radius: 50%; background: rgba(244, 63, 94, 0.9); color: #fff; font-size: 11px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; padding: 0;
+    }
   </style>
   <script>
     (function () {
@@ -389,7 +407,7 @@
           <div class="brand-logo" aria-hidden="true">⛰️</div>
           <div class="brand-title">
             <span>Ultra &amp; FBW</span>
-            <span class="ver-badge">v4.2 · PWA</span>
+            <span class="ver-badge">v4.3 · PWA</span>
           </div>
         </div>
         <div class="header-actions">
@@ -436,6 +454,7 @@
   </div>
 
   <input type="file" id="jsonImportInput" accept=".json,application/json" style="display:none" />
+  <input type="file" id="photoUploadInput" accept="image/*" style="display:none" />
 
   <script>
     (function () {
@@ -447,7 +466,7 @@
             "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#0f172a'/><path d='M16 74 L42 28 L57 54 L68 36 L85 74 Z' fill='none' stroke='#10b981' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/><circle cx='74' cy='22' r='7' fill='#f43f5e'/></svg>"
           );
           const manifestObj = {
-            name: "Ultra & FBW Plan PWA v4.2",
+            name: "Ultra & FBW Plan PWA v4.3",
             short_name: "Ultra & FBW",
             display: "standalone",
             orientation: "portrait",
@@ -464,7 +483,7 @@
 
       const STORAGE_KEY = "ultra_fbw_plan_state_v2";
       const LEGACY_KEYS = ["ultra_fbw_plan_pt_mk_v3", "ultra_fbw_plan_pt_mk_v2", "ultra_fbw_plan_state"];
-      const APP_VERSION = "v4.2 · PWA";
+      const APP_VERSION = "v4.3 · PWA";
       const PLAN_START = "2026-12-08";
       const PLAN_END = "2027-03-08";
       const TABS = ["today", "calendar", "gym", "diet", "metrics"];
@@ -1326,7 +1345,18 @@
         measurements: [
           { id: "base-2026-11-08", date: "2026-11-08", weight: 90.7, waistNavel: 96, waistNarrow: null, hips: null, chest: 104, thigh: 56, arm: null, calf: "", rhr: null }
         ],
-        gelCalc: { minutes: 120, carbsPerHour: 45 }
+        gelCalc: { minutes: 120, carbsPerHour: 45 },
+        startBaseline: {
+          date: "2026-03-09",
+          weight: 104.0,
+          waistNarrow: 104,
+          hips: 108,
+          thigh: 64,
+          arm: 39,
+          note: "Start przemiany (Marzec 2026)",
+          photos: { front: null, side: null, back: null }
+        },
+        progressPhotos: []
       };
 
       function cloneObj(o) { return JSON.parse(JSON.stringify(o)); }
@@ -1374,6 +1404,9 @@
         m.customShopping = Array.isArray(parsed && parsed.customShopping) ? parsed.customShopping : [];
         if (!Array.isArray(m.measurements) || m.measurements.length === 0) m.measurements = cloneObj(DEFAULT_STATE.measurements);
         m.gelCalc = Object.assign({ minutes: 120, carbsPerHour: 45 }, parsed && parsed.gelCalc || {});
+        m.startBaseline = Object.assign(cloneObj(DEFAULT_STATE.startBaseline), parsed && parsed.startBaseline || {});
+        m.startBaseline.photos = Object.assign({ front: null, side: null, back: null }, m.startBaseline.photos || {});
+        m.progressPhotos = Array.isArray(parsed && parsed.progressPhotos) ? parsed.progressPhotos : [];
         return m;
       }
 
@@ -1436,7 +1469,12 @@
         warmupTimer: { total: 900, remaining: 900, running: false, interval: null },
         restTimer: { total: 90, remaining: 90, running: false, interval: null },
         cadence: { running: false, bpm: 165, interval: null },
-        cooldownTimer: { stepIdx: 0, remaining: COOLDOWN_STEPS[0].duration, running: false, interval: null }
+        cooldownTimer: { stepIdx: 0, remaining: COOLDOWN_STEPS[0].duration, running: false, interval: null },
+        comparePose: "front",
+        compareLeft: "baseline",
+        compareRight: "latest",
+        openAddPhotoForm: false,
+        pendingPhotoDraft: { date: getTodayISO(), label: "", photos: { front: null, side: null, back: null } }
       };
 
       const DAYS_PL = ["Niedziela", "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota"];
@@ -2956,7 +2994,163 @@
         const shoes = getShoeStats();
         const backupAgeDays = state.lastBackupAt ? Math.floor((Date.now() - new Date(state.lastBackupAt).getTime()) / 86400000) : null;
 
+        const base = state.startBaseline || DEFAULT_STATE.startBaseline;
+        const deltaWeight = (latest && base.weight) ? (latest.weight - base.weight).toFixed(1) : null;
+        const latestWaist = (sorted.find(m => m.waistNarrow != null) || {}).waistNarrow;
+        const deltaWaist = (latestWaist != null && base.waistNarrow != null) ? (latestWaist - base.waistNarrow).toFixed(1) : null;
+
+        const photoSets = [{ id: "baseline", date: base.date, label: "🏁 Start (" + fmtShortDate(base.date) + ")", photos: base.photos || {} }]
+          .concat((state.progressPhotos || []).slice().sort((a, b) => b.date.localeCompare(a.date)).map(p => ({
+            id: p.id, date: p.date, label: fmtShortDate(p.date) + (p.label ? " · " + p.label : ""), photos: p.photos || {}
+          })));
+
+        const leftSet = photoSets.find(p => p.id === ui.compareLeft) || photoSets[0];
+        let rightSet = ui.compareRight === "latest"
+          ? (photoSets.length > 1 ? photoSets[1] : photoSets[0])
+          : (photoSets.find(p => p.id === ui.compareRight) || photoSets[0]);
+        const poseNames = { front: "Przód", side: "Bok", back: "Tył" };
+
         return `
+          <div class="card stack-sm" style="border-color:var(--emerald-bd);">
+            <div class="row">
+              <div>
+                <div class="label-xs" style="color:var(--emerald);">Punkt wyjścia metamorfozy</div>
+                <div class="h2">🏁 Start przemiany (${fmtShortDate(base.date)}.${String(base.date).slice(0,4)})</div>
+              </div>
+              ${deltaWeight !== null ? `<span class="badge badge-lc">${Number(deltaWeight) <= 0 ? deltaWeight : "+" + deltaWeight} kg od startu</span>` : ""}
+            </div>
+
+            <div class="grid-3">
+              <div class="kpi-box"><div class="kpi-val">${base.weight ?? "—"} kg</div><div class="kpi-lbl">Waga start</div></div>
+              <div class="kpi-box"><div class="kpi-val">${base.waistNarrow ?? "—"} cm</div><div class="kpi-lbl">Talia start${deltaWaist !== null ? ` (${deltaWaist})` : ""}</div></div>
+              <div class="kpi-box"><div class="kpi-val">${base.hips ?? "—"} cm</div><div class="kpi-lbl">Biodra start</div></div>
+            </div>
+            <div class="grid-2">
+              <div class="kpi-box"><div class="kpi-val">${base.thigh ?? "—"} cm</div><div class="kpi-lbl">Udo start</div></div>
+              <div class="kpi-box"><div class="kpi-val">${base.arm ?? "—"} cm</div><div class="kpi-lbl">Ramię start</div></div>
+            </div>
+
+            <div class="xs muted">Zdjęcia bazowe z marca (zapisywane <b>wyłącznie w pamięci Twojego telefonu</b>, nie na GitHubie):</div>
+            <div class="grid-3">
+              ${["front", "side", "back"].map(pose => {
+                const src = base.photos && base.photos[pose];
+                return `
+                  <div class="photo-slot ${src ? "has-img" : ""}" onclick="triggerPhotoUpload('baseline','${pose}')">
+                    ${src ? `
+                      <img src="${src}" alt="Start ${poseNames[pose]}" />
+                      <button type="button" class="photo-del-btn" onclick="deleteBaselinePhoto('${pose}', event)">✕</button>
+                      <div class="photo-slot-lbl">${poseNames[pose]}</div>
+                    ` : `
+                      <span style="font-size:20px;">📷</span>
+                      <span class="xs muted"><b>${poseNames[pose]}</b><br/>Dodaj</span>
+                    `}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+
+            <details class="box-details">
+              <summary><span>✏️ Edytuj wymiary startowe (Marzec 2026)</span><span>▾</span></summary>
+              <form onsubmit="saveBaselineForm(event)" class="stack-sm">
+                <div class="grid-2">
+                  <div><div class="label-xs">Data startu</div><input type="date" name="date" value="${esc(base.date)}" required /></div>
+                  <div><div class="label-xs">Waga (kg)</div><input type="number" step="0.1" name="weight" value="${base.weight ?? ""}" required /></div>
+                </div>
+                <div class="grid-2">
+                  <div><div class="label-xs">Talia (cm)</div><input type="number" step="0.5" name="waistNarrow" value="${base.waistNarrow ?? ""}" /></div>
+                  <div><div class="label-xs">Biodra (cm)</div><input type="number" step="0.5" name="hips" value="${base.hips ?? ""}" /></div>
+                </div>
+                <div class="grid-2">
+                  <div><div class="label-xs">Udo (cm)</div><input type="number" step="0.5" name="thigh" value="${base.thigh ?? ""}" /></div>
+                  <div><div class="label-xs">Ramię (cm)</div><input type="number" step="0.5" name="arm" value="${base.arm ?? ""}" /></div>
+                </div>
+                <button type="submit" class="btn btn-sm btn-primary">💾 Zapisz dane startowe</button>
+              </form>
+            </details>
+          </div>
+
+          <div class="card stack-sm">
+            <div class="row">
+              <div>
+                <div class="h2">📸 Galeria i Porównanie (Przed vs Po)</div>
+                <div class="xs muted">Zdjęcia są automatycznie kompresowane (~50 KB) i zostają w telefonie.</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-sky" onclick="toggleAddPhotoForm()">${ui.openAddPhotoForm ? "✕" : "➕ Dodaj"}</button>
+            </div>
+
+            ${ui.openAddPhotoForm ? `
+              <div class="card-sub stack-sm" style="border-color:var(--sky-bd);">
+                <div class="label-xs" style="color:var(--sky);">Nowy zestaw zdjęć sylwetki</div>
+                <div class="grid-2">
+                  <input type="date" value="${esc(ui.pendingPhotoDraft.date)}" onchange="uiUpdateDraftPhoto('date', this.value)" />
+                  <input type="text" value="${esc(ui.pendingPhotoDraft.label)}" oninput="uiUpdateDraftPhoto('label', this.value)" placeholder="Opis (np. 90,3 kg / Tydz. 4)" />
+                </div>
+                <div class="grid-3">
+                  ${["front", "side", "back"].map(pose => {
+                    const src = ui.pendingPhotoDraft.photos[pose];
+                    return `
+                      <div class="photo-slot ${src ? "has-img" : ""}" onclick="triggerPhotoUpload('draft','${pose}')">
+                        ${src ? `
+                          <img src="${src}" alt="${poseNames[pose]}" />
+                          <div class="photo-slot-lbl">${poseNames[pose]}</div>
+                        ` : `
+                          <span style="font-size:18px;">📷</span>
+                          <span class="xs muted">${poseNames[pose]}</span>
+                        `}
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+                <div class="grid-2">
+                  <button type="button" class="btn btn-sm" onclick="toggleAddPhotoForm()">Anuluj</button>
+                  <button type="button" class="btn btn-sm btn-primary" onclick="saveProgressPhotoSet()">💾 Zapisz zestaw</button>
+                </div>
+              </div>
+            ` : ""}
+
+            <div class="grid-3">
+              ${["front", "side", "back"].map(p => `
+                <button type="button" class="btn btn-sm ${ui.comparePose === p ? "btn-primary" : ""}" onclick="setComparePose('${p}')">${poseNames[p]}</button>
+              `).join("")}
+            </div>
+
+            <div class="grid-2">
+              <select onchange="setCompareSide('left', this.value)">
+                ${photoSets.map(ps => `<option value="${esc(ps.id)}" ${leftSet.id === ps.id ? "selected" : ""}>Przed: ${esc(ps.label)}</option>`).join("")}
+              </select>
+              <select onchange="setCompareSide('right', this.value)">
+                ${photoSets.map(ps => `<option value="${esc(ps.id)}" ${rightSet.id === ps.id ? "selected" : ""}>Po: ${esc(ps.label)}</option>`).join("")}
+              </select>
+            </div>
+
+            <div class="grid-2">
+              <div class="photo-slot ${leftSet.photos[ui.comparePose] ? "has-img" : ""}">
+                ${leftSet.photos[ui.comparePose]
+                  ? `<img src="${leftSet.photos[ui.comparePose]}" alt="Przed" /><div class="photo-slot-lbl">${esc(leftSet.label)}</div>`
+                  : `<span class="xs muted">Brak zdjęcia<br/>(${poseNames[ui.comparePose]})</span>`}
+              </div>
+              <div class="photo-slot ${rightSet.photos[ui.comparePose] ? "has-img" : ""}">
+                ${rightSet.photos[ui.comparePose]
+                  ? `<img src="${rightSet.photos[ui.comparePose]}" alt="Po" /><div class="photo-slot-lbl">${esc(rightSet.label)}</div>`
+                  : `<span class="xs muted">Brak zdjęcia<br/>(${poseNames[ui.comparePose]})</span>`}
+              </div>
+            </div>
+
+            ${(state.progressPhotos || []).length > 0 ? `
+              <details class="box-details">
+                <summary><span>🗂️ Zapisane zestawy zdjęć (${state.progressPhotos.length})</span><span>▾</span></summary>
+                <div class="stack-sm">
+                  ${state.progressPhotos.slice().sort((a, b) => b.date.localeCompare(a.date)).map(ps => `
+                    <div class="row card-sub" style="padding:7px 9px;">
+                      <div class="xs"><b>${fmtShortDate(ps.date)}.${String(ps.date).slice(0,4)}</b> ${ps.label ? "· " + esc(ps.label) : ""}</div>
+                      <button type="button" class="btn btn-sm btn-danger" style="min-height:28px;padding:2px 8px;" onclick="askDelPhotoSet('${ps.id}')">Usuń</button>
+                    </div>
+                  `).join("")}
+                </div>
+              </details>
+            ` : ""}
+          </div>
+
           <div class="card stack-sm">
             <div class="row">
               <div>
@@ -3768,6 +3962,136 @@
         });
       };
 
+      let pendingUploadTarget = null;
+      function compressImageFile(file, maxDim, quality, cb) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            try {
+              const dataUrl = canvas.toDataURL("image/jpeg", quality);
+              cb(null, dataUrl);
+            } catch (err) { cb(err); }
+          };
+          img.onerror = function () { cb(new Error("Nie udało się wczytać obrazu")); };
+          img.src = ev.target.result;
+        };
+        reader.onerror = function () { cb(new Error("Błąd odczytu pliku")); };
+        reader.readAsDataURL(file);
+      }
+
+      window.triggerPhotoUpload = function (target, pose) {
+        pendingUploadTarget = { target, pose };
+        const inp = document.getElementById("photoUploadInput");
+        if (!inp) return;
+        inp.value = "";
+        inp.click();
+      };
+
+      document.getElementById("photoUploadInput").addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !pendingUploadTarget) return;
+        const { target, pose } = pendingUploadTarget;
+        showToast("Kompresuję zdjęcie...");
+        compressImageFile(file, 640, 0.72, function (err, dataUrl) {
+          if (err || !dataUrl) { showToast("Nie udało się przetworzyć zdjęcia"); return; }
+          if (target === "baseline") {
+            if (!state.startBaseline.photos) state.startBaseline.photos = { front: null, side: null, back: null };
+            state.startBaseline.photos[pose] = dataUrl;
+            saveState();
+            renderAll();
+            showToast("Zapisano zdjęcie startowe w telefonie ✓");
+          } else if (target === "draft") {
+            ui.pendingPhotoDraft.photos[pose] = dataUrl;
+            renderAll();
+            showToast("Dodano zdjęcie do zestawu ✓");
+          }
+        });
+      });
+
+      window.deleteBaselinePhoto = function (pose, ev) {
+        if (ev) ev.stopPropagation();
+        if (state.startBaseline && state.startBaseline.photos) {
+          state.startBaseline.photos[pose] = null;
+          saveState();
+          renderAll();
+          showToast("Usunięto zdjęcie startowe");
+        }
+      };
+
+      window.saveBaselineForm = function (ev) {
+        ev.preventDefault();
+        const fd = new FormData(ev.target);
+        const num = k => { const v = fd.get(k); return v !== "" && v !== null && !isNaN(parseFloat(v)) ? parseFloat(v) : null; };
+        state.startBaseline.date = fd.get("date") || "2026-03-09";
+        state.startBaseline.weight = num("weight");
+        state.startBaseline.waistNarrow = num("waistNarrow");
+        state.startBaseline.hips = num("hips");
+        state.startBaseline.thigh = num("thigh");
+        state.startBaseline.arm = num("arm");
+        saveState();
+        renderAll();
+        showToast("Zaktualizowano wymiary startowe ✓");
+      };
+
+      window.toggleAddPhotoForm = function () {
+        ui.openAddPhotoForm = !ui.openAddPhotoForm;
+        if (ui.openAddPhotoForm) {
+          ui.pendingPhotoDraft = { date: getTodayISO(), label: "", photos: { front: null, side: null, back: null } };
+        }
+        renderAll();
+      };
+
+      window.uiUpdateDraftPhoto = function (field, val) {
+        ui.pendingPhotoDraft[field] = val;
+      };
+
+      window.saveProgressPhotoSet = function () {
+        const d = ui.pendingPhotoDraft;
+        if (!d.photos.front && !d.photos.side && !d.photos.back) {
+          showToast("Dodaj przynajmniej jedno zdjęcie");
+          return;
+        }
+        const entry = {
+          id: "ph-" + Date.now(),
+          date: d.date || getTodayISO(),
+          label: (d.label || "").trim(),
+          photos: cloneObj(d.photos)
+        };
+        state.progressPhotos.push(entry);
+        ui.openAddPhotoForm = false;
+        ui.compareRight = entry.id;
+        saveState();
+        renderAll();
+        showToast("Zapisano zestaw zdjęć sylwetki ✓");
+      };
+
+      window.setComparePose = function (pose) { ui.comparePose = pose; renderAll(); };
+      window.setCompareSide = function (side, id) {
+        if (side === "left") ui.compareLeft = id;
+        else ui.compareRight = id;
+        renderAll();
+      };
+
+      window.askDelPhotoSet = function (id) {
+        openConfirm("Usuń zestaw zdjęć", "Czy na pewno chcesz usunąć ten zestaw zdjęć z pamięci telefonu?", () => {
+          state.progressPhotos = state.progressPhotos.filter(p => p.id !== id);
+          if (ui.compareRight === id) ui.compareRight = "latest";
+          saveState();
+          renderAll();
+          showToast("Usunięto zestaw zdjęć");
+        });
+      };
+
       window.exportBackupJSON = function () {
         try {
           state.lastBackupAt = new Date().toISOString();
@@ -3802,7 +4126,7 @@
       });
 
       window.downloadServiceWorker = function () {
-        const swCode = `const CACHE_NAME = 'ultra-fbw-v42';
+        const swCode = `const CACHE_NAME = 'ultra-fbw-v43';
 const ASSETS = ['./', './index.html'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -3858,7 +4182,7 @@ self.addEventListener('fetch', event => {
 
       if ("serviceWorker" in navigator) {
         try {
-          navigator.serviceWorker.register("./sw.js?v=4.2", { updateViaCache: "none" })
+          navigator.serviceWorker.register("./sw.js?v=4.3", { updateViaCache: "none" })
             .then(function (registration) { return registration.update().catch(function () {}); })
             .catch(function (error) { console.warn("Nie udało się zaktualizować Service Workera:", error); });
         } catch (error) { console.warn("Service Worker niedostępny:", error); }

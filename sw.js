@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ultra-fbw-v42';
+const CACHE_NAME = 'ultra-fbw-v43';
 const ASSETS = ['./', './index.html'];
 
 self.addEventListener('install', event => {
