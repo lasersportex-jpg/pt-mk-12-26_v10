@@ -1289,7 +1289,7 @@
             { id: "a4", name: "4. Ściąganie drążka wyciągu górnego do klatki", reps: "3x10–12", base: "52 kg", defaultSets: [{ w: "52 kg", r: "12" }, { w: "52 kg", r: "12" }, { w: "52 kg", r: "10" }] },
             { id: "a5", name: "5. Wznosy hantli bokiem stojąc", reps: "3x15", base: "10 kg x2", defaultSets: [{ w: "10 kg x2", r: "15" }, { w: "10 kg x2", r: "15" }, { w: "10 kg x2", r: "15" }] },
             { id: "a6", name: "6. Uginanie ramion z hantlami naprzemiennie", reps: "3x12", base: "10 kg x2", defaultSets: [{ w: "10 kg x2", r: "12" }, { w: "10 kg x2", r: "12" }, { w: "10 kg x2", r: "12" }] },
-            { id: "a7", name: "7. Deska", reps: "3x12/str. lub 3x45–60 s", base: "Deska 60 s", defaultSets: [{ w: "Masa ciała", r: "60 s" }, { w: "Masa ciała", r: "60 s" }, { w: "Masa ciała", r: "60 s" }] }
+            { id: "a7", name: "7. Pallof Press / Deska z odrywaniem kończyn", reps: "3x12/str. lub 3x45–60 s", base: "Deska 60 s", defaultSets: [{ w: "Masa ciała", r: "60 s" }, { w: "Masa ciała", r: "60 s" }, { w: "Masa ciała", r: "60 s" }] }
           ]
         },
         B: {
@@ -1670,6 +1670,35 @@
           }
         }
         return { code: dayObj.carb, scale: dayObj.carb, win: null, isBuffer: false };
+      }
+
+      function getEffectiveNote(dayObj, effCarb) {
+        const rawParts = String((dayObj && dayObj.note) || "")
+          .split("·")
+          .map(s => s.trim())
+          .filter(Boolean)
+          .filter(part => {
+            const low = part.toLowerCase();
+            return !low.startsWith("bufor ") && !low.startsWith("okno ");
+          });
+
+        const parts = [];
+        if (effCarb && effCarb.win && isWindowEnabled(effCarb.win)) {
+          if (effCarb.isBuffer) {
+            const prevDay = shiftIsoDate(effCarb.win.start, -1);
+            const nextDay = shiftIsoDate(effCarb.win.end, 1);
+            if (dayObj.date === prevDay) parts.push(`Bufor przed: ${effCarb.win.name}`);
+            else if (dayObj.date === nextDay) parts.push(`Bufor po: ${effCarb.win.name}`);
+            else parts.push(`Bufor: ${effCarb.win.name}`);
+          } else if (effCarb.code === "OKNO") {
+            const hasHoliday = rawParts.some(p => /^(wigilia|święta|sylwester|nowy rok)$/i.test(p));
+            if (!hasHoliday) parts.push(effCarb.win.name);
+          }
+        } else if (effCarb && effCarb.code === "OKNO" && !effCarb.win) {
+          parts.push("Okno (ręczne)");
+        }
+
+        return parts.concat(rawParts).join(" · ");
       }
 
       function renderIngredientsHtml(meal, scaleKey, carbBadge) {
@@ -2096,7 +2125,7 @@
           <div class="card stack-sm">
             <div class="row">
               <span class="label-xs" style="color:var(--sky);">Trening na dziś</span>
-              ${day.note ? `<span class="badge badge-indigo">${esc(day.note)}</span>` : ""}
+              ${(() => { const en = getEffectiveNote(day, effCarb); return en ? `<span class="badge badge-indigo">${esc(en)}</span>` : ""; })()}
             </div>
             <div class="h2">${esc(day.training)}</div>
             <div class="xs muted">${esc(day.weekLabel)}</div>
