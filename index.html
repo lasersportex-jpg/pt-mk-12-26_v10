@@ -2254,6 +2254,14 @@
                   <span>✅ Okno <b>${esc(effCarb.win.name)}</b> wyłączone (normalny tryb).</span>
                   <button type="button" class="btn btn-sm" onclick="toggleWindowEnabled('${effCarb.win.id}')">Przywróć okno</button>
                 </div>
+              ` : effCarb.code === "OKNO" ? `
+                <div class="callout stack-sm xs">
+                  <div class="row">
+                    <b>⚪ Okno na dziś (włączone ręcznie)</b>
+                  </div>
+                  <div>Kotwica białkowo-warzywna przed słodkim, woda 1:1 przy alkoholu + elektrolity, zero głodówek nazajutrz.</div>
+                  <button type="button" class="btn btn-sm" onclick="clearDayCarbOverride('${day.date}')">↩️ Normalny tryb na dziś</button>
+                </div>
               ` : ""}
 
               <div class="grid-4">
@@ -3311,6 +3319,13 @@
         if (code !== "HC" && state.modes.gory) state.modes.gory = false;
         saveState();
         renderAll();
+      };
+
+      window.clearDayCarbOverride = function (iso) {
+        delete state.carbOverrides[iso];
+        saveState();
+        renderAll();
+        showToast("Przywrócono normalny tryb dnia ↩️");
       };
 
       window.toggleWindowEnabled = function (winId) {
