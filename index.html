@@ -8,12 +8,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ultra & FBW" />
-  <meta name="description" content="Ultra & FBW Plan v4.3 — 13-tygodniowy plan PT_MK_08-12-2026" />
-  <title>Ultra &amp; FBW Plan · v4.3 · PWA</title>
+  <meta name="description" content="Ultra & FBW Plan v4.4 — 13-tygodniowy plan PT_MK_08-12-2026" />
+  <title>Ultra &amp; FBW Plan · v4.4 · PWA</title>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Cpath d='M16 74 L42 28 L57 54 L68 36 L85 74 Z' fill='none' stroke='%2310b981' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='74' cy='22' r='7' fill='%23f43f5e'/%3E%3C/svg%3E" />
 
-  <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Ultra%20%26%20FBW%20Plan%20PWA%20v4.3%22%2C%22short_name%22%3A%22Ultra%20%26%20FBW%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%25230f172a%27%2F%253E%253Cpath%20d%3D%27M16%2074%20L42%2028%20L57%2054%20L68%2036%20L85%2074%20Z%27%20fill%3D%27none%27%20stroke%3D%27%252310b981%27%20stroke-width%3D%277%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%253E%253Ccircle%20cx%3D%2774%27%20cy%3D%2722%27%20r%3D%277%27%20fill%3D%27%2523f43f5e%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Ultra%20%26%20FBW%20Plan%20PWA%20v4.4%22%2C%22short_name%22%3A%22Ultra%20%26%20FBW%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%25230f172a%27%2F%253E%253Cpath%20d%3D%27M16%2074%20L42%2028%20L57%2054%20L68%2036%20L85%2074%20Z%27%20fill%3D%27none%27%20stroke%3D%27%252310b981%27%20stroke-width%3D%277%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%253E%253Ccircle%20cx%3D%2774%27%20cy%3D%2722%27%20r%3D%277%27%20fill%3D%27%2523f43f5e%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
 
   <style>
     :root {
@@ -273,6 +273,8 @@
     .ing-item:last-child { border-bottom: none; }
     .ing-amt { font-weight: 700; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
     .ing-carb { padding: 1px 6px; border-radius: 6px; font-size: 11px; font-weight: 800; }
+    .steps-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: 12px; line-height: 1.45; }
+    .steps-list li::marker { color: var(--emerald); font-weight: 800; }
 
     .seg-bar { display: grid; gap: 4px; padding: 4px; border-radius: 13px; background: var(--card); border: 1px solid var(--border); }
     .seg-btn { min-height: 38px; padding: 6px 4px; border-radius: 9px; font-size: 11.5px; font-weight: 800; color: var(--text-muted); }
@@ -407,7 +409,7 @@
           <div class="brand-logo" aria-hidden="true">⛰️</div>
           <div class="brand-title">
             <span>Ultra &amp; FBW</span>
-            <span class="ver-badge">v4.3 · PWA</span>
+            <span class="ver-badge">v4.4 · PWA</span>
           </div>
         </div>
         <div class="header-actions">
@@ -466,7 +468,7 @@
             "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#0f172a'/><path d='M16 74 L42 28 L57 54 L68 36 L85 74 Z' fill='none' stroke='#10b981' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/><circle cx='74' cy='22' r='7' fill='#f43f5e'/></svg>"
           );
           const manifestObj = {
-            name: "Ultra & FBW Plan PWA v4.3",
+            name: "Ultra & FBW Plan PWA v4.4",
             short_name: "Ultra & FBW",
             display: "standalone",
             orientation: "portrait",
@@ -483,7 +485,7 @@
 
       const STORAGE_KEY = "ultra_fbw_plan_state_v2";
       const LEGACY_KEYS = ["ultra_fbw_plan_pt_mk_v3", "ultra_fbw_plan_pt_mk_v2", "ultra_fbw_plan_state"];
-      const APP_VERSION = "v4.3 · PWA";
+      const APP_VERSION = "v4.4 · PWA";
       const PLAN_START = "2026-12-08";
       const PLAN_END = "2027-03-08";
       const TABS = ["today", "calendar", "gym", "diet", "metrics"];
@@ -1155,6 +1157,258 @@
         }
       };
 
+      const RECIPE_STEPS = {
+  "Owocowa owsianka z serkiem wiejskim i masłem orzechowym": [
+    "Wsyp płatki owsiane górskie do rondelka, zalej mlekiem 1,5% i zagotuj na małym ogniu (ok. 3–4 min), mieszając, aż zgęstnieją. Alternatywnie zalej gorącym mlekiem i odstaw pod przykryciem na 5 min.",
+    "Dodaj cynamon oraz mrożone borówki (ciepło płatków szybko je rozmrozi).",
+    "Przełóż owsiankę do miseczki, lekko przestudź, a następnie wmieszaj lub połóż na wierzchu serek wiejski oraz masło orzechowe."
+  ],
+  "Soczysta pierś z kurczaka z ziemniakami i fasolką szparagową": [
+    "Ziemniaki obierz, pokrój w równe kawałki i ugotuj w lekko osolonej wodzie do miękkości (ok. 15–20 min). Na ostatnie 6–7 min dorzuć do tego samego garnka (lub osobno) mrożoną fasolkę szparagową.",
+    "Pierś z kurczaka oczyść, przekrój wzdłuż na cieńsze filety (lub w kostkę, jeśli robisz 3 porcje do pudełek), dopraw solą, pieprzem i słodką papryką (bez czosnku pod refluks).",
+    "Smaż mięso na rozgrzanym oleju rzepakowym po 4–5 min z każdej strony pod przykryciem, żeby pozostało soczyste.",
+    "Opcjonalnie (gdy nie masz zgagi): na małej patelni rozpuść masło i krótko zarumień bułkę tartą, polej fasolkę. Posyp całość świeżym koperkiem. Przy gotowaniu na 3 dni podziel równo mięso i fasolkę, a ziemniaki odmierz pod dzień HC/MC/LC."
+  ],
+  "Kanapki z pastą z jajka i serka wiejskiego": [
+    "Ugotuj 2 jajka na twardo (ok. 8–9 min od zagotowania wody), przelej zimną wodą i obierz.",
+    "Serek wiejski odsącz lekko ze śmietanki, wrzuć do miseczki z jajkami i rozgnieć widelcem na pastę. Dopraw szczyptą soli i pieprzu.",
+    "Kromki chleba żytniego razowego cienko posmaruj masłem, wyłóż roszponkę, pastę jajeczno-serkową i podaj ze świeżym ogórkiem pokrojonym w plastry."
+  ],
+  "Kanapka z pastą z makreli oraz jajka (Omega-3)": [
+    "Ugotuj jajko na twardo (8–9 min), ostudź, obierz i drobno posiekaj lub rozgnieć widelcem.",
+    "Makrelę wędzoną dokładnie obierz ze skóry i ości, przełóż do miseczki, dodaj jajko oraz jogurt naturalny 2% i wymieszaj na gładką pastę (dopraw pieprzem).",
+    "Na kromkach chleba żytniego rozsmaruj pastę, a obok podaj pokrojonego w słupki świeżego ogórka i czerwoną paprykę."
+  ],
+  "Pulpety z indyka w sosie koperkowym z kuskusem": [
+    "Mięso mielone z indyka wymieszaj w misce z majerankiem, solą, pieprzem i częścią posiekanego koperku (bez cebuli i czosnku pod refluks). Zwilżonymi dłońmi uformuj małe pulpety (ok. 4–5 szt. na porcję).",
+    "Obsmaż pulpety krótko na oleju rzepakowym z obu stron (ok. 3 min), żeby się ścięły.",
+    "Zalej mięso bulionem warzywnym, dorzuć pokrojoną w cienkie półplasterki marchewkę i duś pod przykryciem ok. 12–15 min. Na ostatnie 5 min dodaj mrożony groszek.",
+    "Śmietankę 12% wymieszaj dokładnie z mąką pszenną i 2 łyżkami gorącego sosu (hartowanie), wlej do garnka, zagotuj przez 1–2 min do zgęstnienia i wsyp resztę koperku.",
+    "Kuskus wsyp do miseczki, zalej wrzątkiem ok. 1 cm ponad poziom kaszy, przykryj na 5 min i spulchnij widelcem. Podawaj z pulpetami i sosem."
+  ],
+  "Makaron na słodko z serkiem wiejskim i borówkami": [
+    "Ugotuj makaron al dente w lekko osolonej wodzie według czasu na opakowaniu (zwykle 7–9 min), następnie odcedź.",
+    "Ciepły (ale nie wrzący) makaron wymieszaj w misce z serkiem wiejskim, erytrolem i mrożonymi borówkami (możesz je wcześniej przelać wrzątkiem na sitku, żeby szybciej puściły sok).",
+    "Wierzch posyp pestkami słonecznika (możesz je krótko uprażyć na suchej patelni dla lepszego smaku)."
+  ],
+  "Jaglanka z jabłkiem oraz cynamonem": [
+    "Wsyp płatki jaglane do rondelka, zalej mlekiem 1,5% i gotuj na małym ogniu ok. 3–4 min, mieszając, aż będą kremowe.",
+    "Jabłko umyj, obierz ze skórki (łagodniej dla żołądka), pokrój w drobną kostkę lub zetrzyj na tarce i dorzuć na ostatnią minutę gotowania z cynamonem i erytrolem.",
+    "Przełóż do miseczki, dodaj skyr naturalny, masło orzechowe i posyp pestkami słonecznika."
+  ],
+  "Makaron z kurczakiem w sosie śmietanowo-ziołowym z cukinią": [
+    "Wstaw wodę na makaron i ugotuj go al dente (odlej ok. 3–4 łyżki wody z gotowania makaronu przed odcedzeniem).",
+    "Pierś z kurczaka pokrój w kostkę, dopraw solą, pieprzem i ziołami prowansalskimi. Cukinię pokrój w półplasterki.",
+    "Rozgrzej olej rzepakowy na patelni, podsmaż kurczaka przez ok. 5–6 min, dodaj cukinię i smaż kolejne 3–4 min.",
+    "Zmniejsz ogień, wlej śmietankę 12% (przy zgadze pół na pół z jogurtem 2%) oraz 2 łyżki wody z makaronu. Duś 2–3 min, wrzuć ugotowany makaron, posyp natką pietruszki i wymieszaj."
+  ],
+  "Tost z mozzarellą oraz szynką z kurczaka": [
+    "Ułóż kromki chleba żytniego razowego na blaszce z papierem do pieczenia lub w opiekaczu/na suchej patelni.",
+    "Na połowie kromek rozłóż plastry odsączonej mozzarelli light oraz szynkę z kurczaka, przykryj pozostałymi kromkami (lub zapiecz jako otwarte grzanki).",
+    "Zapiekaj 5–6 min w 180°C (lub 3–4 min w opiekaczu/na patelni pod przykryciem), aż ser się rozpuści. Podaj z pokrojonym świeżym ogórkiem."
+  ],
+  "Serek wiejski na słodko z masłem orzechowym, dżemem i owsem": [
+    "Płatki owsiane górskie wsyp do miseczki, zalej niewielką ilością wrzątku (tylko do przykrycia płatków) i odstaw na 3–4 min, aż zmiękną.",
+    "Dodaj serek wiejski, masło orzechowe oraz dżem jagodowy (lub rozgniecionego dojrzałego banana przy refluksie).",
+    "Całość dokładnie wymieszaj i gotowe."
+  ],
+  "Pieczony mintaj z ryżem i surówką z kapusty pekińskiej": [
+    "Rozgrzej piekarnik do 190°C. Jeśli używasz mrożonego mintaja, wcześniej go rozmroź i dokładnie odciśnij z nadmiaru wody na ręczniku papierowym.",
+    "Ułóż rybę w naczyniu żaroodpornym, skrop częścią oleju rzepakowego, posól, popieprz, posyp koperkiem i podlej 2–3 łyżkami wody (bez soku z cytryny pod refluks). Piecz ok. 15–18 min pod przykryciem lub w folii.",
+    "W tym czasie ugotuj ryż według instrukcji na opakowaniu (ok. 12–15 min).",
+    "Kapustę pekińską drobno poszatkuj, dodaj pokrojoną w kostkę paprykę i świeżego ogórka, wymieszaj z resztą oleju, solą i koperkiem."
+  ],
+  "Carpaccio z buraka z serkiem wiejskim i pieczywem": [
+    "Gotowane buraki (z opakowania próżniowego) pokrój w bardzo cienkie plasterki i rozłóż równomiernie na dużym talerzu.",
+    "Skrop buraki olejem rzepakowym, oprósz ziołami prowansalskimi, solą i pieprzem.",
+    "Na środku wyłóż serek wiejski, dodaj pokrojoną w drobną kostkę paprykę czerwoną oraz posiekany szczypiorek (bez czerwonej cebuli). Podaj z chlebem żytnim razowym."
+  ],
+  "Kanapka z jajkiem i szynką z kurczaka": [
+    "Ugotuj 3 jajka na twardo (8–9 min od wrzenia), ostudź w zimnej wodzie, obierz i pokrój w plastry.",
+    "Kromki chleba żytniego razowego posmaruj serkiem śmietankowym, ułóż szynkę z kurczaka oraz plastry jajek.",
+    "Posyp szczypiorkiem i podaj ze świeżym ogórkiem oraz rzodkiewką (przy zgadze pomiń rzodkiewkę)."
+  ],
+  "Kotlet z indyka z białą kaszą gryczaną i buraczkami": [
+    "Bułkę tartą namocz w 3 łyżkach wody przez 2 min, a następnie dokładnie wymieszaj z mięsem mielonym z indyka, posiekaną natką pietruszki, solą i pieprzem (bez cebuli).",
+    "Zwilżonymi dłońmi uformuj 2–3 płaskie kotlety (lub ok. 6–8 szt. przy gotowaniu na 3 dni). Smaż na oleju rzepakowym na średnim ogniu po ok. 4–5 min z każdej strony pod przykryciem.",
+    "Białą kaszę gryczaną ugotuj w lekko osolonej wodzie (ok. 12–15 min).",
+    "Gotowane buraki zetrzyj na tarce o drobnych oczkach (lub użyj gotowych tartych), podgrzej chwilę w rondelku ze szczyptą soli i erytrolu (bez soku z cytryny)."
+  ],
+  "Owsianka z masłem orzechowym i bananem": [
+    "Wsyp płatki owsiane do rondelka, zalej mlekiem 1,5% i podgrzewaj 3–4 min do zgęstnienia (lub zalej ciepłym mlekiem i odstaw na 5 min).",
+    "Przełóż do miseczki, lekko przestudź i wymieszaj ze skyrem naturalnym.",
+    "Na wierzch wyłóż pokrojonego w plasterki banana oraz masło orzechowe."
+  ],
+  "Serek wiejski z miodem, orzechami włoskimi, gruszką i waflami": [
+    "Gruszkę umyj, usuń gniazdo nasienne i pokrój w kostkę. Orzechy włoskie z grubsza posiekaj.",
+    "Przełóż serek wiejski do miseczki, dodaj gruszkę, orzechy i polej miodem (w dzień LC ogranicz miód do połowy lub użyj erytrolu).",
+    "Jedz w towarzystwie wafli ryżowych (możesz je też pokruszyć bezpośrednio do miseczki)."
+  ],
+  "Pieczony „schabowy” z piersi kurczaka z ziemniakami i surówką": [
+    "Rozgrzej piekarnik do 200°C (góra–dół) i wyłóż blachę papierem do pieczenia.",
+    "Ziemniaki obierz, pokrój w równe ósemki/łódeczki, wymieszaj z połową oleju, solą i rozmarynem, po czym rozłóż na jednej połowie blachy.",
+    "Pierś z kurczaka rozbij cienko jak na schabowego (przez folię spożywczą), dopraw solą i słodką papryką (bez czosnku). Zanurz w mleku, obtocz w bułce tartej, ułóż na drugiej połowie blachy i skrop resztą oleju.",
+    "Piecz całość razem ok. 22–25 min (w połowie czasu obróć kotleta, żeby równomiernie się zarumienił).",
+    "W międzyczasie zetrzyj na tarce marchewkę i pół jabłka, dodaj natkę pietruszki i wymieszaj (bez cytryny)."
+  ],
+  "Pasta z twarogu z czarnuszką i warzywami": [
+    "Połowę ogórka (150 g) zetrzyj na tarce o grubych oczkach i lekko odciśnij z nadmiaru wody.",
+    "Twaróg półtłusty rozgnieć widelcem z mlekiem 1,5% na kremową masę, dodaj starty ogórek, ziarna czarnuszki, sól i pieprz.",
+    "Pozostałego ogórka, paprykę czerwoną i rzodkiewkę pokrój w plastry, ułóż z roszponką na talerzu i skrop olejem rzepakowym. Podaj z pastą i chlebem żytnim."
+  ],
+  "Ryż na mleku z jagodami i masłem orzechowym": [
+    "Wsyp ryż do rondelka, zalej mlekiem 1,5% (możesz dolać 50 ml wody) i gotuj na bardzo małym ogniu pod przykryciem ok. 12–15 min, często mieszając, aż ryż będzie miękki i kremowy.",
+    "Zdejmij z ognia, lekko przestudź i wymieszaj ze skyrem naturalnym.",
+    "Na wierzch wyłóż mrożone borówki/jagody i masło orzechowe."
+  ],
+  "Płatki na mleku z gruszką, jabłkiem i skyrem": [
+    "Zagotuj mleko z płatkami owsianymi przez 3–4 min do miękkości.",
+    "Gruszkę i pół jabłka pokrój w drobną kostkę, dorzuć do ciepłych płatków z cynamonem.",
+    "Przełóż do miski, dodaj skyr naturalny oraz posiekane orzechy włoskie."
+  ],
+  "Nocna owsianka pistacjowa ze skyrem i borówkami": [
+    "Wieczorem wsyp płatki owsiane do słoika lub miski, dodaj mleko 1,5%, skyr naturalny i erytrol, dokładnie wymieszaj.",
+    "Wstaw do lodówki na całą noc (lub minimum 2–3 godziny).",
+    "Rano posyp posiekanymi pistacjami/orzechami oraz borówkami."
+  ],
+  "Pieczona owsianka z jabłkiem, cynamonem i skyrem": [
+    "Rozgrzej piekarnik do 180°C. W małym naczyniu żaroodpornym wymieszaj płatki owsiane, jajko, mleko, cynamon i połowę pokrojonego w kostkę jabłka.",
+    "Na wierzch wyłóż resztę jabłka i piecz przez 20–22 min, aż masa się zetnie i zarumieni.",
+    "Podaj ciepłą owsiankę ze skyrem naturalnym i kleksem masła orzechowego."
+  ],
+  "Omlet z pieczarkami / kurkami i chlebem razowym": [
+    "Pieczarki lub kurki oczyść, pokrój w plastry i podsmaż na oleju rzepakowym przez 4–5 min (bez cebuli i czosnku), dopraw solą i pieprzem.",
+    "W miseczce roztrzep 3 jajka z mąką pełnoziarnistą i 2 łyżkami wody.",
+    "Wylej masę jajeczną na grzyby i smaż pod przykryciem na małym ogniu ok. 4–5 min do ścięcia. Posyp szczypiorkiem i podaj z chlebem oraz świeżym ogórkiem."
+  ],
+  "Kanapka z pastą z jajka, awokado i chlebem razowym": [
+    "Ugotuj 2 jajka na twardo (8–9 min), ostudź i obierz.",
+    "Miąższ dojrzałego awokado rozgnieć widelcem razem z jajkami i odsączonym serkiem wiejskim, dopraw solą i pieprzem.",
+    "Wyłóż pastę na kromki chleba żytniego razowego i podaj z ogórkiem oraz rzodkiewką."
+  ],
+  "Jajka w koszulkach z chlebem razowym i warzywami": [
+    "W garnku zagotuj wodę (ok. 6–8 cm wysokości) ze szczyptą soli, zmniejsz ogień, aby woda tylko delikatnie mrugała.",
+    "Wbijaj jajka pojedynczo do małej filiżanki, a potem delikatnie wsuwaj je do wody (możesz zakręcić łyżką lekki wir). Gotuj 3–3,5 min, aż białko się zetnie, a żółtko zostanie płynne.",
+    "Chleb posmaruj serkiem śmietankowym, połóż szynkę z kurczaka i ugotowane jajka. Podaj z ogórkiem i papryką."
+  ],
+  "Grzanka z jajkiem sadzonym na parze i roszponką": [
+    "Kromki chleba żytniego podpiecz krótko na suchej patelni lub w tosterze.",
+    "Na patelni rozgrzej olej rzepakowy, wbij 3 jajka, dodaj 2 łyżki wody, przykryj pokrywką i ścinaj na małym ogniu ok. 3–4 min (bez przypalania spodu).",
+    "Na ciepłe grzanki wyłóż roszponkę, plastry mozzarelli light oraz jajka. Podaj ze świeżym ogórkiem."
+  ],
+  "Tosty francuskie na wytrawnie z szynką z kurczaka": [
+    "W głębokim talerzu roztrzep 2 jajka z mlekiem 1,5%, szczyptą soli i pieprzu.",
+    "Namocz krótko kromki chleba z obu stron w masie jajecznej i smaż na oleju rzepakowym po ok. 2–3 min z każdej strony na złoty kolor.",
+    "Podaj na ciepło z szynką z kurczaka, serkiem wiejskim obok oraz świeżym ogórkiem."
+  ],
+  "Bowl jogurtowy (skyr) z bananem, płatkami i orzechami": [
+    "Wyłóż skyr naturalny do głębokiej miseczki.",
+    "Dodaj płatki owsiane/jaglane błyskawiczne, pokrojonego w plastry banana oraz borówki.",
+    "Posyp posiekanymi orzechami włoskimi i skrop miodem."
+  ],
+  "Sałatka z grillowanym kurczakiem, kaszą i warzywami": [
+    "Ugotuj kaszę bulgur lub pęczak w lekko osolonej wodzie (ok. 12–15 min) i lekko przestudź.",
+    "Pierś z kurczaka pokrój w paski lub kostkę, dopraw solą, pieprzem i łagodnymi ziołami, usmaż/zgrilluj na połowie oleju (ok. 6–8 min).",
+    "W misce (lub pojemnikach na 3 dni) połącz kaszę, roszponkę, pokrojonego ogórka i paprykę, ułóż kurczaka, skrop resztą oleju i posyp pestkami słonecznika."
+  ],
+  "Sałatka z kurczakiem, kuskusem, ogórkiem i papryką": [
+    "Kuskus zalej wrzątkiem (ok. 1 cm ponad powierzchnię) ze szczyptą soli i odstaw pod przykryciem na 5 min.",
+    "Pierś z kurczaka pokrój w kostkę, dopraw łagodnymi przyprawami i usmaż na połowie oleju przez 6–8 min.",
+    "Wymieszaj spulchniony kuskus z pokrojonym ogórkiem, papryką, koperkiem i kurczakiem. Całość polej sosem z jogurtu naturalnego 2% i reszty oleju."
+  ],
+  "Pieczone udka z kurczaka (bez skóry) z burakami i kopytkami": [
+    "Rozgrzej piekarnik do 200°C. Udka z kurczaka bez kości i skóry natrzyj olejem, majerankiem, solą i pieprzem, a następnie piecz w naczyniu żaroodpornym lub rękawie ok. 25–30 min.",
+    "Kopytka wrzuć do osolonego wrzątku i gotuj ok. 2 min od momentu wypłynięcia na powierzchnię.",
+    "Gotowane buraki podgrzej krótko w rondelku ze szczyptą soli i podaj wszystko razem na talerzu."
+  ],
+  "Młode ziemniaki z piekarnika z gzikiem, kefirem i koperkiem": [
+    "Rozgrzej piekarnik do 200°C. Ziemniaki wyszoruj (lub obierz), pokrój w ćwiartki, wymieszaj z olejem i solą, piecz 25–30 min do miękkości.",
+    "W miseczce rozgnieć twaróg półtłusty z jogurtem naturalnym 2%, posiekanym koperkiem, szczypiorkiem i drobno pokrojoną rzodkiewką (bez cebuli).",
+    "Gorące ziemniaki podaj z zimnym gzikiem i szklanką kefiru do popicia."
+  ],
+  "Duszony dorsz z żurawiną i puree ziemniaczanym": [
+    "Ziemniaki obierz, pokrój i ugotuj w osolonej wodzie (ok. 18–20 min). Odcedź i utłucz na gładkie puree z ciepłym mlekiem 1,5% i masłem.",
+    "Filet z dorsza osusz, dopraw solą i koperkiem. Na patelni rozgrzej olej, ułóż rybę, podlej ok. 80 ml wody/bulionu, dorzuć suszoną żurawinę i duś pod przykryciem ok. 8–10 min (bez cytryny).",
+    "Marchewkę zetrzyj na surówkę lub ugotuj na miękko i podaj obok ryby z puree."
+  ],
+  "Zapiekany makaron ze szpinakiem i łososiem": [
+    "Rozgrzej piekarnik do 180°C. Makaron ugotuj 2 min krócej niż zaleca opakowanie (al dente) i odcedź.",
+    "Na patelni podduś krótko szpinak (2–3 min) z 2 łyżkami wody, wlej śmietankę 12% (lub jogurt 2%), dopraw solą i pieprzem.",
+    "Wymieszaj sos z makaronem oraz pokrojonym w kostkę łososiem, przełóż do naczynia żaroodpornego, posyp mozzarellą light i zapiekaj ok. 15 min."
+  ],
+  "Szwedzkie klopsiki drobiowe w łagodnym sosie z ziemniakami": [
+    "Ziemniaki obierz i wstaw do gotowania w osolonej wodzie (18–20 min).",
+    "Mięso mielone wymieszaj z namoczoną w 2 łyżkach wody bułką tartą, solą i pieprzem (bez cebuli), uformuj małe klopsiki i obsmaż krótko na oleju (3–4 min).",
+    "Wlej bulion warzywny, duś klopsiki pod przykryciem ok. 10 min, następnie dodaj śmietankę 12% i posiekany koperek, gotuj jeszcze 2 min do lekkiego zgęstnienia. Podaj z ziemniakami i świeżym ogórkiem."
+  ],
+  "Łagodny gulasz z indyka z cukinią, pieczarkami i pęczakiem": [
+    "Kaszę pęczak przepłucz i ugotuj w osolonej wodzie do miękkości (ok. 20 min).",
+    "Pierś z indyka pokrój w kostkę, dopraw solą, pieprzem i majerankiem, obsmaż na oleju rzepakowym (ok. 5 min).",
+    "Dorzuć pokrojoną w plasterki marchewkę i pieczarki, podlej 100 ml wody i duś 10 min. Następnie dodaj pokrojoną cukinię i duś kolejne 5 min.",
+    "Zdejmij z ognia, wmieszaj zahartowany jogurt naturalny 2% i podaj z pęczakiem."
+  ],
+  "Wrap z hummusem, grillowanym kurczakiem i cukinią": [
+    "Pierś z kurczaka pokrój w paski, dopraw łagodnymi ziołami i usmaż na oleju rzepakowym (ok. 6 min). Pod koniec dorzuć na 2 min pokrojoną w cienkie paski cukinię.",
+    "Placki tortilli pełnoziarnistej posmaruj klasycznym hummusem (bez ostrych dodatków).",
+    "Na środku ułóż kurczaka, cukinię oraz paski papryki i świeżego ogórka, ciasno zwiń w rulon i przekrój na pół."
+  ],
+  "Sałatka śródziemnomorska z indykiem, grzankami i ogórkiem": [
+    "Chleb żytni razowy pokrój w kostkę i podpiecz na suchej patelni lub w piekarniku (180°C, 6–8 min) na chrupiące grzanki.",
+    "Pierś z indyka pokrój w kostkę, dopraw ziołami prowansalskimi i usmaż na połowie oleju (6–7 min).",
+    "W misce ułóż roszponkę, pokrojonego ogórka, paprykę, porwaną mozzarellę light oraz ciepłego indyka. Skrop resztą oleju i posyp grzankami tuż przed jedzeniem."
+  ],
+  "Pasta z pstrąga wędzonego ze szczypiorkiem i pieczywem": [
+    "Pstrąga wędzonego dokładnie obierz ze skóry i ewentualnych ości, rozdrobnij widelcem w miseczce.",
+    "Dodaj twaróg półtłusty, jogurt naturalny 2%, posiekany szczypiorek i pieprz, utrzyj wszystko na jednolitą pastę.",
+    "Podaj z kromkami chleba żytniego razowego i plastrami świeżego ogórka."
+  ],
+  "Pasta jajeczna z ogórkiem, koperkiem i chlebem razowym": [
+    "Ugotuj 3 jajka na twardo (8–9 min), ostudź, obierz i drobno posiekaj.",
+    "Wymieszaj jajka z odsączonym serkiem wiejskim, jogurtem 2%, posiekanym koperkiem, solą i pieprzem.",
+    "Wyłóż pastę na chleb żytni razowy i zjedz ze świeżym ogórkiem."
+  ],
+  "Kanapki z szynką z kurczaka, rzodkiewką i serkiem wiejskim": [
+    "Kromki chleba żytniego razowego cienko posmaruj masłem.",
+    "Ułóż na nich plastry szynki z kurczaka, świeżego ogórka oraz rzodkiewki.",
+    "Serek wiejski zjedz osobno z kubeczka jako dopływ białka."
+  ],
+  "Jajecznica z cukinią i chlebem żytnim razowym": [
+    "Cukinię pokrój w drobną kostkę i podduś na patelni z olejem rzepakowym oraz 2 łyżkami wody przez ok. 4–5 min (bez cebuli).",
+    "Wbij 4 jajka, dopraw solą i ścinaj na małym ogniu, delikatnie mieszając do ulubionej konsystencji.",
+    "Podaj z chlebem żytnim razowym i pokrojonym świeżym ogórkiem."
+  ],
+  "Kanapka z jajkiem, awokado, serem cheddar i ogórkiem": [
+    "Ugotuj 2 jajka na twardo (8–9 min), obierz i pokrój w plastry.",
+    "Dojrzałe awokado rozgnieć na kromkach chleba żytniego (jak masło), ułóż roszponkę, ser cheddar oraz plastry jajka.",
+    "Podaj ze świeżym ogórkiem obok."
+  ],
+  "Tosty z jajkiem sadzonym na parze, awokado i roszponką": [
+    "Kromki chleba żytniego podpiecz lekko w tosterze lub na suchej patelni, posmaruj serkiem śmietankowym i obłóż plastrami awokado oraz roszponką.",
+    "Na patelni pod przykryciem zetnij 3 jajka na parze (z 2 łyżkami wody, bez ciężkiego smażenia) przez ok. 3–4 min.",
+    "Wyłóż jajka na tosty i podaj ze świeżym ogórkiem."
+  ],
+  "Sałatka z tuńczykiem w sosie własnym, ogórkiem i grzankami": [
+    "Chleb żytni pokrój w kostkę i krótko zrumień na suchej patelni (grzanki).",
+    "Tuńczyka w sosie własnym dokładnie odsącz, kukurydzę przepłucz na sitku, a ogórka i seler naciowy pokrój w kostkę.",
+    "Połącz składniki w misce, wymieszaj z jogurtem naturalnym 2%, olejem rzepakowym, solą i pieprzem. Posyp grzankami przed podaniem."
+  ],
+  "Buddha bowl z hummusem, kuskusem, marchewką i ogórkiem": [
+    "Kuskus zalej wrzątkiem (ok. 1 cm ponad kaszę), przykryj na 5 min i spulchnij widelcem.",
+    "W dużej misce ułóż obok siebie: kuskus, porcję hummusu, skyr/serek wiejski, startą lub pokrojoną w słupki marchewkę oraz świeżego ogórka.",
+    "Wierzch posyp pestkami słonecznika."
+  ],
+  "Ryż na mleku z prażonym jabłkiem, skyrem i cynamonem": [
+    "Ryż lub płatki ryżowe ugotuj na mleku 1,5% na małym ogniu do miękkości (płatki: 4–5 min; ryż: 12–15 min).",
+    "Jabłko obierz, pokrój w kostkę i duś 3–4 min w rondelku z 2 łyżkami wody oraz cynamonem (prażone jabłko jest łagodniejsze pod refluks).",
+    "Połącz ciepły ryż ze skyrem naturalnym, wyłóż na wierzch prażone jabłko i masło orzechowe."
+  ],
+  "Wysokobiałkowy serniczek na zimno ze skyru z borówkami": [
+    "Wafle ryżowe (lub płatki owsiane) pokrusz na dno miseczki lub pucharka jako spód.",
+    "W osobnym naczyniu wymieszaj gładko (lub zblenduj) skyr naturalny, twaróg półtłusty i erytrol na gęsty krem sernikowy.",
+    "Wyłóż krem na spód, udekoruj borówkami oraz posiekanymi orzechami włoskimi (najlepiej smakuje po 15 min w lodówce)."
+  ]
+};
+
       const RAW_SCHEDULE = [
         ["2026-12-08", "Faza 0: Roztrenowanie po GUR 10 km", "Wolne / Mobilność 20 min", "Mob. 20'", "rest", "LC", null, 1, 1, ""],
         ["2026-12-09", "Faza 0: Roztrenowanie po GUR 10 km", "Basen regeneracyjny (30–40 min)", "Basen 35'", "swim", "LC", null, 1, 2, ""],
@@ -1716,6 +1970,21 @@
               `;
             }).join("")}
           </ul>
+        `;
+      }
+
+      function renderRecipeStepsHtml(meal) {
+        const steps = (meal && Array.isArray(meal.steps) && meal.steps.length)
+          ? meal.steps
+          : (meal && RECIPE_STEPS[meal.title]) || [];
+        if (!steps.length) return "";
+        return `
+          <details class="box-details">
+            <summary><span>👨‍🍳 Sposób przygotowania (${steps.length} ${steps.length === 1 ? "krok" : steps.length < 5 ? "kroki" : "kroków"})</span><span>▾</span></summary>
+            <ol class="steps-list">
+              ${steps.map(st => `<li>${esc(st)}</li>`).join("")}
+            </ol>
+          </details>
         `;
       }
 
@@ -2389,6 +2658,7 @@
                       ${mExtra ? `<div class="callout callout-amber xs"><b>🏔️ Doładowanie górskie:</b> ${esc(mExtra)}</div>` : ""}
                       ${isRefluxLunch ? `<div class="callout callout-violet xs"><b>🛡️ Podział pod Refluks:</b> Porcja 1 (~400 kcal, np. 12:30) + Porcja 2 (~400 kcal za 2,5–3 h).</div>` : ""}
                       ${renderIngredientsHtml(meal, scaleKey, carbInfo.cls)}
+                      ${renderRecipeStepsHtml(meal)}
                       <div class="xs" style="padding:6px 8px;border-radius:8px;${state.modes.refluks ? "background:var(--violet-bg);border:1px solid var(--violet-bd);font-weight:700;" : "background:var(--bg-input);color:var(--text-muted);"}">
                         ${state.modes.refluks ? "🛡️ " : ""}${esc(meal.reflux)}
                       </div>
@@ -2881,6 +3151,7 @@
                   ${mExtra ? `<div class="callout callout-amber xs"><b>🏔️ Doładowanie górskie:</b> ${esc(mExtra)}</div>` : ""}
                   ${isRefluxLunch ? `<div class="callout callout-violet xs"><b>🛡️ Podział pod Refluks:</b> Porcja 1 (~400 kcal, np. 12:30) + Porcja 2 (~400 kcal za 2,5–3 h).</div>` : ""}
                   ${renderIngredientsHtml(meal, effCarb, carbMeta.cls)}
+                  ${renderRecipeStepsHtml(meal)}
                   <div class="xs" style="padding:6px 8px;border-radius:8px;${state.modes.refluks ? "background:var(--violet-bg);border:1px solid var(--violet-bd);font-weight:700;" : "background:var(--bg-input);color:var(--text-muted);"}">
                     ${state.modes.refluks ? "🛡️ " : ""}${esc(meal.reflux)}
                   </div>
@@ -4155,7 +4426,7 @@
       });
 
       window.downloadServiceWorker = function () {
-        const swCode = `const CACHE_NAME = 'ultra-fbw-v43';
+        const swCode = `const CACHE_NAME = 'ultra-fbw-v44';
 const ASSETS = ['./', './index.html'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -4211,7 +4482,7 @@ self.addEventListener('fetch', event => {
 
       if ("serviceWorker" in navigator) {
         try {
-          navigator.serviceWorker.register("./sw.js?v=4.3", { updateViaCache: "none" })
+          navigator.serviceWorker.register("./sw.js?v=4.4", { updateViaCache: "none" })
             .then(function (registration) { return registration.update().catch(function () {}); })
             .catch(function (error) { console.warn("Nie udało się zaktualizować Service Workera:", error); });
         } catch (error) { console.warn("Service Worker niedostępny:", error); }
