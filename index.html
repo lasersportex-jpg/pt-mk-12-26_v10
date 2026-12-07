@@ -2014,10 +2014,18 @@
         return res.length > 0 ? res : [d];
       }
 
+      function getShoppingScopeId(blockSpecs) {
+        return blockSpecs.map(spec => {
+          const days = getCookingBlockDays(spec.startDate);
+          return (days[0] && days[0].date) ? days[0].date : spec.startDate;
+        }).join("_");
+      }
+
       function buildAggregatedShoppingItems(blockSpecs) {
         const totals = {};
         const order = [];
         const mealKeys = ["breakfast", "lunch", "dinner"];
+        const scopeId = getShoppingScopeId(blockSpecs);
 
         blockSpecs.forEach(spec => {
           const days = getCookingBlockDays(spec.startDate);
@@ -2047,7 +2055,7 @@
           const qtyRounded = Math.round(t.qty * 10) / 10;
           const tagList = Object.keys(t.tags);
           return {
-            key: `dyn_${k.replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ_]/g, "_")}`,
+            key: `shop_${scopeId}__dyn_${k.replace(/[^a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ_]/g, "_")}`,
             text: `${t.item} (${qtyRounded} ${t.unit})`,
             tag: tagList.length > 1 ? tagList.join("+") : (tagList[0] || ""),
             isMountain: false
@@ -2056,7 +2064,7 @@
 
         if (state.modes.gory) {
           MOUNTAIN_SHOPPING_EXTRA.forEach((t, idx) => {
-            items.push({ key: `m_dyn_${idx}`, text: t, tag: "🏔️", isMountain: true });
+            items.push({ key: `shop_${scopeId}__m_dyn_${idx}`, text: t, tag: "🏔️", isMountain: true });
           });
         }
         return items;
@@ -3189,7 +3197,7 @@
                 <div class="h3">🛒 Lista zakupów ${ui.shopCombineMode ? `(6 dni: W${v.id} + W${secondId})` : `(3 dni: ${v.name})`}</div>
                 <div class="xs muted">Kupiono: ${checkedCount} / ${shoppingItems.length}${hasAnySwapInBlock ? " • 🔄 Przeliczono po podmianie" : ""}${state.modes.gory ? " • +Góry" : ""}</div>
               </div>
-              <button type="button" class="btn btn-sm" onclick="clearShoppingAll()">Wyczyść</button>
+              <button type="button" class="btn btn-sm" onclick="clearShoppingAll('${esc(getShoppingScopeId(blockSpecs))}')">Wyczyść</button>
             </div>
 
             <div class="grid-2">
@@ -4206,7 +4214,15 @@
       window.setShopCombine = function (on) { ui.shopCombineMode = on; renderAll(); };
       window.setShopSecondVar = function (id) { ui.shopSecondVar = id; renderAll(); };
       window.toggleShopItem = function (key) { state.shoppingChecked[key] = !state.shoppingChecked[key]; saveState(); renderAll(); };
-      window.clearShoppingAll = function () { state.shoppingChecked = {}; saveState(); renderAll(); showToast("Wyczyszczono odhaczone pozycje zakupów"); };
+      window.clearShoppingAll = function (scopeId) {
+        if (scopeId) {
+          const prefix = `shop_${scopeId}__`;
+          Object.keys(state.shoppingChecked).forEach(k => { if (k.startsWith(prefix)) delete state.shoppingChecked[k]; });
+        } else {
+          state.shoppingChecked = {};
+        }
+        saveState(); renderAll(); showToast("Wyczyszczono odhaczone pozycje dla tej listy");
+      };
       window.addCustomShop = function () {
         const inp = document.getElementById("customShopInp");
         const txt = inp ? inp.value.trim() : "";
