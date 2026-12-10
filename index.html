@@ -1728,7 +1728,7 @@
         warmupTimer: { total: 900, remaining: 900, running: false, interval: null },
         restTimer: { total: 90, remaining: 90, running: false, interval: null },
         cadence: { running: false, bpm: 165, interval: null },
-        cooldownTimer: { stepIdx: 0, remaining: COOLDOWN_STEPS[0].duration, running: false, interval: null },
+        cooldownTimer: { stepIdx: 0, remaining: COOLDOWN_STEPS[0].duration, phase: "work", running: false, interval: null },
         comparePose: "front",
         compareLeft: "baseline",
         compareRight: "latest",
@@ -4265,16 +4265,18 @@
       function renderCooldownBody() {
         const cd = ui.cooldownTimer;
         const step = COOLDOWN_STEPS[cd.stepIdx];
-        const pct = Math.round((cd.remaining / step.duration) * 100);
+        const isPrep = cd.phase === "prep";
+        const totalDur = isPrep ? 5 : step.duration;
+        const pct = Math.round((cd.remaining / totalDur) * 100);
         document.getElementById("cooldownModalBody").innerHTML = `
           <div class="stack-sm">
             <div class="row xs muted">
               <span>Etap ${cd.stepIdx + 1} / ${COOLDOWN_STEPS.length}</span>
-              <span class="badge badge-indigo">${esc(step.target)}</span>
+              <span class="badge ${isPrep ? "badge-mc" : "badge-indigo"}">${isPrep ? "⏱ Zmiana pozycji (5 s)" : esc(step.target)}</span>
             </div>
-            <div class="card-sub stack-sm" style="text-align:center;">
-              <div class="h3">${esc(step.title)}</div>
-              <div class="timer-big" style="color:var(--indigo);">${fmtMMSS(cd.remaining)}</div>
+            <div class="card-sub stack-sm" style="text-align:center;${isPrep ? "border-color:var(--amber-bd);" : ""}">
+              <div class="h3">${isPrep ? "Przygotuj się: " : ""}${esc(step.title)}</div>
+              <div class="timer-big" style="color:${isPrep ? "var(--amber)" : "var(--indigo)"};">${fmtMMSS(cd.remaining)}</div>
               <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
               <p class="xs muted">${esc(step.cue)}</p>
             </div>
@@ -4292,22 +4294,29 @@
         const n = ui.cooldownTimer.stepIdx + delta;
         if (n >= 0 && n < COOLDOWN_STEPS.length) {
           stopTmr(ui.cooldownTimer); ui.cooldownTimer.running = false;
-          ui.cooldownTimer.stepIdx = n; ui.cooldownTimer.remaining = COOLDOWN_STEPS[n].duration;
+          ui.cooldownTimer.stepIdx = n; ui.cooldownTimer.phase = "work"; ui.cooldownTimer.remaining = COOLDOWN_STEPS[n].duration;
           renderCooldownBody();
         }
       };
       window.toggleCooldownTimer = function () {
         const cd = ui.cooldownTimer;
         if (cd.running) { stopTmr(cd); cd.running = false; renderCooldownBody(); return; }
-        if (cd.remaining <= 0) cd.remaining = COOLDOWN_STEPS[cd.stepIdx].duration;
+        if (cd.remaining <= 0) { cd.phase = "work"; cd.remaining = COOLDOWN_STEPS[cd.stepIdx].duration; }
         cd.running = true;
         cd.interval = setInterval(() => {
           cd.remaining--;
           if (cd.remaining <= 0) {
-            beep(720, 0.2, 2);
-            if (cd.stepIdx < COOLDOWN_STEPS.length - 1) {
-              cd.stepIdx++; cd.remaining = COOLDOWN_STEPS[cd.stepIdx].duration;
+            if (cd.phase === "prep") {
+              beep(880, 0.2, 1);
+              cd.phase = "work";
+              cd.remaining = COOLDOWN_STEPS[cd.stepIdx].duration;
+            } else if (cd.stepIdx < COOLDOWN_STEPS.length - 1) {
+              beep(720, 0.18, 2);
+              cd.stepIdx++;
+              cd.phase = "prep";
+              cd.remaining = 5;
             } else {
+              beep(720, 0.2, 3);
               cd.remaining = 0; cd.running = false; stopTmr(cd);
               showToast("Cool-down ukończony! Lędźwie dziękują 🧘");
             }
