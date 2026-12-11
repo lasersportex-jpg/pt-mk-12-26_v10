@@ -8,12 +8,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ultra & FBW" />
-  <meta name="description" content="Ultra & FBW Plan v4.7 — 13-tygodniowy plan PT_MK_08-12-2026" />
-  <title>Ultra &amp; FBW Plan · v4.7 · PWA</title>
+  <meta name="description" content="Ultra & FBW Plan v4.8 — 13-tygodniowy plan PT_MK_08-12-2026" />
+  <title>Ultra &amp; FBW Plan · v4.8 · PWA</title>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Cpath d='M16 74 L42 28 L57 54 L68 36 L85 74 Z' fill='none' stroke='%2310b981' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='74' cy='22' r='7' fill='%23f43f5e'/%3E%3C/svg%3E" />
 
-  <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Ultra%20%26%20FBW%20Plan%20PWA%20v4.7%22%2C%22short_name%22%3A%22Ultra%20%26%20FBW%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%25230f172a%27%2F%253E%253Cpath%20d%3D%27M16%2074%20L42%2028%20L57%2054%20L68%2036%20L85%2074%20Z%27%20fill%3D%27none%27%20stroke%3D%27%252310b981%27%20stroke-width%3D%277%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%253E%253Ccircle%20cx%3D%2774%27%20cy%3D%2722%27%20r%3D%277%27%20fill%3D%27%2523f43f5e%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Ultra%20%26%20FBW%20Plan%20PWA%20v4.8%22%2C%22short_name%22%3A%22Ultra%20%26%20FBW%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%25230f172a%27%2F%253E%253Cpath%20d%3D%27M16%2074%20L42%2028%20L57%2054%20L68%2036%20L85%2074%20Z%27%20fill%3D%27none%27%20stroke%3D%27%252310b981%27%20stroke-width%3D%277%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%253E%253Ccircle%20cx%3D%2774%27%20cy%3D%2722%27%20r%3D%277%27%20fill%3D%27%2523f43f5e%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
 
   <style>
     :root {
@@ -409,7 +409,7 @@
           <div class="brand-logo" aria-hidden="true">⛰️</div>
           <div class="brand-title">
             <span>Ultra &amp; FBW</span>
-            <span class="ver-badge">v4.7 · PWA</span>
+            <span class="ver-badge">v4.8 · PWA</span>
           </div>
         </div>
         <div class="header-actions">
@@ -444,6 +444,19 @@
     </div>
   </div>
 
+  <div id="biedronkaModal" class="modal-backdrop no-swipe" onclick="if(event.target===this) closeBiedronkaModal()">
+    <div class="modal-box">
+      <div class="row" style="margin-bottom:10px;">
+        <div>
+          <div class="label-xs" style="color:var(--amber);">Zapomniałem pudełek · Praca</div>
+          <div class="h2">🐞 Awaryjna Biedronka</div>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeBiedronkaModal()">✕</button>
+      </div>
+      <div id="biedronkaModalBody"></div>
+    </div>
+  </div>
+
   <div id="confirmModal" class="modal-backdrop no-swipe" onclick="if(event.target===this) closeConfirmModal()">
     <div class="modal-box" style="max-width:380px;align-self:center;">
       <div class="h2" id="confirmTitle" style="margin-bottom:6px;">Potwierdzenie</div>
@@ -468,7 +481,7 @@
             "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#0f172a'/><path d='M16 74 L42 28 L57 54 L68 36 L85 74 Z' fill='none' stroke='#10b981' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/><circle cx='74' cy='22' r='7' fill='#f43f5e'/></svg>"
           );
           const manifestObj = {
-            name: "Ultra & FBW Plan PWA v4.7",
+            name: "Ultra & FBW Plan PWA v4.8",
             short_name: "Ultra & FBW",
             display: "standalone",
             orientation: "portrait",
@@ -485,7 +498,7 @@
 
       const STORAGE_KEY = "ultra_fbw_plan_state_v2";
       const LEGACY_KEYS = ["ultra_fbw_plan_pt_mk_v3", "ultra_fbw_plan_pt_mk_v2", "ultra_fbw_plan_state"];
-      const APP_VERSION = "v4.7 · PWA";
+      const APP_VERSION = "v4.8 · PWA";
       const PLAN_START = "2026-12-08";
       const PLAN_END = "2027-03-08";
       const TABS = ["today", "calendar", "gym", "diet", "metrics"];
@@ -547,6 +560,122 @@
         "🏔️ [Doładowanie górskie] Elektrolity (tabletki / saszetki)",
         "🏔️ [Doładowanie górskie] Dodatkowe węgle: ryż / ziemniaki / makaron (+150 g)"
       ];
+
+      const EMERGENCY_BIEDRONKA = {
+        breakfast: [
+          {
+            id: "eb_b1", mode: "micro", title: "Ciepła owsianka z mikrofali ze skyrem, bananem i orzechami",
+            time: "3 min · 🔥 Mikrofala", kcalHC: 785, macros: "B: 47 g | T: 22 g | W: 100 g",
+            prep: "Wsyp płatki błyskawiczne do kubka/miski, zalej mlekiem i podgrzej 2 min w mikrofali (600–800 W). Lekko przestudź, dodaj Skyr, pokrojonego banana i orzechy.",
+            reflux: "Bardzo łagodne, ciepłe śniadanie — owies i banan osłaniają żołądek.",
+            ingredients: [
+              { name: "Płatki owsiane błyskawiczne", carbScale: { HC: "60 g", MC: "45 g", LC: "30 g" }, mAdd: "+25 g" },
+              { name: "Mleko 1,5% (do podgrzania w mikrofali)", carbScale: { HC: "200 ml", MC: "150 ml", LC: "120 ml" } },
+              { name: "Skyr naturalny (2 kubeczki)", amount: "300 g" },
+              { name: "Banan", carbScale: { HC: "120 g (1 szt.)", MC: "120 g (1 szt.)", LC: "60 g (0,5 szt.)" }, mAdd: "+1 szt." },
+              { name: "Orzechy włoskie / nerkowce", amount: "25 g" }
+            ]
+          },
+          {
+            id: "eb_b2", mode: "cold", title: "2× Skyr naturalny z bananem, waflami ryżowymi i orzechami",
+            time: "2 min · ❄️ Na zimno", kcalHC: 765, macros: "B: 46 g | T: 21 g | W: 98 g",
+            prep: "Zero sprzętu — zjedz 2× Skyr z pokruszonymi waflami ryżowymi, bananem i garścią orzechów.",
+            reflux: "Bez smażenia i kwaśnych dodatków; bezpieczne przed popołudniowym treningiem.",
+            ingredients: [
+              { name: "Wafle ryżowe naturalne", carbScale: { HC: "40 g (4 szt.)", MC: "30 g (3 szt.)", LC: "20 g (2 szt.)" }, mAdd: "+2 szt." },
+              { name: "Banany (lub 1 banan + 1 gruszka)", carbScale: { HC: "240 g (2 szt.)", MC: "180 g (1,5 szt.)", LC: "120 g (1 szt.)" } },
+              { name: "Skyr naturalny (2 kubeczki)", amount: "300 g" },
+              { name: "Orzechy włoskie lub nerkowce", amount: "30 g" }
+            ]
+          },
+          {
+            id: "eb_b3", mode: "cold", title: "Grahamki z chudą piersią drobiową i serkiem wiejskim",
+            time: "3 min · ❄️ Na zimno", kcalHC: 780, macros: "B: 54 g | T: 18 g | W: 98 g",
+            prep: "Bułki z pieczoną piersią z kurczaka/indyka (Kraina Wędlin Nature) + Serek wiejski z kubeczka i świeży ogórek.",
+            reflux: "Szybki zestaw wytrawny bez masła, majonezu i cebuli.",
+            ingredients: [
+              { name: "Bułka grahamka lub żytnia", carbScale: { HC: "140 g (2 szt.)", MC: "105 g (1,5 szt.)", LC: "70 g (1 szt.)" }, mAdd: "+1 szt." },
+              { name: "Pierś z kurczaka/indyka pieczona (Kraina Wędlin Nature)", amount: "100 g" },
+              { name: "Serek wiejski naturalny", amount: "200 g" },
+              { name: "Ogórek świeży lub mini marchewki", amount: "150 g" }
+            ]
+          }
+        ],
+        lunch: [
+          {
+            id: "eb_l1", mode: "micro", title: "Gotowiec wysokobiałkowy z mikrofali (GoActive / Nasze Smaki) + Skyr",
+            time: "4 min · 🔥 Mikrofala", kcalHC: 790, macros: "B: 52 g | T: 18 g | W: 102 g",
+            prep: "Wybierz z lodówki danie z kurczakiem/indykiem w łagodnym sosie (koperkowy, pieczarkowy, ziołowy, śmietanowy). Nakłuj folię, grzej 3–4 min. Białko dobij kubeczkiem Skyru.",
+            reflux: "OMINAJ gotowce z sosem pomidorowym, curry, chilli, słodko-kwaśnym i czosnkowym!",
+            ingredients: [
+              { name: "Gotowe danie z kurczakiem/indykiem (GoActive / Nasze Smaki, ~400–450 g)", carbScale: { HC: "100% porcji + banan", MC: "100% porcji", LC: "Całe mięso + 1/2 węgli" }, mAdd: "+banan/bułka" },
+              { name: "Skyr naturalny (do dobicia białka)", amount: "150 g" },
+              { name: "Mini marchewki lub ogórek świeży", amount: "150 g" }
+            ]
+          },
+          {
+            id: "eb_l2", mode: "micro", title: "Ryż z mikrofali (saszetka 2 min) + gotowy pieczony kurczak + awokado",
+            time: "3 min · 🔥 Mikrofala", kcalHC: 805, macros: "B: 54 g | T: 22 g | W: 95 g",
+            prep: "Podgrzej gotowy ryż basmati/jaśminowy (2 min w mikrofali) oraz pieczonego fileta z kurczaka z lodówki (1 min). Dodaj pół awokado, szczyptę soli i świeżego ogórka.",
+            reflux: "Najczystszy skład ze wszystkich opcji sklepowych — 100% bezpieczny pod refluks i przed treningiem.",
+            ingredients: [
+              { name: "Gotowy ryż do mikrofali (basmati / biały, op. 250 g)", carbScale: { HC: "250 g (całe op.)", MC: "190 g (3/4 op.)", LC: "125 g (1/2 op.)" }, mAdd: "+1 banan" },
+              { name: "Gotowy pieczony filet z piersi kurczaka (lodówka)", amount: "180–200 g" },
+              { name: "Awokado (lub 1 łyżka oliwy)", amount: "70 g (0,5 szt.)" },
+              { name: "Ogórek świeży + roszponka", amount: "150 g + 40 g" }
+            ]
+          },
+          {
+            id: "eb_l3", mode: "micro", title: "Łagodna zupa z mikrofali (krem/jarzynowa) + grahamka + serek/kurczak",
+            time: "4 min · 🔥 Mikrofala", kcalHC: 760, macros: "B: 48 g | T: 20 g | W: 94 g",
+            prep: "Wybierz chłodzoną zupę krem z dyni, brokułów lub jarzynową (bez pomidorowej i ostrych!). Podgrzej 3 min. Zjedz z grahamką i wędliną/serkiem wiejskim dla pełnej puli białka.",
+            reflux: "Ciepła, lekkostrawna zupa świetnie sprawdza się przy wrażliwym żołądku (tryb Refluks).",
+            ingredients: [
+              { name: "Zupa chłodzona z lodówki (dynia / brokuł / jarzynowa)", amount: "400–450 ml" },
+              { name: "Bułka grahamka lub żytnia", carbScale: { HC: "140 g (2 szt.)", MC: "105 g (1,5 szt.)", LC: "70 g (1 szt.)" } },
+              { name: "Serek wiejski (200 g) + chuda pierś drobiowa (80 g)", amount: "200 g + 80 g" }
+            ]
+          },
+          {
+            id: "eb_l4", mode: "cold", title: "Obiad na zimno: grahamki + pierś drobiowa + mozzarella light / serek",
+            time: "3 min · ❄️ Na zimno", kcalHC: 800, macros: "B: 55 g | T: 17 g | W: 102 g",
+            prep: "Awaryjna wersja bez mikrofali: bułki z pieczoną piersią drobiową, kulką mozzarelli light (lub serkiem wiejskim), warzywami i bananem przed siłownią.",
+            reflux: "Pamiętaj o odstępie min. 2–2,5 h między obiadem a treningiem.",
+            ingredients: [
+              { name: "Bułka grahamka lub żytnia", carbScale: { HC: "140 g (2 szt.)", MC: "105 g (1,5 szt.)", LC: "70 g (1 szt.)" } },
+              { name: "Pierś z kurczaka/indyka pieczona (Kraina Wędlin Nature)", amount: "100–120 g" },
+              { name: "Serek wiejski (200 g) lub Mozzarella light (125 g)", amount: "1 op." },
+              { name: "Ogórek / mini marchewki + banan (tylko HC/MC)", carbScale: { HC: "150 g + 1 banan", MC: "150 g + 0,5 banana", LC: "150 g (bez banana)" } }
+            ]
+          }
+        ],
+        dinner: [
+          {
+            id: "eb_d1", mode: "micro", title: "Ciepłe bułki z mozzarellą light i szynką drobiową z mikrofali",
+            time: "2 min · 🔥 Mikrofala", kcalHC: 780, macros: "B: 45 g | T: 22 g | W: 98 g",
+            prep: "Przekrój bułki, włóż plastry odsączonej mozzarelli light i chudą szynkę z kurczaka, podgrzej 45–60 s w mikrofali do rozpuszczenia sera. Podaj ze świeżym ogórkiem.",
+            reflux: "Bez ketchupu i sosów; zachowaj 2,5–3 h odstępu przed snem.",
+            ingredients: [
+              { name: "Bułka żytnia lub grahamka", carbScale: { HC: "150 g (2 szt.)", MC: "110 g (1,5 szt.)", LC: "75 g (1 szt.)" } },
+              { name: "Mozzarella kulka light", amount: "125 g (1 szt.)" },
+              { name: "Szynka z kurczaka (chuda)", amount: "60 g" },
+              { name: "Ogórek świeży", amount: "160 g" }
+            ]
+          },
+          {
+            id: "eb_d2", mode: "cold", title: "Sałatka z tuńczykiem w sosie własnym, serkiem wiejskim i grahamką",
+            time: "3 min · ❄️ Na zimno", kcalHC: 775, macros: "B: 58 g | T: 14 g | W: 98 g",
+            prep: "Odsącz tuńczyka w sosie własnym, wymieszaj w misce z serkiem wiejskim, roszponką i pokrojonym ogórkiem. Zjedz z grahamką.",
+            reflux: "Wybieraj wyłącznie tuńczyka w sosie własnym (nie w oleju) i omijaj surową cebulę.",
+            ingredients: [
+              { name: "Bułka grahamka lub żytnia", carbScale: { HC: "140 g (2 szt.)", MC: "105 g (1,5 szt.)", LC: "70 g (1 szt.)" } },
+              { name: "Tuńczyk w sosie własnym (odsączony)", amount: "130 g (1 puszka)" },
+              { name: "Serek wiejski naturalny", amount: "200 g" },
+              { name: "Roszponka + ogórek świeży", amount: "50 g + 150 g" }
+            ]
+          }
+        ]
+      };
 
       const BACKUP_RECIPES = {
         breakfast: [
@@ -1730,6 +1859,7 @@
         restTimer: { total: 90, remaining: 90, running: false, interval: null },
         cadence: { running: false, bpm: 165, interval: null },
         cooldownTimer: { stepIdx: 0, remaining: COOLDOWN_STEPS[0].duration, phase: "work", running: false, interval: null },
+        biedronka: { slot: "lunch", mode: "all" },
         comparePose: "front",
         compareLeft: "baseline",
         compareRight: "latest",
@@ -2903,7 +3033,10 @@
 
                     ${isFormOpen ? `
                       <div class="card stack-sm" style="margin-top:4px;border-color:var(--violet-bd);">
-                        <div class="label-xs" style="color:var(--violet);">Posiłek poza planem (${mealNames[mk]})</div>
+                        <div class="row" style="gap:6px;">
+                          <div class="label-xs" style="color:var(--violet);">Posiłek poza planem (${mealNames[mk]})</div>
+                          <button type="button" class="btn btn-sm btn-amber" style="min-height:28px;padding:2px 8px;font-size:11px;" onclick="openBiedronkaModal('${mk}')">🐞 Biedronka (Mikrofala)</button>
+                        </div>
                         <div class="grid-3">
                           ${["light", "normal", "heavy"].map(sz => `
                             <button type="button" class="btn btn-sm ${(off && off.size === sz) || (!off && sz === "normal") ? "btn-violet" : ""}" onclick="setTempOffSize('${mk}','${sz}')">
@@ -2935,7 +3068,10 @@
                 </div>
               ` : ""}
 
-              <button type="button" class="btn" onclick="openDietVariant(${day.variant})">🛒 Lista zakupów na 3 / 6 dni (${variant.name}) →</button>
+              <div class="grid-2">
+                <button type="button" class="btn btn-sm" style="width:100%;" onclick="openDietVariant(${day.variant})">🛒 Zakupy (${variant.name})</button>
+                <button type="button" class="btn btn-sm btn-amber" style="width:100%;" onclick="openBiedronkaModal('lunch')">🐞 Awaryjna Biedronka</button>
+              </div>
             `}
           </div>
         `;
@@ -3341,6 +3477,14 @@
                 return `<button type="button" class="btn btn-sm ${effCarb === lvl ? cm.cls : ""}" onclick="setDietPreviewCarb('${lvl}')">${cm.label}</button>`;
               }).join("")}
             </div>
+          </div>
+
+          <div class="card row" style="border-color:var(--amber-bd);background:linear-gradient(135deg, var(--amber-bg), var(--card));">
+            <div>
+              <div class="h3">🐞 Awaryjna Biedronka (Praca)</div>
+              <div class="xs muted">Zapomniałeś pudełek? Gotowce do 🔥 mikrofali i ❄️ na zimno (skalowane pod ${effCarb})</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-amber" onclick="openBiedronkaModal('lunch')">Otwórz →</button>
           </div>
 
           <div class="stack">
@@ -4369,6 +4513,109 @@
         renderCooldownBody();
       };
 
+      function renderBiedronkaBody() {
+        const box = document.getElementById("biedronkaModalBody");
+        if (!box) return;
+        const rawDay = SCHEDULE_MAP[ui.selectedDate] || SCHEDULE[0];
+        const day = getEffectiveDay(rawDay);
+        const effCarb = getEffectiveCarb(day);
+        const scaleKey = state.modes.gory ? "HC" : effCarb.scale;
+        const carbInfo = CARB_INFO[scaleKey] || CARB_INFO.HC;
+        const slot = ui.biedronka.slot || "lunch";
+        const mode = ui.biedronka.mode || "all";
+        const slotNames = { breakfast: "Śniadanie", lunch: "Obiad", dinner: "Kolacja" };
+
+        const allItems = EMERGENCY_BIEDRONKA[slot] || [];
+        const filtered = mode === "all" ? allItems : allItems.filter(it => it.mode === mode);
+
+        box.innerHTML = `
+          <div class="stack-sm">
+            <div class="callout callout-amber xs row" style="justify-content:space-between;">
+              <span>Dzień: <b>${fmtShortDate(day.date)}</b> · Skala węgli:</span>
+              <span class="badge ${state.modes.gory ? "badge-mc" : carbInfo.cls}">${state.modes.gory ? "🏔️ HC + Góry" : carbInfo.label}</span>
+            </div>
+
+            <div class="grid-3">
+              ${["breakfast", "lunch", "dinner"].map(sk => `
+                <button type="button" class="btn btn-sm ${slot === sk ? "btn-primary" : ""}" onclick="setBiedronkaFilter('slot','${sk}')">${slotNames[sk]}</button>
+              `).join("")}
+            </div>
+
+            <div class="grid-3">
+              <button type="button" class="pill ${mode === "all" ? "on-ok" : ""}" style="min-height:32px;padding:4px 6px;font-size:11px;" onclick="setBiedronkaFilter('mode','all')">Wszystkie</button>
+              <button type="button" class="pill ${mode === "micro" ? "on-warn" : ""}" style="min-height:32px;padding:4px 6px;font-size:11px;" onclick="setBiedronkaFilter('mode','micro')">🔥 Mikrofala</button>
+              <button type="button" class="pill ${mode === "cold" ? "on-ok" : ""}" style="min-height:32px;padding:4px 6px;font-size:11px;" onclick="setBiedronkaFilter('mode','cold')">❄️ Na zimno</button>
+            </div>
+
+            ${filtered.length === 0 ? `<div class="card-sub xs muted" style="text-align:center;">Brak opcji dla tego filtra — kliknij „Wszystkie”.</div>` : filtered.map(it => {
+              const estKcal = Math.round(it.kcalHC * carbInfo.factor);
+              return `
+                <div class="card-sub stack-sm" style="${it.mode === "micro" ? "border-color:var(--amber-bd);" : ""}">
+                  <div class="row-wrap" style="justify-content:space-between;">
+                    <span class="badge ${it.mode === "micro" ? "badge-mc" : "badge-sky"}">${esc(it.time)}</span>
+                    <span class="xs muted">~${estKcal} kcal (${scaleKey})</span>
+                  </div>
+                  <div style="font-weight:800;">${esc(it.title)}</div>
+                  <div class="xs muted">${esc(it.macros)}</div>
+                  ${renderIngredientsHtml(it, scaleKey, carbInfo.cls)}
+                  <div class="xs" style="padding:6px 8px;border-radius:8px;background:var(--bg-input);">
+                    <b>⚡ Szybki montaż:</b> ${esc(it.prep)}
+                  </div>
+                  <div class="xs" style="padding:6px 8px;border-radius:8px;background:var(--violet-bg);border:1px solid var(--violet-bd);">
+                    🛡️ ${esc(it.reflux)}
+                  </div>
+                  <button type="button" class="btn btn-sm btn-primary" onclick="logBiedronkaMeal('${day.date}','${slot}','${it.id}')">✅ Zapisz jako ${slotNames[slot]} na ${fmtShortDate(day.date)}</button>
+                </div>
+              `;
+            }).join("")}
+
+            <details class="box-details">
+              <summary><span>🛡️ Zasada 3 klocków + Czerwona lista (Refluks)</span><span>▾</span></summary>
+              <div class="stack-sm xs">
+                <div><b>1. Białko (45–50 g):</b> 2× Skyr naturalny (300 g) • Serek wiejski (200 g) + 100 g piersi drobiowej • gotowy pieczony filet z kurczaka (180–200 g) • tuńczyk w sosie własnym + serek/skyr.</div>
+                <div><b>2. Węgle pod dzień:</b> 🔴 HC: 2 grahamki lub całe op. ryżu 250 g • 🟡 MC: 1,5 grahamki lub 3/4 ryżu • 🟢 LC: 1 grahamka lub 1/2 ryżu.</div>
+                <div><b>3. Bezpieczne warzywa/owoce:</b> ogórek świeży, mini marchewki, roszponka, banan, gruszka, borówki.</div>
+                <div class="callout callout-rose xs"><b>🚫 Unikaj w Biedronce (refluks + kalorie):</b> gotowce z sosem pomidorowym, curry, chilli i czosnkiem; kabanosy; pasztety; drożdżówki/pączki; sałatki z majonezem i surową cebulą; jogurty cytrusowe i czekoladowe.</div>
+              </div>
+            </details>
+          </div>
+        `;
+      }
+
+      window.openBiedronkaModal = function (slot) {
+        if (slot && EMERGENCY_BIEDRONKA[slot]) ui.biedronka.slot = slot;
+        const modal = document.getElementById("biedronkaModal");
+        if (modal) modal.classList.add("open");
+        renderBiedronkaBody();
+      };
+      window.closeBiedronkaModal = function () {
+        const modal = document.getElementById("biedronkaModal");
+        if (modal) modal.classList.remove("open");
+      };
+      window.setBiedronkaFilter = function (field, val) {
+        ui.biedronka[field] = val;
+        renderBiedronkaBody();
+      };
+      window.logBiedronkaMeal = function (iso, slot, itemId) {
+        const list = EMERGENCY_BIEDRONKA[slot] || [];
+        const item = list.find(x => x.id === itemId);
+        if (!item) return;
+        const day = getEffectiveDay(SCHEDULE_MAP[iso] || SCHEDULE[0]);
+        const effCarb = getEffectiveCarb(day);
+        const scaleKey = state.modes.gory ? "HC" : effCarb.scale;
+        if (!state.offPlanMeals[iso]) state.offPlanMeals[iso] = {};
+        state.offPlanMeals[iso][slot] = {
+          size: scaleKey === "LC" ? "light" : "normal",
+          tags: ["OK dla żołądka ✅"],
+          note: `Biedronka (${item.mode === "micro" ? "Mikrofala" : "Na zimno"}): ${item.title}`
+        };
+        ui.openOffPlanMeal = null;
+        saveState();
+        window.closeBiedronkaModal();
+        renderAll();
+        showToast("Zapisano posiłek z Awaryjnej Biedronki ✅");
+      };
+
       window.openDietVariant = function (vId) {
         ui.activeDietVar = vId;
         ui.openSwapMeal = null;
@@ -4663,7 +4910,7 @@
       });
 
       window.downloadServiceWorker = function () {
-        const swCode = `const CACHE_NAME = 'ultra-fbw-v47';
+        const swCode = `const CACHE_NAME = 'ultra-fbw-v48';
 const ASSETS = ['./', './index.html'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -4719,7 +4966,7 @@ self.addEventListener('fetch', event => {
 
       if ("serviceWorker" in navigator) {
         try {
-          navigator.serviceWorker.register("./sw.js?v=4.7", { updateViaCache: "none" })
+          navigator.serviceWorker.register("./sw.js?v=4.8", { updateViaCache: "none" })
             .then(function (registration) { return registration.update().catch(function () {}); })
             .catch(function (error) { console.warn("Nie udało się zaktualizować Service Workera:", error); });
         } catch (error) { console.warn("Service Worker niedostępny:", error); }
